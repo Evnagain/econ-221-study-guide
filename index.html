@@ -333,6 +333,33 @@ button.player{font:inherit}
 .board-status{border:1px solid var(--muted);border-radius:999px;padding:1px 8px;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.35}
 .kick-name{border:0;background:transparent;padding:0;font:inherit;font-weight:inherit;color:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:4px}
 .kick-name:hover{color:var(--bad)}
+.host-mode-field{display:flex;flex-direction:column;gap:7px;font-size:15px;font-weight:650}
+.segmented{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line-strong);border-radius:6px;overflow:hidden;background:var(--surface)}
+.segmented button{border:0;background:transparent;padding:11px 10px;font-weight:650;min-height:48px;color:var(--ink)}
+.segmented button+button{border-left:1px solid var(--line-soft)}
+.segmented button:hover{background:var(--surface2)}
+.segmented button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mode-note{color:var(--muted);font-size:14.5px;font-weight:400;line-height:1.45}
+#groupPlay.host-only .qtext{font-size:26px}
+#groupPlay.host-only .ans{cursor:default}
+#groupPlay.host-only .ans:hover{border-color:var(--line);background:var(--surface)}
+@media(max-width:640px){#groupPlay.host-only .qtext{font-size:22px}}
+.distribution{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:18px}
+.dist-head{display:flex;justify-content:space-between;gap:8px 16px;align-items:baseline;flex-wrap:wrap}
+.dist-head h4{font-family:var(--sans);font-size:19px;margin:0}
+.dist-head span{color:var(--muted);font-weight:600}
+.dist-row{margin-top:12px;padding:12px 14px;border:1.5px solid var(--line-soft);border-radius:6px;background:var(--surface)}
+.dist-row.correct{border-color:var(--good);background:var(--good-soft)}
+.dist-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dist-top .shape{flex:0 0 auto;width:30px;height:30px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+.dist-row.correct .shape{background:var(--good);border-color:var(--good);color:#fff}
+.dist-text{flex:1;min-width:140px;font-weight:600;overflow-wrap:anywhere}
+.dist-correct{color:var(--good);font-weight:700;font-size:14.5px;white-space:nowrap}
+.dist-count{font-size:22px;font-weight:750;min-width:34px;text-align:right}
+.dist-bar{height:10px;background:var(--surface2);border:1px solid var(--line-soft);margin:10px 0 8px;overflow:hidden}
+.dist-bar i{display:block;height:100%;background:var(--muted);transition:width .5s ease}
+.dist-row.correct .dist-bar i{background:var(--good)}
+.dist-names{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 /* group game screens */
 @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rowIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
@@ -1383,9 +1410,16 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
     <div class="grid2 group-grid">
       <div class="card">
         <h3>Host a room</h3>
-        <p class="room-note">Pick the questions, then share the room code.</p>
+        <p class="room-note" id="hostRoomNote">Pick the questions, then share the room code.</p>
         <div class="controls">
-          <label>Your name <input type="text" class="name-input" id="hostName" maxlength="20" placeholder="e.g. Evan" autocomplete="off"></label>
+          <div class="host-mode-field"><span>Host mode</span>
+            <div class="segmented" role="group" aria-label="Host mode">
+              <button type="button" id="hostPlayBtn" aria-pressed="true">Play along</button>
+              <button type="button" id="hostOnlyBtn" aria-pressed="false">Host only</button>
+            </div>
+            <p class="mode-note" id="hostModeNote">You create the room and answer questions with everyone else.</p>
+          </div>
+          <label id="hostNameLabel">Your name <input type="text" class="name-input" id="hostName" maxlength="20" placeholder="e.g. Evan" autocomplete="off"></label>
           <label>Questions
             <select id="hostCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select>
           </label>
@@ -1493,6 +1527,7 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
       <p class="reveal-answer" id="gRevealAnswer"></p>
       <p class="reveal-why" id="gRevealWhy"></p>
       <p class="reveal-pick" id="gRevealPick"></p>
+      <div class="distribution hidden" id="gDistribution" aria-label="Answer distribution"></div>
     </div>
     <div class="game-actions">
       <button class="btn" id="gLeaveReveal">Leave game</button>
@@ -2086,8 +2121,8 @@ crypto.getRandomValues(buf);
 for(var i=0;i<6;i++)c+=chars[buf[i]%chars.length];
 return c;
 }
-function newGame(role,name){
-return {role:role,peer:null,conns:{},hostConn:null,players:[],me:{id:role==="host"?"host":"me",name:name,status:"active"},
+function newGame(role,name,hostOnly){
+return {role:role,hostOnly:!!hostOnly,peer:null,conns:{},hostConn:null,players:[],me:{id:role==="host"?"host":"me",name:name,status:"active"},
 code:null,qs:[],i:0,scores:{},answered:{},picks:{},myPick:null,myPickText:"",currentOptions:[],
 startedAt:0,questionStartedAt:0,timerInt:null,timeout:null,joinTimer:null,correctPos:-1,revealed:-1,phase:"home",
 qtime:30000,prevScores:{},prevRanks:{},lastBoard:null,lastRound:false,retries:0,connOk:false,
@@ -2189,11 +2224,24 @@ s.className="player"+(p.id===G.me.id?" me":"")+(status?" "+status:"")+(s.tagName
 s.textContent=label;
 box.appendChild(s);
 });
+if(!G.players.length){
+var empty=document.createElement("span");
+empty.className="player left";
+empty.textContent="No players yet";
+box.appendChild(empty);
+}
 var active=activePlayers().length,away=G.players.length-active;
+if(G.role==="host"&&G.hostOnly){
+$("lobbyStatus").textContent=active===0
+?"You're hosting only, so you won't answer or appear on the leaderboard. Share the code above and join as a player from your phone, or wait for players to join."
+:active+" player"+(active===1?"":"s")+" in the room"+(away?" · "+away+" left or kicked":"")+". You're hosting only. Start when everyone is in. Click a player's name to kick them.";
+}else{
 $("lobbyStatus").textContent=G.role==="host"
 ?active+" in the room"+(away?" · "+away+" left or kicked":"")+". Start when everyone is in. Click a player's name to kick them."
 :"Waiting for the host to start…";
+}
 $("startGameBtn").classList.toggle("hidden",G.role!=="host");
+$("startGameBtn").disabled=!!(G.hostOnly&&active===0);
 }
 function resetGroup(msg){
 if(G&&G.role==="guest"&&G.code&&G.token){
@@ -2253,11 +2301,26 @@ secs+=Math.min(15,Math.max(0,Math.round((chars-240)/50)));
 secs=Math.max(12,Math.min(60,secs));
 return {seconds:secs,label:label};
 }
+var hostOnlySelected=false;
+function syncHostMode(){
+$("hostPlayBtn").setAttribute("aria-pressed",String(!hostOnlySelected));
+$("hostOnlyBtn").setAttribute("aria-pressed",String(hostOnlySelected));
+$("hostNameLabel").classList.toggle("hidden",hostOnlySelected);
+$("hostRoomNote").textContent=hostOnlySelected
+?"Pick the questions, share the code, and run the game from this screen."
+:"Pick the questions, then share the room code.";
+$("hostModeNote").textContent=hostOnlySelected
+?"This device just runs the game and shows the leaderboard. Join as a player from your phone with the room code."
+:"You create the room and answer questions with everyone else.";
+}
+$("hostPlayBtn").addEventListener("click",function(){hostOnlySelected=false;syncHostMode()});
+$("hostOnlyBtn").addEventListener("click",function(){hostOnlySelected=true;syncHostMode()});
+syncHostMode();
 $("hostBtn").addEventListener("click",function(){
 if(!peerReady())return;
-var name=($("hostName").value||"Host").trim().slice(0,20)||"Host";
-G=newGame("host",name);
-G.players=[G.me];G.scores[G.me.id]=0;
+var name=hostOnlySelected?"Host":(($("hostName").value||"Host").trim().slice(0,20)||"Host");
+G=newGame("host",name,hostOnlySelected);
+if(!G.hostOnly){G.players=[G.me];G.scores[G.me.id]=0}
 gStatus("Creating your room…",false);
 setConn("wait","Connecting to the room service…");
 hostConnect();
@@ -2481,6 +2544,7 @@ G.i=0;setConn("","");hostSendQuestion();
 });
 $("startGameBtn").addEventListener("click",function(){
 if(!G||G.role!=="host")return;
+if(G.hostOnly&&activePlayers().length===0)return;
 var n=parseInt($("hostCount").value,10);
 G.qs=shuffle(poolFor($("hostTopic").value)).slice(0,n);
 G.i=0;G.prevScores={};G.prevRanks={};
@@ -2525,13 +2589,16 @@ updateWaiting(count,total);
 function updateWaiting(count,total){
 var left=total-count;
 var w=$("gWaiting");
-if(G.myPick!==null){
+if(G.hostOnly){
+w.textContent=left>0?("Waiting for "+left+" player"+(left===1?"":"s")+" to answer…"):"Everyone answered.";
+}else if(G.myPick!==null){
 w.textContent=left>0?("Waiting for "+left+" more player"+(left===1?"":"s")+"…"):"Everyone answered.";
 }
 }
 function renderGroupQuestion(msg){
 if(msg.players)G.players=msg.players;
 showGroup("groupPlay");
+$("groupPlay").classList.toggle("host-only",!!G.hostOnly);
 G.myPick=null;G.myPickText="";G.currentOptions=msg.options;
 G.answered={};
 (msg.answeredIds||[]).forEach(function(id){G.answered[id]=-1});
@@ -2544,12 +2611,18 @@ $("gPos").textContent="Question "+(msg.i+1)+" of "+msg.total;
 $("gTimerLabel").textContent=msg.timerLabel||"seconds";
 $("gText").textContent=msg.text;
 $("gLocked").classList.add("hidden");
-$("gLocked").firstElementChild.textContent="✓ Answer locked in";
+$("gLocked").firstElementChild.textContent=G.hostOnly?"Hosting — players answer on their devices":"✓ Answer locked in";
 $("gWaiting").textContent="";
+if(G.hostOnly){
+$("gLocked").classList.remove("hidden");
+var answeredCount=activePlayers().filter(function(p){return G.answered[p.id]!==undefined}).length;
+updateWaiting(answeredCount,activePlayers().length);
+}
 var box=$("gAnswers");box.innerHTML="";
 msg.options.forEach(function(text,pos){
 var b=document.createElement("button");
 b.className="ans";b.type="button";
+if(G.hostOnly)b.disabled=true;
 b.innerHTML='<span class="shape">'+SHAPES[pos]+'</span><span>'+esc(text)+'</span>';
 b.addEventListener("click",function(){groupPick(pos,b,box)});
 box.appendChild(b);
@@ -2583,7 +2656,11 @@ wrap.classList.toggle("low",left<=5000&&left>0);
 if(left<=0){
 clearInterval(G.timerInt);
 Array.prototype.forEach.call(box.children,function(b){b.disabled=true;b.classList.add("dim")});
-if(G.myPick===null){
+if(G.hostOnly){
+$("gLocked").firstElementChild.textContent="Time is up";
+$("gWaiting").textContent="Showing the answer…";
+$("gLocked").classList.remove("hidden");
+}else if(G.myPick===null){
 $("gLocked").firstElementChild.textContent="Time is up";
 $("gWaiting").textContent="Waiting for the answer…";
 $("gLocked").classList.remove("hidden");
@@ -2592,7 +2669,7 @@ $("gLocked").classList.remove("hidden");
 },100);
 }
 function groupPick(pos,btn,box){
-if(G.myPick!==null)return;
+if(!G||G.hostOnly||G.myPick!==null)return;
 G.myPick=pos;G.myPickText=G.currentOptions[pos]||"";
 var elapsed=Date.now()-G.startedAt;
 Array.prototype.forEach.call(box.children,function(b){
@@ -2624,6 +2701,8 @@ if(!G||(G.role!=="host"&&G.role!=="solo")||!G.qs.length)return;
 if(G.phase!=="groupPlay")return;
 var active=activePlayers();
 if(active.length&&active.every(function(p){return G.answered[p.id]!==undefined})){
+revealAnswers();
+}else if(G.hostOnly&&active.length===0){
 revealAnswers();
 }
 }
@@ -2660,6 +2739,58 @@ if(k<1)requestAnimationFrame(step);
 }
 requestAnimationFrame(step);
 }
+function renderDistribution(msg){
+var box=$("gDistribution");
+box.innerHTML="";
+if(!G||G.role!=="host"){box.classList.add("hidden");return null}
+var rows=(msg.board||[]).filter(function(r){return (r.status||"active")!=="kicked"});
+var options=G.currentOptions&&G.currentOptions.length?G.currentOptions:[];
+var groups=options.map(function(){return[]});
+var noAnswer=[];
+rows.forEach(function(r){
+var label=r.name+((r.status||"active")==="left"?" (left)":"");
+if(r.pickedPos!==null&&r.pickedPos!==undefined&&groups[r.pickedPos])groups[r.pickedPos].push(label);
+else noAnswer.push(label);
+});
+var correctCount=rows.filter(function(r){return r.correct}).length;
+var head=document.createElement("div");
+head.className="dist-head";
+var title=document.createElement("h4");title.textContent="Answer distribution";
+var summary=document.createElement("span");
+var answeredCount=rows.length-noAnswer.length;
+summary.textContent=answeredCount+" of "+rows.length+" answered";
+head.appendChild(title);head.appendChild(summary);
+box.appendChild(head);
+function distRow(shape,text,names,isCorrect){
+var row=document.createElement("div");
+row.className="dist-row"+(isCorrect?" correct":"");
+var top=document.createElement("div");top.className="dist-top";
+var shapeEl=document.createElement("span");shapeEl.className="shape";shapeEl.textContent=shape;
+var textEl=document.createElement("span");textEl.className="dist-text";textEl.textContent=text;
+top.appendChild(shapeEl);top.appendChild(textEl);
+if(isCorrect){
+var badge=document.createElement("span");badge.className="dist-correct";badge.textContent="✓ Correct answer";
+top.appendChild(badge);
+}
+var count=document.createElement("span");count.className="dist-count";count.textContent=names.length;
+top.appendChild(count);
+row.appendChild(top);
+var bar=document.createElement("div");bar.className="dist-bar";
+var fill=document.createElement("i");
+fill.style.width=(rows.length?Math.round(names.length/rows.length*100):0)+"%";
+bar.appendChild(fill);row.appendChild(bar);
+var namesEl=document.createElement("div");namesEl.className="dist-names";
+namesEl.textContent=names.length?names.join(", "):"No one picked this";
+row.appendChild(namesEl);
+box.appendChild(row);
+}
+options.forEach(function(text,pos){
+distRow(SHAPES[pos]||String(pos+1),text,groups[pos],pos===msg.correctPos);
+});
+if(noAnswer.length)distRow("–","No answer",noAnswer,false);
+box.classList.remove("hidden");
+return {correct:correctCount,total:rows.length};
+}
 function renderReveal(msg){
 clearInterval(G.timerInt);
 if(msg.yourPick!==undefined&&msg.yourPick!==null){
@@ -2676,16 +2807,23 @@ var card=$("gRevealCard");
 card.classList.remove("shake");void card.offsetWidth;
 if(!correct&&G.myPick!==null)card.classList.add("shake");
 $("gRevealPos").textContent="Question "+(msg.i+1)+" of "+msg.total;
+var dist=renderDistribution(msg);
 var res=$("gRevealResult");
+var pts=$("gRevealPoints");
+if(G.hostOnly){
+res.textContent="Answer revealed";
+res.className="reveal-result";
+pts.textContent=dist?(dist.correct+" of "+dist.total+" player"+(dist.total===1?"":"s")+" got it right"):"";
+}else{
 res.textContent=correct?"Correct":joinedLate?"You joined mid-game":
 (G.myPick===null?"Time's up":"Not quite");
 res.className="reveal-result "+(correct?"good":"bad");
-var pts=$("gRevealPoints");
 if(correct){pts.textContent="+0 points";animateNumber(pts,0,mine.delta," points")}
 else pts.textContent="+0 points";
+}
 $("gRevealAnswer").textContent="Answer: "+msg.correctText;
 $("gRevealWhy").textContent=msg.explanation;
-$("gRevealPick").textContent=joinedLate
+$("gRevealPick").textContent=G.hostOnly?"":joinedLate
 ?"You will play from the next question."
 :G.myPick===null?"You did not answer this one."
 :("You picked: "+G.myPickText);
@@ -2801,7 +2939,7 @@ var box=$("groupFinal");box.innerHTML="";
 var card=document.createElement("div");
 card.className="reveal-card";
 card.innerHTML='<p class="status">Final results</p>'+
-'<div class="reveal-result">'+esc(winner?winner.name:"")+' wins</div>'+
+'<div class="reveal-result">'+(winner?esc(winner.name)+" wins":"Game over")+'</div>'+
 '<p class="reveal-why">Talk through the explanations you missed, then run it back with a new topic.</p>'+
 (G.role==="host"?'<p class="status">Click a player\'s name to kick them.</p>':"");
 box.appendChild(card);
