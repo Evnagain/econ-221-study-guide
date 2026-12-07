@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Econ 221 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --surface2:#f3f1ea; --ink:#1c1a17; --muted:#5c574e;
+  --line:#ddd8cc; --grid:#e9e5da; --accent:#73000a; --accent-ink:#ffffff; --accent-soft:#f7e8e9;
+  --teal:#0e6b5c; --teal-soft:#e2f0ec; --amber:#9a5b00; --amber-soft:#f7ecd4;
+  --good:#177245; --good-soft:#e2f2e7; --bad:#b3261e; --bad-soft:#fbe7e5;
+  --a:#c0392b; --b:#1d5fa8; --c:#b07d00; --d:#177245;
+  --shadow:0 1px 2px rgba(28,26,23,.06),0 8px 24px rgba(28,26,23,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#161512; --surface:#201e1a; --surface2:#29261f; --ink:#f2eee5; --muted:#b8b1a2;
+    --line:#3a362d; --grid:#26231d; --accent:#e08a94; --accent-ink:#2a0a0d; --accent-soft:#3a2126;
+    --teal:#5fc7b2; --teal-soft:#1d3330; --amber:#e0aa4e; --amber-soft:#38301d;
+    --good:#6fce97; --good-soft:#1e3327; --bad:#f0938c; --bad-soft:#3b2321;
+    --a:#e0655a; --b:#6aa6dd; --c:#d9a83c; --d:#5cb87f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:
+  linear-gradient(var(--grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--bg);
+  background-size:28px 28px;color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.01em}
+h2{font-size:clamp(22px,3.4vw,30px)}
+h3{font-size:19px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.lede{color:var(--muted);max-width:68ch;margin-top:10px;font-size:17px}
+.hero{padding:14px 0 6px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){.btn.teal{color:#0c2420}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{font-size:20px;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;
+  background:linear-gradient(var(--bg) 82%,transparent)}
+nav.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:700;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section.panel{display:none}
+section.panel.active{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a,.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;
+  border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.card .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.card h2{margin:4px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.card{padding:18px}}
+ul.tight{margin:8px 0;padding-left:20px}
+ul.tight li{margin:5px 0}
+.formula{font-family:"IBM Plex Mono",monospace;background:var(--surface2);border:1px solid var(--line);
+  border-radius:10px;padding:12px 16px;margin:12px 0;font-size:15px;overflow-wrap:anywhere}
+.formula div{margin:3px 0}
+.trap{background:var(--amber-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+.trap b{color:var(--amber)}
+.teach{background:var(--teal-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+.teach b{color:var(--teal)}
+figure{margin:12px 0}
+figure svg{width:100%;max-width:430px;height:auto;display:block;margin:0 auto}
+figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+svg text{font-family:"Public Sans",sans-serif;font-size:12px;fill:var(--ink)}
+svg .axis{stroke:var(--muted);stroke-width:1.4}
+svg .curve{fill:none;stroke-width:2.4}
+svg .dash{stroke-dasharray:5 4;stroke-width:1.2}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.tablewrap{overflow-x:auto}
+@media(max-width:640px){th,td{padding:6px;font-size:13.5px;overflow-wrap:anywhere}}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.method div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.method b{display:block;margin-bottom:4px}
+.method p{color:var(--muted);font-size:14.5px}
+/* exam blocks + course info */
+.blockhead{margin:38px 0 2px;padding-top:18px;border-top:3px solid var(--accent);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.blockhead .when{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.blockhead p{color:var(--muted);max-width:62ch;margin-top:6px}
+.blockhead.final{border-top-color:var(--teal)}
+.blockhead.final .when{color:var(--teal)}
+.course-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 4px}
+.course-meta span{color:var(--muted)} .course-meta b{color:var(--ink)}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.chiprow .chiplabel{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:118px}
+.chiprow a{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;
+  border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+/* quiz */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+select,input[type=text]{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
+.progress{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 0}
+.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:3px 10px;font-weight:600}
+.tag.teal{background:var(--teal-soft);color:var(--teal)}
+.qtext{font-size:20px;font-weight:700;line-height:1.4;margin:6px 0 16px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.answers{grid-template-columns:1fr}}
+.ans{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--surface);
+  border-radius:12px;padding:14px 16px;font-size:16px;min-height:60px;width:100%}
+.ans .shape{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:17px}
+.ans:nth-child(1) .shape{background:var(--a)} .ans:nth-child(2) .shape{background:var(--b)}
+.ans:nth-child(3) .shape{background:var(--c)} .ans:nth-child(4) .shape{background:var(--d)}
+.ans:hover{border-color:var(--muted)}
+.ans.picked{border-color:var(--ink)}
+.ans.correct{border-color:var(--good);background:var(--good-soft)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.ans:disabled{cursor:default;opacity:1}
+.explain{border-radius:12px;padding:16px;margin-top:16px;display:none}
+.explain.show{display:block}
+.explain.good{background:var(--good-soft)} .explain.bad{background:var(--bad-soft)}
+.explain b.head{font-size:17px}
+.quizfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px}
+.scorebig{font-size:44px;font-weight:800;line-height:1}
+.review-item{border-top:1px solid var(--line);padding:14px 0}
+.review-item .yours{color:var(--bad);font-weight:700}
+.review-item .right{color:var(--good);font-weight:700}
+.hidden{display:none!important}
+/* flashcards */
+.flash{min-height:260px;display:grid;place-items:center;text-align:center;padding:32px 24px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:100%}
+.flash .term{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,5vw,38px);font-weight:700}
+.flash .def{font-size:19px;max-width:56ch}
+.flash .hint{color:var(--muted);font-size:13px;margin-top:14px}
+/* group */
+.roomcode{font-family:"IBM Plex Mono",monospace;font-size:clamp(34px,8vw,54px);font-weight:600;letter-spacing:.18em;text-align:center}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.player{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700}
+.player.me{border-color:var(--teal);color:var(--teal)}
+.timerbar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 16px}
+.timerbar i{display:block;height:100%;background:var(--accent);width:100%}
+.board{width:100%}
+.board td.pts{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.status{color:var(--muted);margin:10px 0}
+.status.err{color:var(--bad);font-weight:700}
+footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+@media print{
+  nav.tabs,.hero-actions,.controls,.quizfoot,footer{display:none!important}
+  section.panel{display:block!important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <h1>Econ 221 study guide</h1>
+  <p class="lede">Organized by your course's exam blocks: Exam 1, Exam 2, Exam 3, and the comprehensive final on <b>December 10, 2026 (25% of the grade)</b>. Study sections from your Econ 221 notes and handwritten exam pages, definition flashcards, practice questions with explanations for every answer, and a group mode where friends join with a room code and answer Kahoot-style, no download needed. Top Hat practice cards, the exam section, and the old final exam will be added to this guide when that extraction finishes.</p>
+  <div class="hero-actions">
+    <button class="btn primary" data-goto="quiz">Start a practice quiz</button>
+    <button class="btn teal" data-goto="group">Play as a group</button>
+    <button class="btn" data-goto="study">Read the study sections</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="statTopics">10</b><span>study sections</span></div>
+    <div class="stat"><b id="statQ">–</b><span>practice questions</span></div>
+    <div class="stat"><b id="statCards">–</b><span>definition cards</span></div>
+    <div class="stat"><b>Dec 10</b><span>comprehensive final · 25%</span></div>
+    <div class="stat"><b>2–20</b><span>players per room</span></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" aria-selected="true" data-tab="study">Study</button>
+  <button role="tab" aria-selected="false" data-tab="cards">Flashcards</button>
+  <button role="tab" aria-selected="false" data-tab="quiz">Practice quiz</button>
+  <button role="tab" aria-selected="false" data-tab="group">Group game</button>
+  <button role="tab" aria-selected="false" data-tab="formulas">Formula sheet</button>
+</nav>
+
+<!-- ================= STUDY ================= -->
+<section class="panel active" id="panel-study">
+  <article class="card" id="course-info" style="margin-top:18px">
+    <div class="kicker">Course info · Fall 2026</div>
+    <h2>ECON 221 Principles of Microeconomics</h2>
+    <div class="course-meta">
+      <span>Section <b>ECON-221-002</b></span>
+      <span>Professor <b>John Gordanier</b></span>
+      <span>Office hours <b>Mondays 10:30–12:00</b></span>
+      <span>Email <b><a href="mailto:econ221moore@gmail.com">econ221moore@gmail.com</a></b></span>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:14px">Grading</h3>
+        <div class="tablewrap"><table>
+          <tr><th>Component</th><th>Weight</th></tr>
+          <tr><td>Top Hat</td><td>15%</td></tr>
+          <tr><td>Each midterm (Exams 1, 2, and 3)</td><td>20% each</td></tr>
+          <tr><td>Comprehensive final, December 10, 2026</td><td>25%</td></tr>
+        </table></div>
+        <p style="color:var(--muted)">The syllabus lists the final's date but no start time, so check your exam schedule for the time.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:14px">Grade scale</h3>
+        <div class="formula">
+          <div>A&nbsp;&nbsp;90+&nbsp;&nbsp;&nbsp;B+&nbsp;85–90&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;80–85</div>
+          <div>C+&nbsp;75–80&nbsp;&nbsp;&nbsp;C&nbsp;&nbsp;70–75&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;60–70</div>
+          <div>F&nbsp;&nbsp;below 60</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">Exam blocks</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Block</th><th>Weeks</th><th>Coverage</th></tr>
+      <tr><td><b>Exam 1</b> · Sept 17</td><td>1–4</td><td>Gains from Trade; Supply and Demand and Market Equilibrium; Economic Efficiency, Consumer and Producer Surplus; Price Ceilings/Floors</td></tr>
+      <tr><td><b>Exam 2</b> · Oct 22</td><td>5–8</td><td>Elasticity; Taxes and Subsidies; Externalities; Production and Costs</td></tr>
+      <tr><td><b>Exam 3</b> · Nov 19</td><td>10–12</td><td>Perfect Competition; Monopolies; Oligopoly and Game Theory</td></tr>
+      <tr><td><b>Week 14</b></td><td>14</td><td>Price Discrimination (after Exam 3, so it lands on the final)</td></tr>
+      <tr><td><b>Comprehensive final</b> · Dec 10</td><td>All</td><td>Everything above, 25% of the grade</td></tr>
+    </table></div>
+  </article>
+
+  <div class="method">
+    <div><b>1. Retrieve, don't reread</b><p>Close the notes and answer from memory first. The quiz and flashcards are built for this: guessing, then checking, sticks far better than highlighting.</p></div>
+    <div><b>2. Interleave topics</b><p>Mix PPF, elasticity, and price discrimination in one set instead of drilling one chapter. Mixed practice is harder and transfers better to a cumulative final.</p></div>
+    <div><b>3. Teach it back</b><p>Every section ends with a teach-back prompt. Explain it out loud to a friend (or the group game) without looking. Where you stall is where to restudy.</p></div>
+    <div><b>4. Space the repeats</b><p>Redo missed questions later the same day, then again tomorrow. The quiz collects your misses so you can rerun just those.</p></div>
+  </div>
+
+  <div aria-label="Jump to topic by exam block" style="margin:14px 0">
+    <div class="chiprow"><span class="chiplabel">Exam 1 · Wk 1–4</span><a href="#t-ppf">Gains from trade</a><a href="#t-sd">Supply &amp; demand</a><a href="#t-surplus">Surplus &amp; controls</a></div>
+    <div class="chiprow"><span class="chiplabel">Exam 2 · Wk 5–8</span><a href="#t-elasticity">Elasticity</a><a href="#t-tax">Taxes &amp; subsidies</a><a href="#t-external">Externalities</a><a href="#t-costs">Production &amp; costs</a></div>
+    <div class="chiprow"><span class="chiplabel">Exam 3 · Wk 10–12</span><a href="#t-markets">Competition &amp; monopoly</a><a href="#t-game">Oligopoly &amp; game theory</a></div>
+    <div class="chiprow"><span class="chiplabel">Week 14 · Final</span><a href="#t-pd">Price discrimination</a><a href="#course-info">Course info</a></div>
+  </div>
+
+  <div class="blockhead">
+    <div><div class="when">Exam 1 · Sept 17 · Weeks 1–4</div><h2>Exam 1 block</h2><p>Gains from Trade; Supply and Demand and Market Equilibrium; Economic Efficiency, Consumer and Producer Surplus; Price Ceilings/Floors.</p></div>
+    <button class="btn " data-block-quiz="exam1">Quiz Exam 1 block</button>
+  </div>
+
+  <article class="card" id="t-ppf">
+    <div class="kicker">Exam 1 · Weeks 1–4 · Gains from Trade</div>
+    <h2>Production possibilities &amp; trade</h2>
+    <div class="grid2">
+      <div>
+        <ul class="tight">
+          <li><b>Opportunity cost</b> is the value of the best alternative you give up. On the PPF it is <b>give ÷ get</b>: what you sacrifice divided by what you gain.</li>
+          <li>The PPF bows out because of <b>increasing opportunity cost</b>: resources are not equally good at everything, so each extra unit costs more of the other good. The top of the frontier is the lowest opportunity cost region for the horizontal good; the bottom is the highest.</li>
+          <li>Points <b>on</b> the frontier are efficient, <b>inside</b> are inefficient (unemployed or misused resources), <b>outside</b> are unattainable with current resources and technology.</li>
+          <li>The frontier shifts out with more resources or better technology, and shifts in when resources are lost. A technology that helps only one good pivots the frontier out on that axis.</li>
+          <li><b>Absolute advantage</b>: producing more output (or using fewer inputs). <b>Comparative advantage</b>: lower opportunity cost. Trade is driven by comparative advantage, and both sides can consume beyond their own PPF.</li>
+        </ul>
+        <div class="formula"><div>Opportunity cost of 1 X = (Y given up) / (X gained)</div>
+        <div>If max output is 20 wheat or 10 cloth, 1 cloth costs 2 wheat, and 1 wheat costs ½ cloth.</div></div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="Bowed production possibilities frontier with points on, inside, and outside">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <path class="curve" stroke="var(--accent)" d="M45,35 Q200,55 285,200"/>
+          <circle cx="90" cy="52" r="4" fill="var(--teal)"/><text x="98" y="48">A</text>
+          <circle cx="185" cy="92" r="4" fill="var(--teal)"/><text x="193" y="88">B</text>
+          <circle cx="255" cy="160" r="4" fill="var(--teal)"/><text x="263" y="156">C</text>
+          <circle cx="130" cy="140" r="4" fill="var(--amber)"/><text x="138" y="136">D inside</text>
+          <circle cx="250" cy="60" r="4" fill="var(--bad)"/><text x="205" y="50">E outside</text>
+          <text x="240" y="220">Good X</text><text x="8" y="30">Good Y</text>
+        </svg>
+        <figcaption>A, B, C efficient · D inefficient · E unattainable</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> a country can have an absolute advantage in everything and still gain from trade. What matters is who gives up less, not who produces more.</div>
+    <div class="teach"><b>Teach it back:</b> explain why the PPF bows out instead of being a straight line, using a real example like farmland vs. factory workers.</div>
+  </article>
+
+  <article class="card" id="t-sd">
+    <div class="kicker">Exam 1 · Weeks 1–4 · Supply, Demand &amp; Equilibrium</div>
+    <h2>Supply, demand &amp; equilibrium</h2>
+    <div class="grid2">
+      <div>
+        <ul class="tight">
+          <li>A change in the good's <b>own price</b> moves you <b>along</b> a curve. Anything else <b>shifts</b> the curve.</li>
+          <li><b>Demand shifters:</b> tastes, expectations, income, prices of other goods, number of buyers.</li>
+          <li><b>Supply shifters:</b> technology and resources, prices of inputs, expectations, number of sellers, taxes and subsidies.</li>
+          <li><b>Substitutes:</b> price of one up → demand for the other up. <b>Complements:</b> price of one up → demand for the other down.</li>
+          <li><b>Normal good:</b> income up → demand up. <b>Inferior good:</b> income up → demand down.</li>
+        </ul>
+        <div class="tablewrap"><table>
+          <tr><th>Shift</th><th>Price</th><th>Quantity</th></tr>
+          <tr><td>Demand ↑</td><td>↑</td><td>↑</td></tr>
+          <tr><td>Demand ↓</td><td>↓</td><td>↓</td></tr>
+          <tr><td>Supply ↑</td><td>↓</td><td>↑</td></tr>
+          <tr><td>Supply ↓</td><td>↑</td><td>↓</td></tr>
+          <tr><td>Demand ↑ and Supply ↑</td><td>ambiguous</td><td>↑</td></tr>
+          <tr><td>Demand ↑ and Supply ↓</td><td>↑</td><td>ambiguous</td></tr>
+        </table></div>
+        <p>For double shifts, whichever effect is bigger wins the ambiguous variable. That word, <b>ambiguous</b>, is often the correct answer.</p>
+        <div class="formula"><div>Q<sub>d</sub> = a − bP &nbsp;·&nbsp; Q<sub>s</sub> = c + dP &nbsp;·&nbsp; Q<sub>d</sub> = Q<sub>s</sub> at equilibrium</div>
+        <div>P* = (a − c)/(b + d) &nbsp;·&nbsp; Q* = a − bP*</div></div>
+        <p><b>Comparative statics drill</b> (shift → price, quantity): income up with a normal good, substitute price up, complement price down, expected higher future prices, population up, tastes up → demand right → P up, Q up. The reverse of each → demand left → P down, Q down. Technology improves, cost of production down, subsidies up, more firms → supply right → P down, Q up. Cost up, taxes up, fewer firms → supply left → P up, Q down.</p>
+        <p><b>Worked example, movies:</b> demand P = 7 − Q/2. At $4, Evan watches 6 movies a year; willingness to pay for the 4th movie is $5, the height of demand at Q = 4.</p>
+        <p><b>Worked example, coffee:</b> demand P = 12 − Q, supply P = Q, so equilibrium Q = 6, P = 6. Ceiling $3: Q<sub>d</sub> = 9, Q<sub>s</sub> = 3, consumed 3, shortage 6. Floor $9: Q<sub>d</sub> = 3, Q<sub>s</sub> = 9, consumed 3, surplus 6.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="Supply and demand with demand shifting right">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <line class="curve" stroke="var(--teal)" x1="70" y1="185" x2="265" y2="35"/>
+          <line class="curve" stroke="var(--accent)" x1="70" y1="40" x2="255" y2="185"/>
+          <line class="curve dash" stroke="var(--accent)" x1="115" y1="40" x2="295" y2="185"/>
+          <text x="268" y="32">S</text><text x="55" y="38">D₁</text><text x="272" y="200">D₂</text>
+          <circle cx="162" cy="112" r="4" fill="var(--ink)"/><circle cx="205" cy="80" r="4" fill="var(--ink)"/>
+          <text x="240" y="220">Quantity</text><text x="8" y="30">Price</text>
+        </svg>
+        <figcaption>Demand shifts right: equilibrium price and quantity both rise</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> "demand increased" means the curve shifted. "Quantity demanded increased" means price fell and you slid down the curve. Questions test that wording directly.</div>
+    <div class="teach"><b>Teach it back:</b> pick a news event (a drought, a viral product) and walk through both curves, then say which variable is ambiguous and why.</div>
+  </article>
+
+  <article class="card" id="t-surplus">
+    <div class="kicker">Exam 1 · Weeks 1–4 · Efficiency, Surplus &amp; Price Controls</div>
+    <h2>Surplus, deadweight loss &amp; price controls</h2>
+    <div class="grid2">
+      <div>
+        <ul class="tight">
+          <li><b>Consumer surplus</b> is willingness to pay minus price: the area below demand and above the price line.</li>
+          <li><b>Producer surplus</b> is price minus cost: the area above supply and below the price line.</li>
+          <li>Total surplus is maximized at the competitive equilibrium, where every trade worth more than it costs actually happens.</li>
+          <li><b>Deadweight loss (DWL)</b> is the surplus from trades that no longer happen: the triangle between the old and new quantity, bounded by demand (marginal social benefit) and supply (marginal social cost).</li>
+          <li>A <b>price ceiling</b> is a legal maximum. It only binds <b>below</b> equilibrium, creating a <b>shortage</b> (Q<sub>d</sub> &gt; Q<sub>s</sub>), queues, quality cuts, and misallocation to whoever gets there first rather than who values it most.</li>
+          <li>A <b>price floor</b> is a legal minimum. It only binds <b>above</b> equilibrium, creating a <b>surplus</b> (Q<sub>s</sub> &gt; Q<sub>d</sub>), like unsold crops or unemployed workers at a minimum wage.</li>
+        </ul>
+        <div class="formula"><div>CS = ½ × (max WTP − P) × Q</div><div>PS = ½ × (P − min cost) × Q</div></div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="Binding price ceiling causing a shortage">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <line class="curve" stroke="var(--teal)" x1="70" y1="185" x2="265" y2="35"/>
+          <line class="curve" stroke="var(--accent)" x1="70" y1="40" x2="255" y2="185"/>
+          <line class="dash" stroke="var(--amber)" x1="45" y1="145" x2="290" y2="145"/>
+          <text x="248" y="138">ceiling P꜀</text>
+          <circle cx="117" cy="145" r="4" fill="var(--ink)"/><circle cx="202" cy="145" r="4" fill="var(--ink)"/>
+          <text x="95" y="218">Qₛ</text><text x="190" y="218">Q_d</text>
+          <text x="128" y="132">shortage</text>
+          <text x="268" y="32">S</text><text x="55" y="38">D</text>
+          <text x="8" y="30">Price</text>
+        </svg>
+        <figcaption>Binding ceiling: quantity traded is Q<sub>s</sub>, the short side</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> with a binding ceiling or floor, the quantity traded is always the <b>short side</b> of the market, the smaller of Q<sub>s</sub> and Q<sub>d</sub>. DWL is computed from that quantity, not the equilibrium one.</div>
+    <div class="teach"><b>Teach it back:</b> draw rent control, label CS, PS, and DWL, and explain why some consumers gain while consumers as a group can still lose.</div>
+  </article>
+
+  <div class="blockhead">
+    <div><div class="when">Exam 2 · Oct 22 · Weeks 5–8</div><h2>Exam 2 block</h2><p>Elasticity; Taxes and Subsidies; Externalities; Production and Costs.</p></div>
+    <button class="btn " data-block-quiz="exam2">Quiz Exam 2 block</button>
+  </div>
+
+  <article class="card" id="t-elasticity">
+    <div class="kicker">Exam 2 · Weeks 5–8 · Elasticity</div>
+    <h2>Elasticity: how strongly quantity responds</h2>
+    <div class="formula">
+      <div>E<sub>d</sub> = %ΔQ<sub>d</sub> / %ΔP &nbsp;or point form&nbsp; (dQ/dP) × (P/Q)</div>
+      <div>E<sub>s</sub> = %ΔQ<sub>s</sub> / %ΔP &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>I</sub> = %ΔQ / %ΔIncome &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>x,y</sub> = %ΔQ<sub>x</sub> / %ΔP<sub>y</sub></div>
+      <div>Arc (midpoint): %Δ uses the average of start and end as the base.</div>
+    </div>
+    <ul class="tight">
+      <li><b>|E<sub>d</sub>| &gt; 1 elastic</b>: quantity responds more than price. Price up → total revenue <b>down</b>.</li>
+      <li><b>|E<sub>d</sub>| &lt; 1 inelastic</b>: price up → total revenue <b>up</b>. <b>|E<sub>d</sub>| = 1 unit elastic</b>: revenue is maximized, marginal revenue is zero.</li>
+      <li><b>E<sub>I</sub> &gt; 0 normal</b> good (E<sub>I</sub> &gt; 1 is a luxury), <b>E<sub>I</sub> &lt; 0 inferior</b>.</li>
+      <li><b>E<sub>x,y</sub> &gt; 0 substitutes</b>, <b>E<sub>x,y</sub> &lt; 0 complements</b>.</li>
+      <li>Demand is more elastic with <b>more substitutes</b>, a <b>longer time horizon</b>, a <b>bigger share of the budget</b>, and for <b>luxuries</b> over necessities. Narrowly defined goods (one brand) are more elastic than broad categories (food).</li>
+      <li>Perfectly inelastic demand is vertical (E = 0); perfectly elastic is horizontal (E = ∞). Along a straight-line demand curve, elasticity falls as you move down: elastic at the top, unit elastic in the middle, inelastic at the bottom, even though slope is constant.</li>
+      <li>Supply elasticity depends on the time horizon, availability of inputs, and mobility of factors. Demand elasticity also depends on the definition of the market and the share of income the good takes.</li>
+    </ul>
+    <div class="trap"><b>Exam trap:</b> slope is not elasticity. A steep demand curve is not automatically inelastic; elasticity also depends on where you are on the curve (the P/Q term).</div>
+    <div class="teach"><b>Teach it back:</b> a stadium raises ticket prices 10% and attendance falls 4%. Compute E<sub>d</sub>, classify it, and say what happens to revenue and why.</div>
+  </article>
+
+  <article class="card" id="t-tax">
+    <div class="kicker">Exam 2 · Weeks 5–8 · Taxes &amp; Subsidies</div>
+    <h2>Taxes, subsidies &amp; who really pays</h2>
+    <div class="grid2">
+      <div>
+        <ul class="tight">
+          <li>A per-unit tax drives a <b>wedge</b> between what buyers pay (P<sub>d</sub>) and what sellers receive (P<sub>s</sub>): P<sub>d</sub> − P<sub>s</sub> = tax. Quantity falls and the lost trades create DWL.</li>
+          <li><b>Statutory incidence</b> (who writes the check) does not matter. <b>Economic incidence</b> (who actually bears it) depends on relative elasticity: the <b>more inelastic side bears more</b> of the tax, because it cannot easily walk away.</li>
+          <li>Tax revenue is the rectangle: tax × quantity traded after the tax. CS and PS both shrink; part becomes revenue, part becomes DWL.</li>
+          <li>A <b>subsidy</b> is a negative tax: sellers receive more than buyers pay, quantity rises past the efficient level, and the DWL comes from overproduction. Government cost = subsidy per unit × quantity traded, which is bigger than the CS + PS gained.</li>
+        </ul>
+        <div class="formula"><div>Consumer share of tax ≈ E<sub>s</sub> / (E<sub>s</sub> + |E<sub>d</sub>|)</div>
+        <div>If that share is above ½, consumers bear more than half.</div></div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="Tax wedge between price paid and price received">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <line class="curve" stroke="var(--teal)" x1="70" y1="185" x2="265" y2="35"/>
+          <line class="curve" stroke="var(--accent)" x1="70" y1="40" x2="255" y2="185"/>
+          <line class="dash" stroke="var(--muted)" x1="45" y1="72" x2="140" y2="72"/>
+          <line class="dash" stroke="var(--muted)" x1="45" y1="152" x2="140" y2="152"/>
+          <line stroke="var(--amber)" stroke-width="3" x1="140" y1="72" x2="140" y2="152"/>
+          <text x="6" y="76">P_d</text><text x="6" y="156">Pₛ</text>
+          <text x="150" y="116">tax wedge</text>
+          <text x="122" y="218">Q₁</text><text x="240" y="220">Quantity</text>
+          <text x="268" y="32">S</text><text x="55" y="38">D</text>
+        </svg>
+        <figcaption>The wedge is the tax; quantity falls from Q* to Q₁</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> taxing sellers vs. taxing buyers gives the identical outcome. If a question changes who is taxed and asks what changes, the answer is nothing real.</div>
+    <div class="teach"><b>Teach it back:</b> cigarettes have inelastic demand and fairly elastic supply. Who bears most of a cigarette tax, and why does the government like taxing them anyway?</div>
+  </article>
+
+  <article class="card" id="t-external">
+    <div class="kicker">Exam 2 · Weeks 5–8 · Externalities</div>
+    <h2>Externalities: social vs. private</h2>
+    <div class="grid2">
+      <div>
+        <p>An externality is a cost or benefit falling on bystanders: the gap between <b>social</b> and <b>private</b> cost or benefit.</p>
+        <div class="tablewrap"><table>
+          <tr><th>Type</th><th>Gap</th><th>Market does</th><th>Fix</th></tr>
+          <tr><td>Negative production (pollution)</td><td>MSC &gt; MPC</td><td>overproduces</td><td>Pigouvian tax</td></tr>
+          <tr><td>Positive production (beekeeping)</td><td>MSC &lt; MPC</td><td>underproduces</td><td>subsidy</td></tr>
+          <tr><td>Negative consumption (smoking)</td><td>MSB &lt; MPB</td><td>overconsumes</td><td>tax</td></tr>
+          <tr><td>Positive consumption (vaccines, education)</td><td>MSB &gt; MPB</td><td>underconsumes</td><td>subsidy</td></tr>
+        </table></div>
+        <ul class="tight">
+          <li>The efficient quantity is where <b>MSB = MSC</b>. DWL is the triangle between the market quantity and the efficient quantity, bounded by MSB and MSC.</li>
+          <li>Policy pushes quantity toward the efficient level with the same wedge tools as taxes and subsidies: tax the activity with a negative externality, subsidize the one with a positive externality.</li>
+        </ul>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="Negative production externality with MSC above MPC">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <line class="curve" stroke="var(--accent)" x1="70" y1="40" x2="255" y2="185"/>
+          <line class="curve" stroke="var(--teal)" x1="70" y1="185" x2="265" y2="35"/>
+          <line class="curve dash" stroke="var(--amber)" x1="70" y1="145" x2="250" y2="18"/>
+          <text x="252" y="20">MSC</text><text x="268" y="48">MPC</text><text x="55" y="38">MSB</text>
+          <text x="118" y="218">Q*</text><text x="172" y="218">Q_mkt</text>
+          <text x="240" y="220"></text>
+        </svg>
+        <figcaption>Negative production externality: market quantity exceeds the efficient Q*</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> name the curve that shifts. Production externalities move the cost curves (MSC vs. MPC); consumption externalities move the benefit curves (MSB vs. MPB). Mixing them up flips the answer.</div>
+    <div class="teach"><b>Teach it back:</b> explain why a vaccine subsidy and a pollution tax are the same idea with opposite signs.</div>
+  </article>
+
+  <article class="card" id="t-costs">
+    <div class="kicker">Exam 2 · Weeks 5–8 · Production &amp; Costs</div>
+    <h2>Production &amp; costs</h2>
+    <div class="grid2">
+      <div>
+        <div class="formula">
+          <div>TC = FC + VC &nbsp;·&nbsp; AFC = FC/Q &nbsp;·&nbsp; AVC = VC/Q &nbsp;·&nbsp; ATC = TC/Q = AFC + AVC</div>
+          <div>MC = ΔTC/ΔQ = TC(n+1) − TC(n) = VC(n+1) − VC(n)</div>
+          <div>Profit = (P − ATC) × Q</div>
+        </div>
+        <ul class="tight">
+          <li><b>Diminishing marginal product</b>: adding workers to fixed capital eventually adds less output each, so MC eventually rises. That is why supply curves slope up.</li>
+          <li><b>AFC always falls</b> as Q rises (spreading fixed cost). AVC and ATC are U-shaped; ATC lies above AVC and the gap (AFC) shrinks.</li>
+          <li><b>MC crosses AVC and ATC at their minimums.</b> When MC is below ATC, ATC is falling; when MC is above, ATC is rising. Same logic as a GPA and a new grade.</li>
+          <li>In the <b>short run</b> at least one input is fixed, so fixed costs exist. In the <b>long run</b> everything is variable; the LRATC curve is the envelope of short-run ATC curves.</li>
+          <li><b>Economies of scale</b>: LRATC falling. <b>Constant returns</b>: flat. <b>Diseconomies of scale</b>: LRATC rising, usually from coordination problems.</li>
+          <li><b>MPL</b> = ΔQ/ΔL and <b>APL</b> = Q/L. MPL up → MC down; MPL down → MC up. APL up → AVC down; APL down → AVC up. Also MC = wage/MPL.</li>
+          <li><b>Shutdown price</b> = minimum AVC. P below it: shut down short run. P above min AVC but below min ATC: produce at a loss short run. P above min ATC: profit.</li>
+          <li><b>Finding the number of firms:</b> N = Q<sub>d</sub>/q<sub>s</sub>. Read market quantity from the demand graph at the long-run price and one firm's output from its MC graph. Example: price 12 hits demand at 340, each firm makes 2, so N = 170 firms.</li>
+        </ul>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="MC, ATC, and AVC cost curves">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <path class="curve" stroke="var(--accent)" d="M70,150 Q150,95 205,105 Q255,115 285,70"/>
+          <path class="curve" stroke="var(--teal)" d="M70,180 Q150,135 205,142 Q255,150 285,105"/>
+          <path class="curve" stroke="var(--amber)" d="M60,185 Q140,175 185,120 Q225,70 250,30"/>
+          <text x="252" y="28">MC</text><text x="262" y="66">ATC</text><text x="262" y="102">AVC</text>
+          <text x="235" y="220">Quantity</text><text x="4" y="30">Cost</text>
+        </svg>
+        <figcaption>MC cuts ATC and AVC at their lowest points</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> fixed costs never affect MC or the shutdown decision. If a table gives FC and asks for MC, use only the change in TC or VC.</div>
+    <div class="teach"><b>Teach it back:</b> use the GPA analogy to explain why MC must cross ATC at its minimum.</div>
+  </article>
+
+  <div class="blockhead">
+    <div><div class="when">Exam 3 · Nov 19 · Weeks 10–12</div><h2>Exam 3 block</h2><p>Perfect Competition; Monopolies; Oligopoly and Game Theory.</p></div>
+    <button class="btn " data-block-quiz="exam3">Quiz Exam 3 block</button>
+  </div>
+
+  <article class="card" id="t-markets">
+    <div class="kicker">Exam 3 · Weeks 10–12 · Perfect Competition &amp; Monopolies</div>
+    <h2>Perfect competition &amp; monopoly</h2>
+    <div class="grid2">
+      <div>
+        <h3>Perfect competition</h3>
+        <ul class="tight">
+          <li>Many firms, identical product, free entry. The firm is a price taker: <b>P = MR</b>, produce where <b>P = MC</b>.</li>
+          <li>The firm's supply curve is MC above minimum AVC. <b>Shut down</b> in the short run if P &lt; min AVC; <b>exit</b> in the long run if P &lt; min ATC.</li>
+          <li>Entry and exit drive long-run economic profit to zero, with P = min ATC. Accounting profit can still be positive.</li>
+        </ul>
+        <h3>Monopoly</h3>
+        <ul class="tight">
+          <li>One firm, barriers to entry, faces the whole demand curve. To sell one more unit it must cut price on <b>all</b> units, so <b>MR &lt; P</b>.</li>
+          <li>Produce where MR = MC, then charge the price demand allows at that quantity. Markup over MC creates DWL: units valued above cost go unproduced.</li>
+          <li>The markup is bigger when demand is less elastic. A <b>natural monopoly</b> has ATC falling over the relevant range, so one firm is cheapest; forcing P = MC would make it lose money.</li>
+        </ul>
+        <h3>Finding monopoly profit, step by step</h3>
+        <ul class="tight">
+          <li>(1) Quantity where MR = MC. (2) Plug that quantity into demand to find price. (3) Find ATC at that quantity. (4) Profit = (P − ATC) × Q.</li>
+          <li>Barriers to entry: legal barriers, economies of scale, control of essential resources, patents and copyrights. Because of them, monopoly profit can survive in the long run.</li>
+          <li>Efficient price regulation sets P = MC, the competitive outcome. Perfect competition: P = MC, no DWL, efficient scale. Monopoly: P &gt; MC, DWL, inefficient.</li>
+        </ul>
+      </div>
+      <figure>
+        <svg viewBox="0 0 320 230" role="img" aria-label="Monopoly pricing above marginal cost">
+          <line class="axis" x1="45" y1="200" x2="300" y2="200"/><line class="axis" x1="45" y1="200" x2="45" y2="15"/>
+          <line class="curve" stroke="var(--accent)" x1="60" y1="35" x2="270" y2="185"/>
+          <line class="curve dash" stroke="var(--accent)" x1="60" y1="35" x2="185" y2="200"/>
+          <line class="curve" stroke="var(--teal)" x1="60" y1="165" x2="285" y2="95"/>
+          <circle cx="128" cy="128" r="4" fill="var(--ink)"/>
+          <line class="dash" stroke="var(--muted)" x1="128" y1="128" x2="128" y2="84"/>
+          <circle cx="128" cy="84" r="4" fill="var(--ink)"/>
+          <line class="dash" stroke="var(--muted)" x1="45" y1="84" x2="128" y2="84"/>
+          <text x="8" y="88">P_m</text><text x="112" y="218">Q_m</text>
+          <text x="272" y="182">D</text><text x="160" y="196">MR</text><text x="268" y="92">MC</text>
+        </svg>
+        <figcaption>Quantity from MR = MC, price read up to demand</figcaption>
+      </figure>
+    </div>
+    <div class="trap"><b>Exam trap:</b> the monopoly price is never where MR = MC meets demand. Find Q from MR = MC first, then go <b>up</b> to the demand curve for price.</div>
+    <div class="teach"><b>Teach it back:</b> explain why MR is below price for a monopolist but equal to price for a competitive firm, in one sentence each.</div>
+  </article>
+
+  <article class="card" id="t-game">
+    <div class="kicker">Exam 3 · Weeks 10–12 · Oligopoly &amp; Game Theory</div>
+    <h2>Game theory: matrices, Nash &amp; cartels</h2>
+    <ul class="tight">
+      <li>In a payoff matrix, Player 1's number is on the <b>left</b>, Player 2's on the <b>right</b>.</li>
+      <li><b>Player 1:</b> circle the biggest left number in each column. If all circled are in one row, that row is Player 1's <b>dominant strategy</b>.</li>
+      <li><b>Player 2:</b> circle the biggest right number in each row. If all circled are in one column, that column is Player 2's dominant strategy. If numbers tie, circle both.</li>
+      <li>The <b>Nash equilibrium</b> is the box where both numbers are circled: no player can improve by unilaterally changing strategy.</li>
+      <li><b>Backwards induction</b> for game trees: start at the last decision. If Player 2 chooses between (5,3) and (4,4), compare second numbers, 4 &gt; 3, so Player 2 takes the branch to (4,4), and Player 1 anticipates that.</li>
+      <li><b>Cartel cheating:</b> at an agreed monopoly price, each member acts like a price taker (MR = P) and secretly expands output until MC = P. That is why cartels are unstable.</li>
+    </ul>
+    <div class="trap"><b>Exam trap:</b> circle from the choosing player's own numbers only. Player 1 never compares right-hand numbers, Player 2 never compares left-hand ones.</div>
+    <div class="teach"><b>Teach it back:</b> build a 2×2 matrix where both players have a dominant strategy but both end up worse than cooperating, and find the Nash box by circling.</div>
+  </article>
+  <div class="blockhead final">
+    <div><div class="when">Week 14 · Comprehensive final Dec 10 · 25%</div><h2>Final block: price discrimination + everything</h2><p>Price Discrimination came in Week 14, after Exam 3, so it is final-only material. The comprehensive final covers this plus every Exam 1, 2, and 3 topic above.</p></div>
+    <button class="btn primary" data-block-quiz="final">Start comprehensive final quiz</button>
+  </div>
+
+  <article class="card" id="t-pd">
+    <div class="kicker">Week 14 · Final · Price Discrimination</div>
+    <h2>Price discrimination &amp; bundling</h2>
+    <p>Charging different prices for the same good, not explained by cost differences. It requires three conditions: <b>market power</b>, a way to <b>separate buyers</b> by willingness to pay, and <b>no resale</b> (arbitrage) between groups.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Degree</th><th>How it works</th><th>Examples</th><th>Welfare</th></tr>
+      <tr><td><b>1st (perfect)</b></td><td>Each buyer pays exactly their willingness to pay; MR = demand curve</td><td>Negotiated deals, data-driven personalized pricing</td><td>CS = 0, DWL = 0, output is efficient, firm captures all surplus</td></tr>
+      <tr><td><b>2nd (menu pricing)</b></td><td>Buyers self-select from a menu</td><td>Quantity discounts, bundling, two-part tariffs, versions (basic vs. pro)</td><td>Some CS remains; output usually expands</td></tr>
+      <tr><td><b>3rd (group pricing)</b></td><td>Identifiable groups charged different prices</td><td>Student and senior discounts, resident vs. nonresident tuition</td><td>Charge the less elastic group more; set MR₁ = MR₂ = MC</td></tr>
+      <tr><td><b>4th type in your notes: versioning</b></td><td>High- and low-quality versions at different prices; buyers pick one version, not a bundle</td><td>Business vs. economy, student software versions, Tesla software-capping battery range</td><td>Price the high version to leave high types just enough surplus not to switch down</td></tr>
+    </table></div>
+    <ul class="tight">
+      <li>For 3rd degree, the group with <b>more inelastic demand pays the higher price</b>. Equalize marginal revenue across groups and set it equal to MC.</li>
+      <li>A <b>two-part tariff</b> (entry fee plus per-unit price) at P = MC with the fee set to consumer surplus mimics 1st degree: think warehouse clubs and amusement parks.</li>
+      <li><b>Bundling</b> works when valuations are negatively correlated: each type loves one product and is lukewarm on the other, so bundle values are more similar than individual values.</li>
+    </ul>
+    <h3>Worked bundling example</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Buyer type</th><th>Product A</th><th>Product B</th><th>Bundle value</th></tr>
+      <tr><td>Type 1</td><td>14</td><td>6</td><td>20</td></tr>
+      <tr><td>Type 2</td><td>8</td><td>12</td><td>20</td></tr>
+    </table></div>
+    <p>Selling separately (MC = 0): the best single prices are P<sub>A</sub> = 8 (both buy, revenue 16) and P<sub>B</sub> = 6 (both buy, revenue 12), total <b>28</b>. Pricing high for one type only does worse (14 + 12 = 26). Selling only the bundle at P = 20, both types buy: revenue <b>40</b>, CS = 0. <b>Mixed bundling</b> offers the bundle and the separate products together, which can beat both when some buyers value only one item.</p>
+    <p><b>Your handwritten bundling table:</b> separately, P<sub>A</sub> = 12 gives profit 24 with CS = 1 left over, and P<sub>C</sub> = 17 gives profit 17 with CS = 0, total profit 41. The bundle priced just under 22 gives profit <b>42</b> with CS = 1. Mixed bundling there sets P<sub>B</sub> = 20 and P<sub>A</sub> = 15. Lesson: always compare profit scheme by scheme, and find the CS left to the type whose WTP did not set the price. When MC differs across products (MC low vs. MC high), compare price minus MC, not revenue alone.</p>
+    <p><b>Versioning example from your notes:</b> low quality is worth 1000 to Type 1 and 800 to Type 2, so Type 1 must keep 200 of surplus. High quality is worth 2500 to Type 1, so charge 2500 − 200 = <b>2300</b> for the high version. Intentionally making the low version worse (planned obsolescence, software caps) widens the gap and protects the premium price.</p>
+    <p><b>Exam prompts to master:</b> the differences and an example of types 1, 2, 3, and versioning; perfect price discrimination and its DWL (expect many questions); MC low vs. MC high tables; finding leftover consumer surplus; and picking candidate prices from the WTP table instead of assuming the most common WTP wins.</p>
+    <div class="formula"><div>Markup rule: (P − MC)/P = 1/|E<sub>d</sub>| &nbsp;→&nbsp; less elastic demand, bigger markup</div></div>
+    <div class="trap"><b>Exam trap:</b> 1st-degree price discrimination is efficient (no DWL) but leaves consumers with zero surplus. "Efficient" and "good for consumers" are different claims; questions love separating them.</div>
+    <div class="teach"><b>Teach it back:</b> invent two buyer types and show, with numbers, why a bundle can beat separate pricing. Then say what breaks if buyers can resell.</div>
+  </article>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="panel" id="panel-cards">
+  <h2>Definition flashcards</h2>
+  <p class="lede">Say the definition out loud before you flip. Mark each card honestly; the ones you miss come back.</p>
+  <div class="controls">
+    <label>Deck
+      <select id="deckSel">
+        <option value="all">All terms (comprehensive final)</option>
+        <option value="exam1">Exam 1 block (Weeks 1–4)</option>
+        <option value="exam2">Exam 2 block (Weeks 5–8)</option>
+        <option value="exam3">Exam 3 block (Weeks 10–12)</option>
+        <option value="final">Week 14 price discrimination</option>
+        <option value="missed">Still learning only</option>
+      </select>
+    </label>
+    <button class="btn small" id="shuffleBtn">Shuffle</button>
+    <span class="status" id="cardCount"></span>
+  </div>
+  <button class="flash" id="flashCard" aria-label="Flashcard, activate to flip">
+    <span>
+      <span class="term" id="flashTerm"></span>
+      <span class="def hidden" id="flashDef"></span>
+      <span class="hint" id="flashHint">Tap to reveal the definition</span>
+    </span>
+  </button>
+  <div class="quizfoot">
+    <button class="btn" id="cardPrev">← Previous</button>
+    <span>
+      <button class="btn" id="cardMiss">Still learning</button>
+      <button class="btn teal" id="cardKnow">I know this</button>
+    </span>
+    <button class="btn" id="cardNext">Next →</button>
+  </div>
+  <p class="status" id="cardScore"></p>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="panel" id="panel-quiz">
+  <h2>Practice quiz</h2>
+  <p class="lede">Pick an exam block, then optionally narrow to one topic inside it. The <b>comprehensive final</b> pool covers everything, including Week 14 price discrimination, for the <b>December 10 final (25% of the grade)</b>. Use <b>Practice mode</b> for instant feedback, or <b>Exam mode</b> to hide answers until the end like the real final.</p>
+  <div class="controls" id="quizControls">
+    <label>Exam block
+      <select id="quizBlock">
+        <option value="final" selected>Comprehensive final · Dec 10 · 25%</option>
+        <option value="exam1">Exam 1 · Weeks 1–4</option>
+        <option value="exam2">Exam 2 · Weeks 5–8</option>
+        <option value="exam3">Exam 3 · Weeks 10–12</option>
+      </select>
+    </label>
+    <label>Topic drill
+      <select id="quizTopic">
+        <option value="all">Mixed (whole block)</option>
+        <option value="ppf">PPF &amp; trade</option>
+        <option value="sd">Supply &amp; demand</option>
+        <option value="surplus">Surplus &amp; controls</option>
+        <option value="elasticity">Elasticity</option>
+        <option value="tax">Taxes &amp; subsidies</option>
+        <option value="external">Externalities</option>
+        <option value="costs">Costs &amp; firms</option>
+        <option value="markets">Competition, monopoly &amp; game theory</option>
+        <option value="pd">Price discrimination</option>
+        <option value="def">Definitions only</option>
+      </select>
+    </label>
+    <label>Questions
+      <select id="quizCount">
+        <option value="10">10 quick</option>
+        <option value="20" selected>20 standard</option>
+        <option value="30">30 final-style</option>
+        <option value="999">Everything</option>
+      </select>
+    </label>
+    <label>Mode
+      <select id="quizMode">
+        <option value="practice">Practice (instant feedback)</option>
+        <option value="exam">Exam (answers at the end)</option>
+      </select>
+    </label>
+    <button class="btn primary" id="quizStart">Start quiz</button>
+  </div>
+  <div id="quizArea" class="hidden">
+    <div class="progress"><i id="quizProg"></i></div>
+    <div class="qmeta"><span class="tag" id="qTag"></span><span class="tag teal" id="qKind"></span><span id="qPos"></span><span id="qScoreLive"></span></div>
+    <p class="qtext" id="qText"></p>
+    <div class="answers" id="qAnswers"></div>
+    <div class="explain" id="qExplain"></div>
+    <div class="quizfoot">
+      <button class="btn" id="quizQuit">End quiz</button>
+      <button class="btn primary hidden" id="qNext">Next question →</button>
+    </div>
+  </div>
+  <div id="quizResult" class="hidden"></div>
+</section>
+
+<!-- ================= GROUP ================= -->
+<section class="panel" id="panel-group">
+  <h2>Group game</h2>
+  <p class="lede">One person hosts and gets a room code. Everyone else opens this page, enters the code, and answers the same questions at the same time, Kahoot-style, with points for speed and an explanation after each question. Connections are encrypted peer-to-peer between your browsers; share the code only with your group.</p>
+
+  <div id="groupHome">
+    <div class="grid2">
+      <div class="card" style="margin:0">
+        <h3>Host a room</h3>
+        <div class="controls">
+          <label>Your name <input type="text" id="hostName" maxlength="20" placeholder="e.g. Evan"></label>
+          <label>Questions
+            <select id="hostCount"><option value="10">10</option><option value="15" selected>15</option><option value="20">20</option></select>
+          </label>
+          <label>Exam block
+            <select id="hostTopic">
+              <option value="final" selected>Comprehensive final · Dec 10</option>
+              <option value="exam1">Exam 1 · Weeks 1–4</option>
+              <option value="exam2">Exam 2 · Weeks 5–8</option>
+              <option value="exam3">Exam 3 · Weeks 10–12</option>
+              <option value="pd">Week 14 price discrimination</option>
+              <option value="def">Definitions</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn primary" id="hostBtn">Create room</button>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>Join a room</h3>
+        <div class="controls">
+          <label>Your name <input type="text" id="joinName" maxlength="20" placeholder="e.g. Sam"></label>
+          <label>Room code <input type="text" id="joinCode" maxlength="6" placeholder="ABC123" style="text-transform:uppercase"></label>
+        </div>
+        <button class="btn teal" id="joinBtn">Join room</button>
+      </div>
+    </div>
+    <p class="status" id="groupStatus"></p>
+    <div class="card">
+      <h3>No group handy?</h3>
+      <p style="margin:8px 0">Run the same timed, points-based format solo against the clock.</p>
+      <button class="btn" id="soloBtn">Solo comprehensive final round (15 questions)</button>
+    </div>
+  </div>
+
+  <div id="groupLobby" class="hidden">
+    <div class="card" style="text-align:center">
+      <p class="status">Room code, share it with your group</p>
+      <div class="roomcode" id="roomCodeText"></div>
+      <button class="btn small" id="copyCode">Copy code</button>
+      <div class="players" id="lobbyPlayers" style="justify-content:center"></div>
+      <p class="status" id="lobbyStatus"></p>
+      <button class="btn primary hidden" id="startGameBtn">Start game</button>
+      <button class="btn" id="leaveBtn">Leave room</button>
+    </div>
+  </div>
+
+  <div id="groupPlay" class="hidden">
+    <div class="qmeta"><span class="tag" id="gTag"></span><span id="gPos"></span><span id="gAnswered"></span></div>
+    <div class="timerbar"><i id="gTimer"></i></div>
+    <p class="qtext" id="gText"></p>
+    <div class="answers" id="gAnswers"></div>
+    <div class="explain" id="gExplain"></div>
+    <div id="gBoard" style="margin-top:18px"></div>
+    <div class="quizfoot">
+      <button class="btn" id="gLeave">Leave game</button>
+      <button class="btn primary hidden" id="gNext">Next question →</button>
+    </div>
+  </div>
+  <div id="groupFinal" class="hidden"></div>
+</section>
+
+<!-- ================= FORMULAS ================= -->
+<section class="panel" id="panel-formulas">
+  <h2>Formula sheet</h2>
+  <p class="lede">Everything on one screen. Print this page from your browser if you want a paper copy.</p>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h3>Foundations &amp; welfare</h3>
+      <div class="formula">
+        <div>Opportunity cost = give / get</div>
+        <div>CS = ½ (max WTP − P) Q</div>
+        <div>PS = ½ (P − min cost) Q</div>
+        <div>Tax wedge: P_d − P_s = tax; revenue = tax × Q₁</div>
+        <div>Subsidy cost = subsidy × Q traded</div>
+        <div>Consumer tax share ≈ E_s / (E_s + |E_d|)</div>
+      </div>
+      <h3 style="margin-top:16px">Elasticity</h3>
+      <div class="formula">
+        <div>E_d = %ΔQ_d / %ΔP = (dQ/dP)(P/Q)</div>
+        <div>E_s = %ΔQ_s / %ΔP</div>
+        <div>E_I = %ΔQ / %ΔI &nbsp;( + normal, − inferior )</div>
+        <div>E_x,y = %ΔQ_x / %ΔP_y &nbsp;( + substitutes, − complements )</div>
+        <div>|E_d| &gt; 1 elastic · &lt; 1 inelastic · = 1 unit</div>
+      </div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>Costs &amp; firm decisions</h3>
+      <div class="formula">
+        <div>TC = FC + VC</div>
+        <div>AFC = FC/Q · AVC = VC/Q · ATC = TC/Q</div>
+        <div>MC = ΔTC/ΔQ = ΔVC/ΔQ</div>
+        <div>Profit = (P − ATC) Q</div>
+        <div>Produce where MR = MC (P = MC if competitive)</div>
+        <div>Shut down if P &lt; min AVC · Exit if P &lt; min ATC</div>
+      </div>
+      <h3 style="margin-top:16px">Pricing power</h3>
+      <div class="formula">
+        <div>Markup: (P − MC)/P = 1/|E_d|</div>
+        <div>3rd-degree PD: MR₁ = MR₂ = MC</div>
+        <div>1st-degree PD: CS = 0, DWL = 0</div>
+        <div>Efficient quantity: MSB = MSC</div>
+        <div>Versioning: high price = high WTP − surplus left to high type</div>
+        <div>N firms = Q_d / q_s · MC = wage / MPL</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Sign-checks to run before you answer</h3>
+    <ul class="tight">
+      <li>Own-price change → movement along. Anything else → shift.</li>
+      <li>Double shift → one variable is ambiguous. Name it.</li>
+      <li>Binding control → quantity traded is the short side.</li>
+      <li>Elastic demand → price and revenue move in opposite directions.</li>
+      <li>Tax burden → the inelastic side pays, whoever is taxed on paper.</li>
+      <li>Externality → production moves cost curves, consumption moves benefit curves.</li>
+      <li>Monopoly → Q from MR = MC, price from demand above it.</li>
+      <li>Price discrimination → higher price to the less elastic group.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  ECON 221-002 with Professor John Gordanier, organized by the syllabus exam blocks (Exam 1 Weeks 1–4, Exam 2 Weeks 5–8, Exam 3 Weeks 10–12, Week 14 price discrimination, comprehensive final December 10). Built from Evan's Econ 221 notes (Google Doc) and handwritten exam pages: PPF, supply and demand with the coffee and movies examples, surplus and price controls, elasticity, taxes and subsidies, externalities, production and costs, monopoly, price discrimination types 1-3 plus versioning and bundling, and game theory. Practice questions turn those definitions, worked examples, and exam prompts into questions with worked explanations.
+</footer>
+</main>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* tabs */
+var tabBtns=document.querySelectorAll("nav.tabs button");
+function showTab(name){
+  tabBtns.forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===name?"true":"false")});
+  document.querySelectorAll("section.panel").forEach(function(p){p.classList.toggle("active",p.id==="panel-"+name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+tabBtns.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.goto)})});
+
+/* ---------- flashcards ---------- */
+var CARDS=[
+["Opportunity cost","The value of the best alternative you give up. On the PPF: give divided by get."],
+["Absolute advantage","Producing more output than someone else (or using fewer inputs)."],
+["Comparative advantage","Having the lower opportunity cost of producing a good. This is what drives trade."],
+["Equilibrium","Where Qd = Qs. With Qd = a − bP and Qs = c + dP, P* = (a − c)/(b + d) and Q* = a − bP*."],
+["Demand intercept (a)","In Qd = a − bP, a is tied to the maximum price someone would pay for the first unit."],
+["Shortage","Quantity demanded is greater than quantity supplied. Caused by a binding price ceiling."],
+["Surplus (market)","Quantity supplied is greater than quantity demanded. Caused by a binding price floor."],
+["Price ceiling","A legal maximum price. It binds below equilibrium and causes a shortage."],
+["Price floor","A legal minimum price. It binds above equilibrium and causes a surplus."],
+["Consumer surplus","Value to buyers minus amount paid: the area under demand and above price. ½ × base × height."],
+["Producer surplus","Amount received minus cost to sellers: the area above supply and below price. ½ × base × height."],
+["Deadweight loss","Loss of total surplus when the market is not at the efficient quantity: ½ × change in quantity × gap between WTP and cost."],
+["Efficient allocation","Total surplus is maximized; marginal benefit equals marginal cost (MB = MC)."],
+["Height of demand","Marginal benefit: the maximum a consumer will pay for the next unit."],
+["Height of supply","Marginal cost: the minimum a seller must be paid for the next unit."],
+["Tax wedge","Pb − Ps: what buyers pay minus what sellers receive equals the tax. Revenue = tax × quantity."],
+["Tax incidence","How the tax burden is divided. The more inelastic side bears more of it."],
+["Subsidy wedge","Ps − Pb: sellers receive more than buyers pay. Cost = subsidy × quantity. Creates DWL from overproduction."],
+["Price elasticity of demand","Ed = %ΔQd / %ΔP. Use the absolute value: above 1 elastic, below 1 inelastic, equal to 1 unit elastic."],
+["Cross-price elasticity","Exy = %ΔQx / %ΔPy. Positive means substitutes, negative means complements, zero means unrelated."],
+["Income elasticity","Ei = %ΔQ / %ΔI. Positive normal, negative inferior, above 1 luxury, between 0 and 1 necessity."],
+["Marginal product of labor","MPL = change in quantity / change in labor. When MPL falls, MC rises."],
+["Average product of labor","APL = quantity / labor. When APL rises, AVC falls."],
+["Marginal cost","MC = ΔTC/ΔQ = ΔVC/ΔQ = wage / MPL. Crosses AVC and ATC at their minimums."],
+["Average total cost","ATC = TC/Q = AFC + AVC. Profit = (P − ATC) × Q."],
+["Shutdown price","Minimum AVC. Below it, shut down in the short run; above it, produce."],
+["Efficient scale","The quantity where ATC is minimized. Long-run competitive equilibrium sits here: P = MC = ATC."],
+["Number of firms (long run)","N = Qd / qs: market quantity demanded at the long-run price divided by one firm's output."],
+["Monopoly","One seller, protected by barriers to entry. Produces where MR = MC, charges the demand price, so P > MC and DWL results."],
+["Natural monopoly","Arises from economies of scale: ATC keeps falling over the relevant range of output."],
+["1st-degree price discrimination","Perfect price discrimination: charge each consumer their maximum WTP. CS = 0, DWL = 0, producer surplus maximized."],
+["2nd-degree price discrimination","Everyone faces the same price menu and self-selects. The firm knows the distribution of WTP, not who you are. Bundling and quantity discounts live here."],
+["3rd-degree price discrimination","Different prices to different observable groups. The less elastic group pays the higher price."],
+["Versioning","Offering high- and low-quality versions at different prices, like business vs. economy or a software-capped Tesla. Buyers pick one version; it is not a bundle."],
+["Bundling","Selling products together for one price. Works when buyer types value the products in opposite ways; zeros in valuations can break it."],
+["Dominant strategy","A strategy that is best no matter what the other player does."],
+["Nash equilibrium","An outcome where no player can improve by unilaterally changing strategy. In the matrix, the box where both numbers are circled."],
+["Backwards induction","Solve a game tree from the end: at each later decision, pick the branch with the higher payoff for the player choosing."],
+["Cartel cheating","At an agreed monopoly price each member acts like a price taker (MR = P) and secretly expands output until MC = P."],
+["Externality","The difference between social and private cost or benefit. Negative when social cost exceeds private cost."]
+];
+var cardOrder=CARDS.map(function(_,i){return i}),cardPos=0,cardFlipped=false,cardKnown={},cardMissed={};
+/* card indices by syllabus block: 0-14 Exam 1, 15-27 + 39 Exam 2, 28-29 + 35-38 Exam 3, 30-34 Week 14 */
+var CARD_BLOCKS={exam1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],
+  exam2:[15,16,17,18,19,20,21,22,23,24,25,26,27,39],
+  exam3:[28,29,35,36,37,38],final:[30,31,32,33,34]};
+function currentDeck(){
+  var v=$("deckSel").value;
+  if(v==="missed"){
+    var m=cardOrder.filter(function(i){return cardMissed[i]});
+    return m.length?m:cardOrder;
+  }
+  if(CARD_BLOCKS[v])return cardOrder.filter(function(i){return CARD_BLOCKS[v].indexOf(i)>=0});
+  return cardOrder;
+}
+function renderCard(){
+  var deck=currentDeck();
+  if(cardPos>=deck.length)cardPos=0;
+  if(cardPos<0)cardPos=deck.length-1;
+  var c=CARDS[deck[cardPos]];
+  $("flashTerm").textContent=c[0];
+  $("flashDef").textContent=c[1];
+  $("flashTerm").classList.toggle("hidden",cardFlipped);
+  $("flashDef").classList.toggle("hidden",!cardFlipped);
+  $("flashHint").textContent=cardFlipped?"Tap to see the term again":"Tap to reveal the definition";
+  $("cardCount").textContent="Card "+(cardPos+1)+" of "+deck.length;
+  var k=Object.keys(cardKnown).length,ms=Object.keys(cardMissed).length;
+  $("cardScore").textContent=k+" known · "+ms+" still learning · "+CARDS.length+" total terms";
+}
+$("flashCard").addEventListener("click",function(){cardFlipped=!cardFlipped;renderCard()});
+$("cardNext").addEventListener("click",function(){cardPos++;cardFlipped=false;renderCard()});
+$("cardPrev").addEventListener("click",function(){cardPos--;cardFlipped=false;renderCard()});
+$("shuffleBtn").addEventListener("click",function(){cardOrder=shuffle(cardOrder);cardPos=0;cardFlipped=false;renderCard()});
+$("deckSel").addEventListener("change",function(){cardPos=0;cardFlipped=false;renderCard()});
+$("cardKnow").addEventListener("click",function(){var i=currentDeck()[cardPos];cardKnown[i]=1;delete cardMissed[i];cardPos++;cardFlipped=false;renderCard()});
+$("cardMiss").addEventListener("click",function(){var i=currentDeck()[cardPos];cardMissed[i]=1;delete cardKnown[i];cardPos++;cardFlipped=false;renderCard()});
+renderCard();
+</script>
+<script>
+"use strict";
+/* Question bank built from Evan's Econ 221 notes: definitions, worked examples, exam prompts.
+   Format: [topic, kind, question, [options], correctIndex, explanation] */
+var TOPIC_LABELS={ppf:"PPF & trade",sd:"Supply & demand",surplus:"Surplus & controls",elasticity:"Elasticity",tax:"Taxes & subsidies",external:"Externalities",costs:"Production & costs",markets:"Competition, monopoly & game theory",pd:"Price discrimination",def:"Definitions"};
+/* Syllabus blocks: Exam 1 Wk 1-4, Exam 2 Wk 5-8 (incl. production & costs), Exam 3 Wk 10-12, Week 14 PD on the final only */
+var EXAM_BLOCKS={exam1:["ppf","sd","surplus"],exam2:["elasticity","tax","external","costs"],exam3:["markets"]};
+var QUESTIONS=[
+["ppf","Definition","Opportunity cost is best defined as:",["The money price of a good","The value of the best alternative given up","Total cost divided by quantity","The cost of producing one more unit"],1,"Opportunity cost is what you sacrifice: on the PPF it is give divided by get."],
+["ppf","Graph","On a bowed-out PPF, where is the opportunity cost of the horizontal good highest?",["At the top of the frontier","In the middle","At the bottom of the frontier","It is constant everywhere"],2,"Your notes: bottom of the PPF is the highest opportunity cost, top is the lowest, because resources get worse suited as you specialize."],
+["ppf","Definition","Comparative advantage means:",["Producing more output than anyone else","Using the newest technology","Having the lower opportunity cost","Charging the lowest price"],2,"Absolute advantage is producing more. Comparative advantage is lower opportunity cost, and that is what drives trade."],
+["ppf","Calculation","A worker can produce 20 wheat or 10 cloth in a day. The opportunity cost of 1 cloth is:",["½ wheat","2 wheat","10 wheat","20 wheat"],1,"Give up 20 wheat to get 10 cloth, so each cloth costs 20/10 = 2 wheat."],
+["ppf","Concept","A point inside the PPF is:",["Efficient","Unattainable","Inefficient: resources are unemployed or misused","The profit-maximizing point"],2,"On the frontier is efficient, inside is inefficient, outside is unattainable with current resources and technology."],
+["ppf","Concept","The PPF bows outward because:",["Prices rise as output rises","Opportunity cost increases as resources are less suited to the expanding good","Demand falls","Fixed costs are spread over more units"],1,"Increasing opportunity cost: the first resources moved are the best suited, later ones are not."],
+["sd","Calculation","Demand is Qd = 100 − 2P and supply is Qs = 20 + 2P. Equilibrium price P* is:",["10","20","30","40"],1,"P* = (a − c)/(b + d) = (100 − 20)/(2 + 2) = 20. Then Q* = 100 − 40 = 60."],
+["sd","Calculation","Coffee: demand P = 12 − Q, supply P = Q. Equilibrium is:",["P = 4, Q = 8","P = 6, Q = 6","P = 8, Q = 4","P = 12, Q = 0"],1,"Set 12 − Q = Q, so Q = 6 and P = 6. This is the worked example from your notes."],
+["sd","Calculation","Movies: demand is P = 7 − Q/2. At a price of $4, how many movies, and what is the WTP for the 4th movie?",["6 movies; WTP for the 4th is $5","4 movies; WTP is $4","6 movies; WTP is $4","2 movies; WTP is $6"],0,"Q = 2(7 − P) = 6 at P = 4. WTP for the 4th is the height of demand at Q = 4: P = 7 − 2 = $5."],
+["sd","Definition","The height of the demand curve at a quantity measures:",["Marginal cost","Marginal benefit: the maximum WTP for the next unit","Average cost","Consumer surplus"],1,"Height of demand = marginal benefit. Height of supply = marginal cost."],
+["sd","Shift","Income rises and the good is inferior. Demand shifts ___ and price and quantity ___.",["Right; both rise","Left; both fall","Right; price falls","Left; quantity rises"],1,"Inferior good: income up, demand down (left), so P down and Q down."],
+["sd","Shift","The price of a complement falls. Demand for this good shifts:",["Left, price and quantity fall","Right, price and quantity rise","It does not shift, only quantity demanded changes","Right, price falls and quantity rises"],1,"Complements go together: cheaper complement, more demand for this good."],
+["sd","Shift","The price of a substitute falls. Demand for this good:",["Shifts right","Shifts left","Moves along the curve","Becomes perfectly elastic"],1,"Substitutes replace one another: a cheaper substitute pulls buyers away, demand shifts left, P and Q fall."],
+["sd","Shift","Technology improves in production. Supply shifts ___; price ___ and quantity ___.",["Left; up; down","Right; down; up","Right; up; up","Left; down; down"],1,"Better technology lowers cost of production: supply right, P down, Q up."],
+["sd","Shift","Buyers expect higher prices next month. Current demand:",["Shifts left","Shifts right, price and quantity rise","Does not change","Shifts right, price falls"],1,"Expectations are a demand shifter: buy now before the increase."],
+["sd","Shift","The cost of production rises. Supply shifts ___; price ___ and quantity ___.",["Right; down; up","Left; up; down","Left; down; up","Right; up; down"],1,"Higher input costs shift supply left: P up, Q down. Same direction as a tax increase."],
+["sd","Shift","More firms enter the market. Supply shifts ___ and price ___.",["Left; rises","Right; falls","Right; rises","Left; falls"],1,"Number of firms is a supply shifter: more firms, supply right, P down, Q up."],
+["sd","Concept","A change in the good's own price causes:",["A shift of demand","A movement along the demand curve","A shift of supply","A change in tastes"],1,"Own price moves you along the curve. Tastes, income, other prices, expectations, and population shift it."],
+["surplus","Definition","Consumer surplus equals:",["Amount paid minus value to buyers","Value to buyers minus amount paid: area under demand, above price","Area above supply, below price","Price times quantity"],1,"CS is the triangle between demand (WTP) and the price line: ½ × base × height."],
+["surplus","Definition","Producer surplus equals:",["Amount received minus cost to sellers: area above supply, below price","Value to buyers minus amount paid","Total revenue minus fixed cost","The tax wedge times quantity"],0,"PS is between the price line and supply (cost): ½ × base × height."],
+["surplus","Calculation","Coffee (demand P = 12 − Q, supply P = Q) has a price ceiling of $3. Quantity consumed and the shortage are:",["Consumed 9, shortage 6","Consumed 3, shortage 6","Consumed 6, no shortage","Consumed 3, surplus 6"],1,"At $3: Qd = 9, Qs = 3. Only 3 trade (the short side), shortage = 9 − 3 = 6."],
+["surplus","Calculation","Coffee (demand P = 12 − Q, supply P = Q) has a price floor of $9. Quantity consumed and the surplus are:",["Consumed 9, surplus 6","Consumed 3, surplus 6","Consumed 6, surplus 3","Consumed 3, shortage 6"],1,"At $9: Qd = 3, Qs = 9. Only 3 trade, surplus = 9 − 3 = 6."],
+["surplus","Calculation","Coffee market at price $2 (demand P = 12 − Q, supply P = Q):",["Qd = 10, Qs = 2, shortage 8","Qd = 2, Qs = 10, surplus 8","Qd = 10, Qs = 2, surplus 8","Equilibrium"],0,"Qd = 12 − 2 = 10; Qs = 2. Shortage = 8. At $10 it flips: surplus 8."],
+["surplus","Definition","Deadweight loss is:",["Government tax revenue","The loss of total surplus from trades that no longer happen","Consumer surplus after a tax","Fixed cost that cannot be recovered"],1,"DWL = ½ × change in quantity × gap between buyer WTP and seller cost, between Q* and the new quantity."],
+["surplus","Concept","An efficient allocation is where:",["Price is lowest","Total surplus is maximized and MB = MC","Producer surplus is maximized","Quantity is maximized"],1,"Efficiency is MB = MC: every unit worth more than it costs gets produced, and no unit worth less does."],
+["surplus","Concept","A price ceiling set above equilibrium:",["Creates a shortage","Creates a surplus","Has no effect; it does not bind","Creates DWL"],2,"Ceilings bind only below equilibrium, floors only above it."],
+["elasticity","Definition","Price elasticity of demand Ed equals:",["%ΔP / %ΔQd","%ΔQd / %ΔP, read in absolute value","ΔQ/ΔP with no percentages","%ΔQ / %ΔIncome"],1,"Ed = %ΔQd/%ΔP, or point form (dQ/dP)(P/Q). It is negative; classify with |Ed|."],
+["elasticity","Calculation","Price rises 10% and quantity demanded falls 20%. Ed and classification:",["−0.5, inelastic","−2, elastic","−2, inelastic","−0.5, elastic"],1,"Ed = −20/10 = −2. |Ed| > 1 means elastic."],
+["elasticity","Concept","Demand is inelastic and price rises. Total revenue:",["Falls","Rises","Stays the same","Becomes zero"],1,"Inelastic: quantity falls proportionally less than price rises, so TR = P × Q rises. Elastic is the opposite."],
+["elasticity","Concept","|Ed| = 1 means:",["Perfectly inelastic","Unit elastic: price changes leave total revenue unchanged","Perfectly elastic","Demand is vertical"],1,"Unit elastic is the revenue peak. |Ed| = 0 is perfectly inelastic (vertical); infinity is perfectly elastic (horizontal)."],
+["elasticity","Calculation","Midpoint method: price goes $4 to $6, quantity 100 to 60. Ed is:",["−2.0","−1.25","−0.8","−0.5"],1,"%ΔQ = −40/80 = −50%; %ΔP = 2/5 = 40%. Ed = −50/40 = −1.25, elastic."],
+["elasticity","Definition","Cross-price elasticity Exy > 0 means the goods are:",["Complements","Substitutes","Inferior","Unrelated"],1,"Price of Y up, demand for X up: substitutes. Exy < 0 complements, Exy = 0 unrelated."],
+["elasticity","Calculation","The price of Y rises 10% and quantity of X falls 5%. Exy equals ___ and the goods are ___.",["−0.5; complements","0.5; substitutes","−2; complements","2; substitutes"],0,"Exy = −5/10 = −0.5. Negative means complements."],
+["elasticity","Definition","Income elasticity Ei < 0 means the good is:",["Normal","A luxury","Inferior","A necessity"],2,"Ei > 0 normal (above 1 luxury, 0 to 1 necessity); Ei < 0 inferior."],
+["elasticity","Calculation","Income rises 20%, quantity demanded rises 30%. Ei is ___ and the good is a ___.",["1.5; luxury","0.67; necessity","−1.5; inferior","1.5; necessity"],0,"Ei = 30/20 = 1.5 > 1, so it is a luxury (a normal good with strong income response)."],
+["elasticity","Concept","Which makes demand MORE elastic?",["Fewer substitutes","A longer time horizon","Being a necessity","A smaller share of income"],1,"More substitutes, longer horizon, luxury status, narrow market definition, and bigger budget share all raise elasticity."],
+["elasticity","Concept","Determinants of supply elasticity include:",["Tastes and population","Time horizon, availability of inputs, mobility of factors","Income and substitutes","Number of buyers"],1,"Supply responds more when there is time, available inputs, and mobile factors of production."],
+["tax","Definition","A per-unit tax creates a wedge equal to:",["Ps − Pb","Pb − Ps","Pb + Ps","Tax times quantity"],1,"Buyers pay Pb, sellers receive Ps, and Pb − Ps = the tax. Revenue = tax × quantity traded."],
+["tax","Concept","Who bears more of a tax?",["Whoever is legally taxed","The more elastic side","The more inelastic side","Always consumers"],1,"Incidence follows elasticity, not the law. The inelastic side cannot walk away, so it bears more. If consumers bear over half, they pay more of the tax."],
+["tax","Concept","A tax on a good causes Pb to ___, Ps to ___, and quantity to ___.",["Fall; rise; rise","Rise; fall; fall","Rise; rise; fall","Fall; fall; rise"],1,"Tax: buyers pay more, sellers keep less, fewer trades happen, and DWL appears."],
+["tax","Concept","A subsidy causes Pb to ___, Ps to ___, and quantity to ___.",["Rise; fall; fall","Fall; rise; rise","Fall; fall; fall","Rise; rise; rise"],1,"Subsidy wedge is Ps − Pb. Quantity rises past the efficient level, so DWL comes from overproduction. Cost = subsidy × quantity."],
+["tax","Calculation","A $2 per-unit tax leaves 40 units traded. Tax revenue is:",["$20","$42","$80","$2"],2,"Revenue is the rectangle: tax × quantity = 2 × 40 = $80."],
+["external","Definition","An externality is:",["A tax on imports","The difference between social and private cost or benefit","Any government regulation","A change in tastes"],1,"Negative when social cost exceeds private cost, as with pollution. The four graphs: positive/negative crossed with consumption/production."],
+["external","Graph","Negative production externality (pollution): the market quantity is ___ the efficient quantity because MSC is ___ MPC.",["Below; below","Above; above","Equal to; equal to","Above; below"],1,"MSC > MPC, so the market overproduces. DWL is the triangle between market Q and efficient Q, bounded by MSB and MSC."],
+["external","Graph","Positive consumption externality (vaccines, education): MSB is ___ MPB and the market ___ .",["Below; overconsumes","Above; underconsumes","Equal; is efficient","Above; overconsumes"],1,"Social benefit exceeds private benefit, so too little is consumed without a subsidy."],
+["external","Graph","Negative consumption externality (smoking):",["MSB < MPB, market overconsumes","MSB > MPB, market underconsumes","MSC < MPC, market underproduces","No DWL"],0,"Bystanders bear part of the cost, so private benefit overstates social benefit."],
+["external","Graph","Positive production externality (beekeeping):",["MSC > MPC, overproduction","MSC < MPC, underproduction","MSB < MPB, overconsumption","Efficient without policy"],1,"Production creates benefits for others, social cost is below private cost, and the market produces too little."],
+["costs","Definition","Marginal product of labor MPL equals:",["Quantity / labor","Change in quantity / change in labor","Wage / quantity","Change in cost / change in quantity"],1,"MPL = ΔQ/ΔL. APL = Q/L. When MPL falls, MC rises."],
+["costs","Calculation","The wage is $20 and MPL is 4 units per worker. MC is:",["$80","$5","$24","$0.20"],1,"MC = wage / MPL = 20/4 = $5 per unit."],
+["costs","Concept","When APL rises, AVC:",["Rises","Falls","Is unchanged","Equals ATC"],1,"APL up means AVC down; APL down means AVC up. Mirror image, like MPL and MC."],
+["costs","Graph","MC crosses AVC and ATC:",["At their maximums","At their minimum points","Where they cross each other","At quantity zero"],1,"MC, ATC, and AVC are U-shaped, and MC cuts AVC and ATC at their minimums."],
+["costs","Calculation","FC = 100, VC = 200, Q = 10. ATC, AVC, and AFC are:",["ATC 30, AVC 20, AFC 10","ATC 20, AVC 30, AFC 10","ATC 30, AVC 10, AFC 20","ATC 300, AVC 200, AFC 100"],0,"TC = 300, ATC = 300/10 = 30. AVC = 200/10 = 20. AFC = 100/10 = 10."],
+["costs","Calculation","Total cost rises from $300 at 10 units to $340 at 12 units. MC over those units is:",["$40","$20","$340","$28.33"],1,"MC = ΔTC/ΔQ = 40/2 = $20. If output changes by more than one unit, divide by the change in quantity."],
+["costs","Definition","The shutdown price is:",["Minimum ATC","Minimum AVC","Where MC = ATC","The equilibrium price"],1,"P below min AVC: shut down in the short run. P above min AVC: produce, even at a loss if P is below min ATC."],
+["costs","Concept","Price is above min AVC but below min ATC. A competitive firm should:",["Shut down immediately","Keep producing in the short run at a loss","Exit the industry today","Raise its price"],1,"It covers variable cost and part of fixed cost. Exit is the long-run decision if P stays below min ATC."],
+["costs","Concept","In long-run perfect competition:",["Firms earn economic profit","P = MC = ATC at the efficient scale, zero economic profit","P > ATC always","There is DWL"],1,"Entry pushes price down, exit pushes it up, until P = ATC at ATC minimum. No DWL, efficient scale."],
+["costs","Calculation","Long-run price is 12. Market demand at that price is 340 and each firm produces qs = 2. Number of firms N is:",["680","170","340","20"],1,"N = Qd/qs = 340/2 = 170 firms."],
+["costs","Concept","Short run vs. long run:",["Short run: all inputs variable","Short run: some inputs fixed; long run: all inputs variable and firms enter or exit","Long run: fixed costs exist","They are the same"],1,"Profit attracts entry, supply rises, price falls to zero profit. Losses cause exit until losses are zero."],
+["costs","Concept","MC eventually rises because of:",["Economies of scale","Diminishing marginal product","Fixed costs","Price discrimination"],1,"Adding workers to fixed capital adds less output each time, so each extra unit costs more."],
+["markets","Definition","A monopolist maximizes profit by producing where ___ and charging ___.",["P = MC; the MC price","MR = MC; the highest price demand allows for that quantity","MR = 0; the ATC price","P = ATC; the demand price"],1,"Steps: quantity at MR = MC, price from demand, ATC at that quantity, profit = (P − ATC) × Q."],
+["markets","Concept","Monopoly price is ___ MC, which creates ___.",["Equal to; no DWL","Above; DWL from producing less than the efficient quantity","Below; a surplus","Above; zero profit always"],1,"Efficient quantity is where MC = demand (MSC = MSB). Monopoly stops short of it."],
+["markets","Calculation","Monopoly: MR = MC at Q = 10, demand price there is $30, ATC is $22. Profit is:",["$80","$300","$220","$8"],0,"Profit = (P − ATC) × Q = (30 − 22) × 10 = $80."],
+["markets","Definition","A natural monopoly arises from:",["Patents","Economies of scale: ATC falling over the relevant range","Control of resources","Legal barriers only"],1,"One firm can supply the market cheapest. Other barriers: legal barriers, essential resources, patents and copyrights."],
+["markets","Concept","Efficient price regulation of a monopoly sets:",["P = ATC","P = MC","P at the monopoly level","Quantity to zero"],1,"P = MC is the efficient price, the same outcome as perfect competition."],
+["markets","Concept","In the long run, a monopoly:",["Must earn zero profit","Can keep earning profit because barriers block entry","Always loses money","Becomes perfectly competitive"],1,"Unlike competition, entry cannot erode monopoly profit."],
+["markets","Game","Payoffs (Player 1, Player 2): Top-Left (3,3), Top-Right (1,4), Bottom-Left (4,1), Bottom-Right (2,2). The Nash equilibrium is:",["Top-Left","Top-Right","Bottom-Left","Bottom-Right"],3,"Circle Player 1's best in each column (Bottom, Bottom) and Player 2's best in each row (Right, Right). Both circled: Bottom-Right (2,2), a prisoner's dilemma."],
+["markets","Definition","A dominant strategy is:",["The strategy with the highest payoff in one box","Best no matter what the other player does","Chosen by backwards induction","Always the Nash equilibrium payoff"],1,"If all of Player 1's circled best responses are in one row, that row is the dominant strategy."],
+["markets","Game","Backwards induction: Player 2 chooses between branches paying (5,3) and (4,4). Player 2 picks:",["(5,3), because 5 is biggest","(4,4), because Player 2 compares second numbers: 4 > 3","Either, they are equal","Player 1 decides"],1,"Player 2 reads their own payoff, the second number. 4 beats 3, so the (4,4) branch happens."],
+["markets","Concept","A cartel member cheating on the agreed monopoly price will expand output until:",["MR = 0","MC = P, acting like a price taker at that price","P = ATC","MC = ATC"],1,"At the fixed cartel price, MR = P for the cheater, so secret expansion pays until MC = P."],
+["pd","Definition","1st-degree (perfect) price discrimination means:",["Different prices to student and senior groups","Charging each consumer their maximum willingness to pay","A menu everyone self-selects from","Quantity discounts"],1,"The firm knows WTP for YOU. CS = 0, DWL = 0, producer surplus is maximized."],
+["pd","Concept","Under perfect price discrimination, DWL is:",["Large, like monopoly","Zero: every unit valued above MC is sold","Equal to consumer surplus","Impossible to know"],1,"Output reaches the efficient quantity because the last unit sells at P = MC. The firm captures all surplus instead of destroying it."],
+["pd","Concept","Under perfect price discrimination, consumer surplus is:",["Maximized","Zero","Half of total surplus","Equal to DWL"],1,"Each buyer pays exactly their WTP, so no buyer keeps any surplus."],
+["pd","Definition","2nd-degree price discrimination means:",["The firm knows your individual WTP","Everyone faces the same price menu and self-selects; the firm knows the distribution of WTP, not who you are","Prices differ by observable group","Resale is encouraged"],1,"Menu pricing: bundling, quantity discounts, versions. Your choice reveals your type."],
+["pd","Definition","3rd-degree price discrimination means:",["Charging each person their WTP","Different prices to different observable groups with different elasticities","A single price for everyone","Free goods for some buyers"],1,"Student discounts and resident vs. nonresident tuition. The less elastic group pays more."],
+["pd","Concept","In 3rd-degree price discrimination, the group with more elastic demand gets:",["A higher price","A lower price","The same price","No product"],1,"Elastic buyers walk away easily, so they get the lower price. Inelastic groups pay more."],
+["pd","Definition","Versioning is:",["Selling two products as one bundle","Offering high- and low-quality versions at different prices, like business vs. economy","Charging by group membership","A quantity discount"],1,"Buyers pick one version, not a bundle of both. Tesla software-capping battery range is the classic example from your notes."],
+["pd","Calculation","Versioning: Type 1 values low quality at 1000, Type 2 at 800. The surplus left to Type 1 (the WTP gap) is:",["1800","200","1000","800"],1,"1000 − 800 = 200. That 200 is what Type 1 must be left so they do not switch down."],
+["pd","Calculation","Versioning continued: high quality is worth 2500 to Type 1 and 1700 to Type 2, and Type 1 must keep 200 of surplus. Charge for high quality:",["2500","2300","1700","2000"],1,"2500 − 200 = 2300. Price high quality so Type 1 is just willing to stay with it."],
+["pd","Calculation","Bundling table from your notes: selling separately gives profit 24 on A (PA = 12) and 17 on C (PC = 17). The bundle at PB just under 22 gives profit 42. Bundling:",["Loses 1 versus separate pricing","Beats separate pricing by 1 (42 vs. 41)","Ties separate pricing","Is never profitable"],1,"Separate total is 24 + 17 = 41 with CS = 1 left over. The bundle earns 42. Mixed bundling (PB = 20, PA = 15) can do even better."],
+["pd","Concept","Bundling works best when:",["Both types value both products the same way","Valuations are negatively correlated: each type loves one product and is lukewarm on the other","MC is very high","Buyers can resell freely"],1,"Bundle values become similar across types, so one bundle price captures both. Zeros in valuations can mess it up."],
+["pd","Concept","Price discrimination of any degree requires:",["Perfect competition","Market power, a way to separate buyers, and no resale between them","Government approval","Identical elasticities"],1,"If buyers could resell, the low-price group would arbitrage the high price away."],
+["pd","Concept","Demand is inelastic at the current price. Lowering price will:",["Raise total revenue","Lower total revenue, because quantity rises proportionally less (MR < 0)","Leave revenue unchanged","Raise MC"],1,"Inelastic region: MR is negative, so selling more by cutting price reduces revenue. A monopolist never produces there."],
+["pd","Concept","A firm faces MC low for one product and MC high for another in a bundling problem. The right approach:",["Ignore MC, price on WTP alone","Compare profit, not revenue: subtract each product's MC from the price it can fetch in each scheme","Always bundle","Always sell separately"],1,"With different MCs, the scheme with higher revenue may have lower profit. Work type by type: price minus MC, times buyers."],
+["pd","Concept","There is consumer surplus left under a menu. To find it:",["It is always zero under price discrimination","For each type, CS = WTP for what they buy minus what they pay; check the type the price was not set for","CS equals profit","CS equals DWL"],1,"The type whose WTP set the price gets zero; the other type often keeps surplus, like CS = 1 in your bundling table."],
+["pd","Concept","Picking the most common willingness to pay as the single price:",["Is always optimal","Can be beaten by checking each candidate price: profit = (P − MC) × buyers at that price","Only works under perfect discrimination","Ignores quantity"],1,"Candidate prices are the WTP values in the table. Test each one; the most common WTP is a starting guess, not the answer."],
+["pd","Concept","Which is an example of 2nd-degree price discrimination?",["Senior discount at a theater","Buy two, get one free quantity deal open to everyone","Resident tuition","Negotiating your exact WTP with a salesperson"],1,"Same menu for all, self-selection does the sorting. Senior and resident pricing are 3rd degree; exact-WTP negotiation is 1st."],
+["pd","Concept","Intentionally making the low version worse (damaged goods strategy) is:",["Bundling","Versioning: it widens the gap so high types pay up for the good version","3rd-degree discrimination","A price ceiling"],1,"Planned obsolescence and software caps degrade the cheap version to protect the premium price."],
+["pd","Concept","Pure versioning works when buyers:",["Want both versions","Only want one version, or have negatively correlated tastes for features","Have identical WTP","Can resell"],1,"Bundling is for buyers who value multiple goods together; versioning is for buyers choosing one quality level."],
+["pd","Calculation","One buyer type values A at 14 and B at 6; another values A at 8 and B at 12. MC = 0. Best bundle price and revenue:",["Price 14, revenue 28","Price 20, revenue 40","Price 12, revenue 24","Price 26, revenue 26"],1,"Both bundle values are 20, so P = 20 sells to both: revenue 40, beating separate pricing (best 28)."],
+["def","Definition","Total revenue equals:",["Price minus cost","Price × quantity","ATC × quantity","Profit plus fixed cost"],1,"TR = P × Q. Profit = TR − TC = (P − ATC) × Q."],
+["def","Definition","Profit equals:",["Total revenue minus total cost","Price minus MC","Consumer plus producer surplus","Revenue minus fixed cost only"],0,"Profit = TR − TC, equivalently (P − ATC) × Q."],
+["def","Definition","Marginal revenue MR is:",["ΔTR/ΔQ","TR/Q","Price always","ΔTC/ΔQ"],0,"MR = dTR/dQ. For a price taker MR = P; for a monopolist MR < P."],
+["def","Definition","Barriers to entry include:",["Legal barriers, economies of scale, control of essential resources, patents and copyrights","Low prices","Many substitutes","Free entry"],0,"Barriers are what let a monopoly keep profit in the long run."],
+["def","Definition","The efficient scale of a firm is:",["Where MC is minimized","Where ATC is minimized","Where profit is highest","The largest possible output"],1,"Long-run competitive price settles at min ATC, the efficient scale."],
+["def","Definition","A normal good is one where:",["Income up, demand down","Income up, demand up","Price up, demand up","Ei is negative"],1,"Normal: Ei > 0. Inferior: income up, demand down, Ei < 0."]
+];
+
+/* ---------- solo quiz ---------- */
+var SHAPES=["▲","◆","●","■"];
+$("statQ").textContent=QUESTIONS.length;
+$("statCards").textContent=CARDS.length;
+function poolFor(topic){
+  if(topic==="all"||topic==="final")return QUESTIONS.slice();
+  if(EXAM_BLOCKS[topic])return QUESTIONS.filter(function(q){return EXAM_BLOCKS[topic].indexOf(q[0])>=0});
+  if(topic==="def")return QUESTIONS.filter(function(q){return q[1]==="Definition"});
+  return QUESTIONS.filter(function(q){return q[0]===topic});
+}
+function quizPool(){
+  var pool=poolFor($("quizBlock").value),topic=$("quizTopic").value;
+  if(topic==="def")return pool.filter(function(q){return q[1]==="Definition"});
+  if(topic!=="all")return pool.filter(function(q){return q[0]===topic});
+  return pool;
+}
+function syncTopicOptions(){
+  var block=$("quizBlock").value,sel=$("quizTopic");
+  Array.prototype.forEach.call(sel.options,function(o){
+    o.disabled=!(o.value==="all"||o.value==="def"||block==="final"||EXAM_BLOCKS[block].indexOf(o.value)>=0);
+  });
+  if(sel.options[sel.selectedIndex].disabled)sel.value="all";
+}
+$("quizBlock").addEventListener("change",syncTopicOptions);
+syncTopicOptions();
+var quiz=null;
+function startQuiz(list,mode){
+  quiz={list:shuffle(list),i:0,mode:mode,answers:[],score:0};
+  $("quizResult").classList.add("hidden");
+  $("quizArea").classList.remove("hidden");
+  renderQ();
+}
+$("quizStart").addEventListener("click",function(){
+  var pool=quizPool();
+  var n=parseInt($("quizCount").value,10);
+  startQuiz(shuffle(pool).slice(0,Math.min(n,pool.length)),$("quizMode").value);
+});
+document.querySelectorAll("[data-block-quiz]").forEach(function(b){
+  b.addEventListener("click",function(){
+    $("quizBlock").value=b.dataset.blockQuiz;
+    $("quizTopic").value="all";
+    syncTopicOptions();
+    if(b.dataset.blockQuiz==="final")$("quizCount").value="30";
+    showTab("quiz");
+    $("quizStart").click();
+  });
+});
+function renderQ(){
+  var q=quiz.list[quiz.i];
+  $("quizProg").style.width=(quiz.i/quiz.list.length*100)+"%";
+  $("qTag").textContent=TOPIC_LABELS[q[0]];
+  $("qKind").textContent=q[1];
+  $("qPos").textContent="Question "+(quiz.i+1)+" of "+quiz.list.length;
+  $("qScoreLive").textContent=quiz.mode==="practice"&&quiz.i>0?("Score so far: "+quiz.score+"/"+quiz.i):"";
+  $("qText").textContent=q[2];
+  $("qExplain").className="explain";
+  $("qExplain").innerHTML="";
+  $("qNext").classList.add("hidden");
+  var box=$("qAnswers");box.innerHTML="";
+  var order=shuffle([0,1,2,3]);
+  order.forEach(function(oi,pos){
+    var b=document.createElement("button");
+    b.className="ans";b.type="button";
+    b.innerHTML='<span class="shape">'+SHAPES[pos]+'</span><span>'+esc(q[3][oi])+'</span>';
+    b.addEventListener("click",function(){answerQ(oi,b,box)});
+    box.appendChild(b);
+  });
+}
+function answerQ(oi,btn,box){
+  var q=quiz.list[quiz.i];
+  var right=oi===q[4];
+  quiz.answers.push({q:q,picked:oi,right:right});
+  if(right)quiz.score++;
+  Array.prototype.forEach.call(box.children,function(b){b.disabled=true});
+  btn.classList.add("picked");
+  if(quiz.mode==="practice"){
+    Array.prototype.forEach.call(box.children,function(b,idx){
+      var label=b.children[1].textContent;
+      if(label===q[3][q[4]])b.classList.add("correct");
+    });
+    if(!right)btn.classList.add("wrong");
+    var ex=$("qExplain");
+    ex.className="explain show "+(right?"good":"bad");
+    ex.innerHTML='<b class="head">'+(right?"Correct.":"Not quite. The answer is: "+esc(q[3][q[4]]))+'</b><p style="margin-top:6px">'+esc(q[5])+'</p>';
+    $("qNext").textContent=quiz.i+1<quiz.list.length?"Next question →":"See results";
+    $("qNext").classList.remove("hidden");
+  }else{
+    setTimeout(nextQ,250);
+  }
+}
+function nextQ(){
+  quiz.i++;
+  if(quiz.i>=quiz.list.length)showResults();
+  else renderQ();
+}
+$("qNext").addEventListener("click",nextQ);
+$("quizQuit").addEventListener("click",function(){
+  if(quiz&&quiz.answers.length){quiz.list=quiz.list.slice(0,quiz.answers.length);showResults()}
+  else{$("quizArea").classList.add("hidden")}
+});
+function showResults(){
+  $("quizArea").classList.add("hidden");
+  var total=quiz.answers.length,pct=total?Math.round(quiz.score/total*100):0;
+  var missed=quiz.answers.filter(function(a){return !a.right});
+  var byTopic={};
+  quiz.answers.forEach(function(a){
+    var t=a.q[0];byTopic[t]=byTopic[t]||{r:0,n:0};byTopic[t].n++;if(a.right)byTopic[t].r++;
+  });
+  var html='<div class="card"><p class="status">Your score</p><div class="scorebig">'+quiz.score+" / "+total+" ("+pct+'%)</div>';
+  html+='<div class="tablewrap"><table><tr><th>Topic</th><th>Score</th></tr>';
+  Object.keys(byTopic).forEach(function(t){
+    html+="<tr><td>"+TOPIC_LABELS[t]+"</td><td>"+byTopic[t].r+" / "+byTopic[t].n+"</td></tr>";
+  });
+  html+="</table></div>";
+  if(missed.length){
+    html+='<button class="btn primary" id="retryMissed">Retry the '+missed.length+' you missed</button> ';
+  }
+  html+='<button class="btn" id="againBtn">New quiz</button>';
+  if(missed.length){
+    html+="<h3 style='margin-top:22px'>Review your misses</h3>";
+    missed.forEach(function(a){
+      html+='<div class="review-item"><p><b>'+esc(a.q[2])+'</b></p>'+
+        '<p class="yours">You picked: '+esc(a.q[3][a.picked])+'</p>'+
+        '<p class="right">Correct: '+esc(a.q[3][a.q[4]])+'</p>'+
+        '<p style="color:var(--muted)">'+esc(a.q[5])+"</p></div>";
+    });
+  }else{
+    html+="<p style='margin-top:14px'>Perfect run. Try Exam mode with a bigger mixed set, or host a group game.</p>";
+  }
+  html+="</div>";
+  var res=$("quizResult");res.innerHTML=html;res.classList.remove("hidden");
+  var rm=$("retryMissed");
+  if(rm)rm.addEventListener("click",function(){startQuiz(missed.map(function(a){return a.q}),"practice")});
+  $("againBtn").addEventListener("click",function(){res.classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"})});
+  res.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script>
+"use strict";
+/* ---------- group game (peer-to-peer, Kahoot-style) ---------- */
+var G=null;
+var QTIME=30000;
+function gStatus(msg,isErr){var s=$("groupStatus");s.textContent=msg;s.className="status"+(isErr?" err":"")}
+function makeCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
+  for(var i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+function newGame(role,name){
+  return {role:role,peer:null,conns:{},hostConn:null,players:[],me:{id:role==="host"?"host":"me",name:name},
+    code:null,qs:[],i:0,scores:{},answered:{},picks:{},myPick:null,startedAt:0,timerInt:null,correctPos:-1,retries:0};
+}
+function broadcast(msg){
+  if(!G||G.role!=="host")return;
+  Object.keys(G.conns).forEach(function(id){try{G.conns[id].send(msg)}catch(e){}});
+}
+function showGroup(view){
+  ["groupHome","groupLobby","groupPlay","groupFinal"].forEach(function(id){
+    $(id).classList.toggle("hidden",id!==view);
+  });
+}
+function renderLobby(){
+  $("roomCodeText").textContent=G.code||"SOLO";
+  var box=$("lobbyPlayers");box.innerHTML="";
+  G.players.forEach(function(p){
+    var s=document.createElement("span");
+    s.className="player"+(p.id===G.me.id?" me":"");
+    s.textContent=p.name+(p.id==="host"?" (host)":"");
+    box.appendChild(s);
+  });
+  $("lobbyStatus").textContent=G.role==="host"
+    ? G.players.length+" in the room. Start when everyone is in."
+    : "Waiting for the host to start…";
+  $("startGameBtn").classList.toggle("hidden",G.role!=="host");
+}
+function resetGroup(msg){
+  if(G){clearInterval(G.timerInt);if(G.peer){try{G.peer.destroy()}catch(e){}}}
+  G=null;showGroup("groupHome");
+  if(msg)gStatus(msg,false);
+}
+$("copyCode").addEventListener("click",function(){
+  if(!G||!G.code)return;
+  var done=function(){$("copyCode").textContent="Copied!";setTimeout(function(){$("copyCode").textContent="Copy code"},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(G.code).then(done,done)}
+  else done();
+});
+$("leaveBtn").addEventListener("click",function(){resetGroup("You left the room.")});
+$("gLeave").addEventListener("click",function(){resetGroup("You left the game.")});
+
+function peerReady(){
+  if(typeof Peer==="undefined"){gStatus("The peer-to-peer library could not load (check your connection). Solo timed round still works.",true);return false}
+  return true;
+}
+$("hostBtn").addEventListener("click",function(){
+  if(!peerReady())return;
+  var name=($("hostName").value||"Host").trim().slice(0,20)||"Host";
+  G=newGame("host",name);
+  G.players=[G.me];G.scores[G.me.id]=0;
+  hostConnect();
+  gStatus("Creating your room…",false);
+});
+function hostConnect(){
+  G.code=makeCode();
+  G.peer=new Peer("econ221-"+G.code.toLowerCase());
+  G.peer.on("open",function(){showGroup("groupLobby");renderLobby();gStatus("",false)});
+  G.peer.on("connection",function(conn){
+    conn.on("data",function(msg){hostOnData(conn,msg)});
+    conn.on("close",function(){hostDrop(conn.peer)});
+    conn.on("error",function(){hostDrop(conn.peer)});
+  });
+  G.peer.on("error",function(err){
+    if(err.type==="unavailable-id"&&G.retries<3){G.retries++;try{G.peer.destroy()}catch(e){}hostConnect()}
+    else gStatus("Could not create the room ("+err.type+"). Try again, or run a solo round.",true);
+  });
+}
+function hostDrop(id){
+  if(!G||!G.conns[id])return;
+  delete G.conns[id];
+  G.players=G.players.filter(function(p){return p.id!==id});
+  broadcast({type:"players",players:G.players});
+  if(!$("groupLobby").classList.contains("hidden"))renderLobby();
+  checkAllAnswered();
+}
+function hostOnData(conn,msg){
+  if(!msg||!msg.type)return;
+  if(msg.type==="join"){
+    if(G.qs.length){conn.send({type:"error",message:"That game already started. Ask the host for a new room."});return}
+    var p={id:conn.peer,name:String(msg.name||"Player").slice(0,20)};
+    G.conns[conn.peer]=conn;
+    G.players.push(p);G.scores[p.id]=0;
+    conn.send({type:"welcome",code:G.code,players:G.players,you:p.id});
+    broadcast({type:"players",players:G.players});
+    renderLobby();
+  }else if(msg.type==="answer"){
+    recordAnswer(conn.peer,msg.pos,msg.elapsed);
+  }
+}
+$("joinBtn").addEventListener("click",function(){
+  if(!peerReady())return;
+  var name=($("joinName").value||"Player").trim().slice(0,20)||"Player";
+  var code=($("joinCode").value||"").trim().toUpperCase();
+  if(code.length!==6){gStatus("Enter the 6-character room code from your host.",true);return}
+  G=newGame("guest",name);G.code=code;
+  gStatus("Connecting to room "+code+"…",false);
+  G.peer=new Peer();
+  G.peer.on("open",function(){
+    var conn=G.peer.connect("econ221-"+code.toLowerCase(),{reliable:true});
+    G.hostConn=conn;
+    conn.on("open",function(){conn.send({type:"join",name:name})});
+    conn.on("data",guestOnData);
+    conn.on("close",function(){if(G)resetGroup("The host closed the room.")});
+    conn.on("error",function(){gStatus("Connection problem. Check the code and try again.",true)});
+  });
+  G.peer.on("error",function(err){
+    if(err.type==="peer-unavailable")gStatus("No room with that code. Check it with your host and try again.",true);
+    else gStatus("Could not connect ("+err.type+"). Try again.",true);
+  });
+});
+function guestOnData(msg){
+  if(!G||!msg||!msg.type)return;
+  if(msg.type==="welcome"){G.me.id=msg.you;G.players=msg.players;G.code=msg.code;showGroup("groupLobby");renderLobby()}
+  else if(msg.type==="players"){G.players=msg.players;if(!$("groupLobby").classList.contains("hidden"))renderLobby()}
+  else if(msg.type==="question"){renderGroupQuestion(msg)}
+  else if(msg.type==="answered"){$("gAnswered").textContent=msg.count+" of "+msg.total+" answered"}
+  else if(msg.type==="reveal"){renderReveal(msg)}
+  else if(msg.type==="final"){renderFinal(msg.board)}
+  else if(msg.type==="error"){resetGroup(msg.message)}
+}
+$("soloBtn").addEventListener("click",function(){
+  G=newGame("solo","You");
+  G.players=[G.me];G.scores[G.me.id]=0;G.code=null;
+  G.qs=shuffle(poolFor("final")).slice(0,15);
+  G.i=0;hostSendQuestion();
+});
+$("startGameBtn").addEventListener("click",function(){
+  if(!G||G.role!=="host")return;
+  var n=parseInt($("hostCount").value,10);
+  G.qs=shuffle(poolFor($("hostTopic").value)).slice(0,n);
+  G.i=0;
+  G.players.forEach(function(p){G.scores[p.id]=0});
+  hostSendQuestion();
+});
+function hostSendQuestion(){
+  var q=G.qs[G.i];
+  var order=shuffle([0,1,2,3]);
+  G.correctPos=order.indexOf(q[4]);
+  G.answered={};G.picks={};
+  var msg={type:"question",i:G.i,total:G.qs.length,topic:TOPIC_LABELS[q[0]],kind:q[1],
+    text:q[2],options:order.map(function(oi){return q[3][oi]})};
+  broadcast(msg);
+  renderGroupQuestion(msg);
+  clearTimeout(G.timeout);
+  G.timeout=setTimeout(revealAnswers,QTIME+400);
+}
+function renderGroupQuestion(msg){
+  showGroup("groupPlay");
+  G.myPick=null;G.startedAt=Date.now();
+  $("gTag").textContent=msg.topic+" · "+msg.kind;
+  $("gPos").textContent="Question "+(msg.i+1)+" of "+msg.total;
+  $("gAnswered").textContent="";
+  $("gText").textContent=msg.text;
+  $("gExplain").className="explain";$("gExplain").innerHTML="";
+  $("gBoard").innerHTML="";
+  $("gNext").classList.add("hidden");
+  var box=$("gAnswers");box.innerHTML="";
+  msg.options.forEach(function(text,pos){
+    var b=document.createElement("button");
+    b.className="ans";b.type="button";
+    b.innerHTML='<span class="shape">'+SHAPES[pos]+'</span><span>'+esc(text)+'</span>';
+    b.addEventListener("click",function(){groupPick(pos,b,box)});
+    box.appendChild(b);
+  });
+  clearInterval(G.timerInt);
+  var bar=$("gTimer");bar.style.width="100%";
+  G.timerInt=setInterval(function(){
+    var left=QTIME-(Date.now()-G.startedAt);
+    bar.style.width=Math.max(0,left/QTIME*100)+"%";
+    if(left<=0){clearInterval(G.timerInt);
+      Array.prototype.forEach.call(box.children,function(b){b.disabled=true});
+    }
+  },100);
+}
+function groupPick(pos,btn,box){
+  if(G.myPick!==null)return;
+  G.myPick=pos;
+  var elapsed=Date.now()-G.startedAt;
+  Array.prototype.forEach.call(box.children,function(b){b.disabled=true});
+  btn.classList.add("picked");
+  $("gAnswered").textContent="Answer locked in. Waiting for everyone…";
+  if(G.role==="guest"){try{G.hostConn.send({type:"answer",pos:pos,elapsed:elapsed})}catch(e){}}
+  else recordAnswer(G.me.id,pos,elapsed);
+}
+function recordAnswer(id,pos,elapsed){
+  if(!G||G.answered[id]!==undefined)return;
+  G.answered[id]=pos;G.picks[id]={pos:pos,elapsed:Math.min(elapsed,QTIME)};
+  var count=Object.keys(G.answered).length;
+  broadcast({type:"answered",count:count,total:G.players.length});
+  $("gAnswered").textContent=count+" of "+G.players.length+" answered";
+  checkAllAnswered();
+}
+function checkAllAnswered(){
+  if(!G||(G.role!=="host"&&G.role!=="solo")||!G.qs.length)return;
+  if(Object.keys(G.answered).length>=G.players.length)revealAnswers();
+}
+function revealAnswers(){
+  if(!G||G.revealed===G.i)return;
+  G.revealed=G.i;
+  clearTimeout(G.timeout);clearInterval(G.timerInt);
+  var q=G.qs[G.i];
+  var board=G.players.map(function(p){
+    var pick=G.picks[p.id];
+    var correct=!!pick&&pick.pos===G.correctPos;
+    var delta=correct?600+Math.round(400*(1-pick.elapsed/QTIME)):0;
+    G.scores[p.id]=(G.scores[p.id]||0)+delta;
+    return {id:p.id,name:p.name,score:G.scores[p.id],delta:delta,correct:correct};
+  }).sort(function(a,b){return b.score-a.score});
+  var msg={type:"reveal",correctPos:G.correctPos,explanation:q[5],board:board,last:G.i+1>=G.qs.length};
+  broadcast(msg);
+  renderReveal(msg);
+}
+function boardHTML(board,showDelta){
+  var html='<div class="tablewrap"><table class="board"><tr><th>#</th><th>Player</th>'+(showDelta?"<th>This question</th>":"")+'<th style="text-align:right">Points</th></tr>';
+  board.forEach(function(r,idx){
+    html+="<tr><td>"+(idx+1)+"</td><td>"+esc(r.name)+(G&&r.id===G.me.id?" (you)":"")+"</td>"+
+      (showDelta?"<td>"+(r.correct?"✓ +"+r.delta:"✗ +0")+"</td>":"")+
+      '<td class="pts">'+r.score+"</td></tr>";
+  });
+  return html+"</table></div>";
+}
+function renderReveal(msg){
+  clearInterval(G.timerInt);
+  var box=$("gAnswers");
+  Array.prototype.forEach.call(box.children,function(b,pos){
+    b.disabled=true;
+    if(pos===msg.correctPos)b.classList.add("correct");
+    else if(pos===G.myPick)b.classList.add("wrong");
+  });
+  var mine=msg.board.filter(function(r){return r.id===G.me.id})[0];
+  var ex=$("gExplain");
+  ex.className="explain show "+(mine&&mine.correct?"good":"bad");
+  ex.innerHTML='<b class="head">'+(mine&&mine.correct?"Correct! +"+mine.delta+" points":(G.myPick===null?"Time's up.":"Not quite."))+
+    '</b><p style="margin-top:6px">'+esc(msg.explanation)+"</p>";
+  $("gBoard").innerHTML="<h3>Leaderboard</h3>"+boardHTML(msg.board,true);
+  if(G.role==="host"||G.role==="solo"){
+    $("gNext").textContent=msg.last?"See final results":"Next question →";
+    $("gNext").classList.remove("hidden");
+  }else{
+    $("gAnswered").textContent="Waiting for the host…";
+  }
+}
+$("gNext").addEventListener("click",function(){
+  if(!G||(G.role!=="host"&&G.role!=="solo"))return;
+  G.i++;G.revealed=-1;
+  if(G.i>=G.qs.length){
+    var board=G.players.map(function(p){return{id:p.id,name:p.name,score:G.scores[p.id]||0}})
+      .sort(function(a,b){return b.score-a.score});
+    broadcast({type:"final",board:board});
+    renderFinal(board);
+  }else hostSendQuestion();
+});
+function renderFinal(board){
+  clearInterval(G.timerInt);
+  var winner=board[0];
+  $("groupFinal").innerHTML='<div class="card" style="text-align:center"><p class="status">Final results</p>'+
+    '<div class="scorebig">'+esc(winner?winner.name:"")+" wins</div>"+
+    '<div style="text-align:left;margin-top:18px">'+boardHTML(board,false)+"</div>"+
+    "<p style='color:var(--muted)'>Talk through the explanations you missed, then run it back with a new topic.</p>"+
+    '<button class="btn primary" id="playAgain" style="margin-top:14px">Back to group home</button></div>';
+  showGroup("groupFinal");
+  $("playAgain").addEventListener("click",function(){resetGroup("")});
+}
+</script>
+</body>
+</html>
