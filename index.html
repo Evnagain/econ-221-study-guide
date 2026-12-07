@@ -312,6 +312,9 @@ details.src-ans p{margin-top:4px;color:var(--muted)}
 .conn .dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:var(--muted)}
 .conn.ok .dot{background:var(--good)} .conn.wait .dot{background:var(--amber)} .conn.fail .dot{background:var(--bad)}
 .conn.fail{color:var(--bad);font-weight:600}
+.conn-diag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;
+  color:var(--muted);background:var(--surface);border:1.5px solid var(--line);border-radius:6px;
+  padding:10px 14px;margin:-6px 0 14px;white-space:pre-wrap;word-break:break-word;text-align:left}
 input.code-input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;font-weight:700;
   letter-spacing:.22em;text-transform:none;min-height:60px;width:100%;text-align:center}
 input.name-input{min-height:56px;width:100%}
@@ -1430,6 +1433,7 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
 <!-- ================= GROUP ================= -->
 <section class="panel" id="panel-group">
   <div class="conn hidden" id="connStatusHome" role="status"><span class="dot"></span><span class="conn-text"></span></div>
+  <div class="conn-diag hidden" id="connDiag" role="status" aria-label="Connection details"></div>
 
   <div id="groupHome">
     <div class="grid2 group-grid">
@@ -2136,25 +2140,21 @@ $("todayBtn").addEventListener("click",function(){showTab("home")});
 <script>
 "use strict";
 /* ---------- group game (peer-to-peer) ----------
-   Signaling: public PeerJS cloud broker. Media/data: direct WebRTC when possible,
-   with Open Relay Project TURN (TCP/443) as fallback for networks like eduroam
-   that block direct peer-to-peer UDP. Same Wi-Fi is not required. */
-/* PeerJS replaces its default ICE config entirely when options.config is
-   passed, so the PeerJS TURN relays must be listed here explicitly or
-   joining fails on networks that block direct peer-to-peer. Open Relay
-   TCP/443 is kept as a second relay path for eduroam-style networks. */
-var ICE_SERVERS=[
+   Signaling: public PeerJS cloud broker. Data: direct WebRTC when possible,
+   with Open Relay TURN as fallback for networks that block direct
+   peer-to-peer. Same Wi-Fi is not required.
+   This is the original connection setup that joining was verified with.
+   A later build expanded this list (PeerJS TURN hosts, Open Relay on
+   443/TCP/TURNS, iceCandidatePoolSize, and a relay-only retry that tore
+   down the first attempt after 12s) and joining broke, so the setup is
+   restored exactly as it was: small inline list, no candidate pool,
+   no relay-only mode. Do not add servers here without re-testing a
+   real two-device join. */
+var PEER_CONFIG={config:{iceServers:[
 {urls:"stun:stun.l.google.com:19302"},
-{urls:"stun:stun1.l.google.com:19302"},
-{urls:["turn:us-0.turn.peerjs.com:3478","turn:eu-0.turn.peerjs.com:3478"],
- username:"peerjs",credential:"peerjsp"},
-{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
-{urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
-];
-var PEER_CONFIG={config:{iceServers:ICE_SERVERS,iceCandidatePoolSize:4}};
-var PEER_CONFIG_RELAY={config:{iceServers:ICE_SERVERS,iceCandidatePoolSize:4,iceTransportPolicy:"relay"}};
+{urls:"stun:openrelay.metered.ca:80"},
+{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"}
+]}};
 var G=null;
 var lastGroupIdentity=null;
 var lastSoloSequence="";
@@ -2165,6 +2165,68 @@ var el=$(id);if(!el)return;
 el.className="conn"+(text?" "+state:" hidden");
 el.querySelector(".conn-text").textContent=text||"";
 });
+}
+/* Visible connection diagnostics: what actually happened at each step
+   (room service, host answering, relay answering, ICE state), so a failed
+   join says why instead of a generic message. Display only; these
+   listeners never change how the connection is made. */
+var diagLines=[];
+function diagReset(){
+diagLines=[];
+var el=$("connDiag");if(el){el.textContent="";el.classList.add("hidden")}
+}
+function diag(line){
+diagLines.push(line);
+if(diagLines.length>9)diagLines=diagLines.slice(diagLines.length-9);
+var el=$("connDiag");if(!el)return;
+el.textContent=diagLines.join("\n");
+el.classList.remove("hidden");
+}
+function candSummary(){
+if(!G||!G.diagCand)return "none";
+var types=Object.keys(G.diagCand);
+return types.length?types.join(", "):"none";
+}
+function watchConn(conn,label){
+try{
+var pc=conn&&conn.peerConnection;
+if(!pc||pc._diagWatched)return;
+pc._diagWatched=true;
+var seen={},errSeen={};
+pc.addEventListener("icecandidate",function(e){
+if(!e.candidate){diag(label+": address gathering finished ("+candSummary()+")");return}
+var m=/ typ (\w+)/.exec(e.candidate.candidate||"");
+var t=m?m[1]:"other";
+if(G)G.diagCand[t]=true;
+if(seen[t])return;
+seen[t]=true;
+diag(label+": "+(t==="relay"?"relay address ready, the relay server answered":
+t==="srflx"?"public address found, STUN answered":
+t==="host"?"local network address ready":"address ready ("+t+")"));
+});
+pc.addEventListener("icecandidateerror",function(e){
+var key=(e.url||"")+"|"+(e.errorCode||"");
+if(errSeen[key])return;
+errSeen[key]=true;
+diag(label+": a connection server did not answer"+(e.url?" ("+e.url+", error "+(e.errorCode||"?")+")":""));
+});
+pc.addEventListener("iceconnectionstatechange",function(){
+var st=pc.iceConnectionState;
+diag(label+": connection state "+st);
+if((st==="connected"||st==="completed")&&pc.getStats){
+pc.getStats().then(function(stats){
+var pair=null,local={};
+stats.forEach(function(r){
+if(r.type==="local-candidate")local[r.id]=r.candidateType;
+if(r.type==="candidate-pair"&&(r.nominated||r.selected)&&r.state==="succeeded")pair=r;
+});
+if(pair&&local[pair.localCandidateId]){
+diag(label+": connected via "+(local[pair.localCandidateId]==="relay"?"the relay server":"a direct path")+" ("+local[pair.localCandidateId]+")");
+}
+}).catch(function(){});
+}
+});
+}catch(e){}
 }
 function makeCode(){
 var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="",buf=new Uint32Array(6);
@@ -2177,7 +2239,7 @@ return {role:role,hostOnly:!!hostOnly,peer:null,conns:{},hostConn:null,players:[
 code:null,qs:[],i:0,scores:{},answered:{},picks:{},myPick:null,myPickText:"",currentOptions:[],
 startedAt:0,questionStartedAt:0,timerInt:null,timeout:null,joinTimer:null,correctPos:-1,revealed:-1,phase:"home",
 qtime:30000,prevScores:{},prevRanks:{},lastBoard:null,lastRound:false,retries:0,connOk:false,
-playerTokens:{},nextPlayer:1,token:null,currentQuestionMsg:null,lastRevealMsg:null,lastBoardMsg:null,finalBoard:null};
+playerTokens:{},nextPlayer:1,token:null,currentQuestionMsg:null,lastRevealMsg:null,lastBoardMsg:null,finalBoard:null,diagCand:{}};
 }
 function makeToken(){
 var buf=new Uint32Array(4);crypto.getRandomValues(buf);
@@ -2300,7 +2362,7 @@ lastGroupIdentity={code:G.code,token:G.token,name:G.me.name};
 }
 if(G){clearInterval(G.timerInt);clearTimeout(G.timeout);clearTimeout(G.joinTimer);
 if(G.peer){try{G.peer.destroy()}catch(e){}}}
-G=null;showGroup("groupHome");setConn("","");
+G=null;showGroup("groupHome");setConn("","");diagReset();
 if(lastGroupIdentity){
 $("joinCode").value=lastGroupIdentity.code;
 $("joinName").value=lastGroupIdentity.name;
@@ -2374,24 +2436,35 @@ G=newGame("host",name,hostOnlySelected);
 if(!G.hostOnly){G.players=[G.me];G.scores[G.me.id]=0}
 gStatus("Creating your room…",false);
 setConn("wait","Connecting to the room service…");
+diagReset();diag("Host: connecting to the room service…");
 hostConnect();
 });
 function hostConnect(){
 G.code=makeCode();
-G.peer=new Peer("econ221-"+G.code.toLowerCase(),PEER_CONFIG);
-G.peer.on("open",function(){
+var hostId="econ221-"+G.code.toLowerCase();
+diag("Host: registering room "+G.code+" as "+hostId+"…");
+G.peer=new Peer(hostId,PEER_CONFIG);
+G.peer.on("open",function(id){
 showGroup("groupLobby");renderLobby();gStatus("",false);
 setConn("ok","Room service connected. Players can join with the code from any network.");
+diag("Host: room service connected, registered as "+(id||hostId)+". Waiting for players.");
 });
 G.peer.on("connection",function(conn){
+diag("Host: a player is connecting"+(conn.peer?" ("+conn.peer+")":"")+"…");
+watchConn(conn,"Host");
+conn.on("open",function(){diag("Host: player connection open, waiting for their join message.")});
 conn.on("data",function(msg){hostOnData(conn,msg)});
 conn.on("close",function(){hostDrop(conn)});
 conn.on("error",function(){hostDrop(conn)});
 conn.on("iceStateChanged",function(state){
-if(state==="failed"&&G)setConn("fail","A player connection failed. Their network may be blocking it; ask them to try mobile data or another Wi-Fi and rejoin.");
+if(state==="failed"&&G){
+diag("Host: a player connection failed (addresses gathered: "+candSummary()+").");
+setConn("fail","A player connection failed. Their network may be blocking it; ask them to try mobile data or another Wi-Fi and rejoin.");
+}
 });
 });
 G.peer.on("error",function(err){
+diag("Host: room service error ("+err.type+").");
 if(err.type==="unavailable-id"&&G.retries<3){G.retries++;try{G.peer.destroy()}catch(e){}hostConnect()}
 else{
 gStatus("Could not create the room ("+err.type+"). Try again, or run a solo round.",true);
@@ -2399,7 +2472,7 @@ setConn("fail","Could not create the room. Check your internet connection and tr
 }
 });
 G.peer.on("disconnected",function(){
-if(G)setConn("wait","Lost contact with the room service. Reconnecting…");
+if(G){setConn("wait","Lost contact with the room service. Reconnecting…");diag("Host: lost contact with the room service, reconnecting…")}
 try{G.peer.reconnect()}catch(e){}
 });
 }
@@ -2494,31 +2567,33 @@ G=newGame("guest",name);G.code=code;G.token=token;
 lastGroupIdentity={code:code,token:token,name:name};
 gStatus("Connecting to room "+code+"…",false);
 setConn("wait","Connecting to the room service…");
-guestConnect(code,name,token,false);
+diagReset();diag("Join: connecting to the room service…");
+guestConnect(code,name,token,1);
 });
-function guestConnect(code,name,token,relayOnly){
+function guestConnect(code,name,token,attemptNo){
 if(!G||G.role!=="guest")return;
 G.joinAttempt=(G.joinAttempt||0)+1;
 var attempt=G.joinAttempt;
+var hostId="econ221-"+code.toLowerCase();
 clearTimeout(G.joinTimer);
+/* One attempt gets a full 30s. The broken build tore the first attempt
+   down after 12s and retried relay-only, which could kill a connection
+   that was still negotiating. A retry now uses the exact same restored
+   setup, and only after the attempt has actually failed. */
 G.joinTimer=setTimeout(function(){
 if(!G||G.role!=="guest"||G.connOk||attempt!==G.joinAttempt)return;
-if(!relayOnly){
-setConn("wait","Direct connection did not get through. Retrying through a relay…");
-try{if(G.peer)G.peer.destroy()}catch(e){}
-guestConnect(code,name,token,true);
-}else{
-setConn("fail","Could not reach the host. Check the code, make sure the host still has the room open, and try mobile data or another Wi-Fi if you are on eduroam.");
-gStatus("Still not connected. The host may have closed the room, or this network is blocking the connection.",true);
-}
-},relayOnly?20000:12000);
-G.peer=new Peer(relayOnly?PEER_CONFIG_RELAY:PEER_CONFIG);
-G.peer.on("open",function(){
+guestFail(code,name,token,attemptNo,"timed out after 30s");
+},30000);
+G.peer=new Peer(PEER_CONFIG);
+G.peer.on("open",function(id){
 if(!G||attempt!==G.joinAttempt)return;
-setConn("wait",relayOnly?"Room service connected. Reaching the host through a relay…":"Room service connected. Reaching the host…");
-var conn=G.peer.connect("econ221-"+code.toLowerCase(),{reliable:true});
+setConn("wait","Room service connected. Reaching the host…");
+diag("Join: room service connected"+(id?" as "+id:"")+". Contacting host "+hostId+" (attempt "+attemptNo+")…");
+var conn=G.peer.connect(hostId,{reliable:true});
 G.hostConn=conn;
+watchConn(conn,"Join");
 conn.on("open",function(){
+diag("Join: host answered, connection open. Sending join…");
 setConn("wait","Reached the host. Joining the room…");
 conn.send({type:"join",name:name,token:token});
 });
@@ -2526,19 +2601,13 @@ conn.on("data",guestOnData);
 conn.on("close",function(){
 if(G&&G.connOk)resetGroup("Connection to the host was lost. Join again with the same code to rejoin while the game is still going.");
 });
-conn.on("error",function(){
-setConn("fail","Connection problem. Check the code and try again.");
-gStatus("Connection problem. Check the code and try again.",true);
+conn.on("error",function(err){
+diag("Join: connection error"+(err&&err.type?" ("+err.type+")":"")+".");
+if(G&&!G.connOk&&attempt===G.joinAttempt)guestFail(code,name,token,attemptNo,"connection error");
 });
 conn.on("iceStateChanged",function(state){
 if(state==="failed"&&G&&!G.connOk&&attempt===G.joinAttempt){
-if(!relayOnly){
-setConn("wait","Direct connection blocked. Retrying through a relay…");
-try{if(G.peer)G.peer.destroy()}catch(e){}
-guestConnect(code,name,token,true);
-}else{
-setConn("fail","Direct connection blocked and the relay could not connect. Try mobile data or another Wi-Fi, then join again.");
-}
+guestFail(code,name,token,attemptNo,"connection state failed");
 }
 if((state==="connected"||state==="completed")&&G&&!G.connOk){
 setConn("wait","Connected to the host. Joining the room…");
@@ -2547,19 +2616,47 @@ setConn("wait","Connected to the host. Joining the room…");
 });
 G.peer.on("error",function(err){
 if(!G||attempt!==G.joinAttempt)return;
-clearTimeout(G.joinTimer);
+diag("Join: room service error ("+err.type+").");
 if(err.type==="peer-unavailable"){
+clearTimeout(G.joinTimer);
+diag("Join: the room service has no host registered as "+hostId+". The room is closed or the code is wrong.");
 gStatus("No room with that code. Check it with your host and try again.",true);
 setConn("fail","No room with that code. The host may not have created it yet, or the code is wrong.");
-}else{
-gStatus("Could not connect ("+err.type+"). Try again.",true);
-setConn("fail","Could not connect. Check your internet connection and try again.");
+}else if(!G.connOk){
+guestFail(code,name,token,attemptNo,"room service error "+err.type);
 }
 });
 G.peer.on("disconnected",function(){
-if(G&&!G.connOk&&attempt===G.joinAttempt)setConn("wait","Lost contact with the room service. Reconnecting…");
+if(G&&!G.connOk&&attempt===G.joinAttempt){
+setConn("wait","Lost contact with the room service. Reconnecting…");
+diag("Join: lost contact with the room service, reconnecting…");
+}
 try{G.peer.reconnect()}catch(e){}
 });
+}
+function guestFail(code,name,token,attemptNo,reason){
+if(!G||G.role!=="guest"||G.connOk)return;
+clearTimeout(G.joinTimer);
+var relayReady=!!(G.diagCand&&G.diagCand.relay);
+diag("Join: attempt "+attemptNo+" failed ("+reason+"). Addresses gathered: "+candSummary()+". "+
+(relayReady?"The relay answered, but the host connection did not complete."
+:"No relay address was gathered, so the relay server did not answer or this network blocked it."));
+if(attemptNo<2){
+setConn("wait","That attempt did not get through. Retrying…");
+diag("Join: retrying once with the same setup…");
+try{if(G.peer)G.peer.destroy()}catch(e){}
+G.diagCand={};
+setTimeout(function(){
+if(G&&G.role==="guest"&&!G.connOk)guestConnect(code,name,token,attemptNo+1);
+},800);
+return;
+}
+setConn("fail",relayReady
+?"Could not complete the connection to the host, even through the relay. Make sure the host still has the room open, then join again."
+:"Could not reach the host and the relay did not answer. This network may be blocking the connection; try mobile data or another Wi-Fi if you are on eduroam.");
+gStatus("Still not connected. "+(relayReady
+?"The relay answered but the host connection did not complete."
+:"The relay did not answer on this network."),true);
 }
 function guestOnData(msg){
 if(!G||!msg||!msg.type)return;
@@ -2567,6 +2664,7 @@ if(msg.type==="welcome"){
 clearTimeout(G.joinTimer);G.connOk=true;
 G.me.id=msg.you;G.me.status="active";G.players=msg.players;G.code=msg.code;
 showGroup("groupLobby");renderLobby();gStatus("",false);
+diag("Join: host welcomed you into room "+msg.code+".");
 setConn("ok",msg.rejoined
 ?"Rejoined the room. Your score is still on the leaderboard."
 :"Connected to the host. You are in the room.");
