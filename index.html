@@ -411,6 +411,9 @@ body.locked main{display:none}
 body:not(.locked) .lock{display:none}
 .lock-box{width:min(420px,100%);background:var(--surface);border:1.5px solid var(--line-strong);
   border-radius:6px;padding:28px 26px}
+@keyframes lockIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.locked .lock-box{animation:lockIn .48s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){body.locked .lock-box{animation:none}}
 .lock-box h1{font-size:32px;margin-bottom:6px}
 .lock-box p{color:var(--muted);margin-bottom:18px}
 .lock-box label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
@@ -3152,6 +3155,15 @@ function showLock(){
   return true;
 }
 showLock();
+if(document.body.classList.contains("locked")&&!lockInput.disabled){
+  var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(function(){
+    if(document.body.classList.contains("locked")&&!lockInput.disabled&&
+       document.activeElement===document.body){
+      lockInput.focus({preventScroll:true});
+    }
+  },reduceMotion?0:340);
+}
 document.getElementById("lockForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(showLock())return;
