@@ -80,7 +80,7 @@ a{color:var(--accent);text-underline-offset:3px}
 .top .sub{color:var(--muted);margin-top:6px;max-width:62ch}
 @media(max-width:640px){.course-line{font-size:22px}.sd-mark{display:none}}
 /* tab bar: one ruled strip, active tab filled garnet */
-nav.tabs{position:sticky;top:10px;z-index:30;display:grid;grid-template-columns:repeat(8,1fr);
+nav.tabs{position:sticky;top:10px;z-index:30;display:grid;grid-template-columns:repeat(9,1fr);
   margin:18px 0 6px;background:var(--surface);border:1.5px solid var(--line-strong);
   border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
 nav.tabs button{border:0;border-right:1px solid var(--line-soft);background:transparent;
@@ -89,10 +89,10 @@ nav.tabs button:last-child{border-right:0}
 nav.tabs button:hover{background:var(--surface2)}
 nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 @media(max-width:720px){
-  nav.tabs{grid-template-columns:repeat(4,1fr);top:8px}
+  nav.tabs{grid-template-columns:repeat(3,1fr);top:8px}
   nav.tabs button{font-size:14px;padding:10px 2px;min-height:46px;border-bottom:1px solid var(--line-soft)}
-  nav.tabs button:nth-child(4){border-right:0}
-  nav.tabs button:nth-child(n+5){border-bottom:0}
+  nav.tabs button:nth-child(3n){border-right:0}
+  nav.tabs button:nth-child(n+7){border-bottom:0}
 }
 section.panel{display:none;padding-top:18px;}
 section.panel.active{display:block}
@@ -432,6 +432,7 @@ body:not(.locked) .lock{display:none}
 
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="home">Today</button>
+  <button role="tab" aria-selected="false" data-tab="everything">Everything</button>
   <button role="tab" aria-selected="false" data-tab="study">Learn</button>
   <button role="tab" aria-selected="false" data-tab="review">Review</button>
   <button role="tab" aria-selected="false" data-tab="cards">Flashcards</button>
@@ -449,11 +450,22 @@ body:not(.locked) .lock{display:none}
     <div class="session-facts"><span><b>8</b> questions</span><span>About <b>6 minutes</b></span><span>Instant feedback</span></div>
     <div class="actions">
       <button class="btn primary" data-session="mixed">Start</button>
-      <button class="btn teal" data-goto="group">Play as a group</button>
     </div>
   </div>
 
+  <h3 class="group-label">Study plan</h3>
   <div class="list">
+    <div class="row"><span class="row-main"><span class="row-title">Today</span><br><span class="row-desc">One mixed set, 5 Old Final questions, then redo whatever you missed.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Next session</span><br><span class="row-desc">Questions on your weakest topic, definitions, 5 more Old Final questions.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Day before</span><br><span class="row-desc">Full exam simulation, review every miss, teach back two topics out loud.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Morning of the final</span><br><span class="row-desc">Formula sheet and definitions only. Light review, no new material.</span></span></div>
+  </div>
+</section>
+
+<!-- ================= EVERYTHING ================= -->
+<section class="panel" id="panel-everything">
+<div class="list">
+    <button class="row" data-session="mixed"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"/><path d="M17 14l3 3-3 3"/><path d="M4 17h4l2.5-3"/><path d="M13.5 10L16 7h4"/><path d="M17 4l3 3-3 3"/></svg></span><span class="row-main"><span class="row-title">Mixed questions</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
     <button class="row" data-session="final5"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old Final questions</span></span><span class="row-meta">5 questions</span><span class="chev">›</span></button>
     <button class="row" data-session="definitions"><span class="icon teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg></span><span class="row-main"><span class="row-title">Definitions</span></span><span class="row-meta">Flashcards</span><span class="chev">›</span></button>
     <button class="row" data-session="formula"><span class="icon blue" aria-hidden="true" style="font-weight:700;font-size:18px">Σ</span><span class="row-main"><span class="row-title">Formula recall</span></span><span class="row-meta">6 questions</span><span class="chev">›</span></button>
@@ -518,14 +530,6 @@ body:not(.locked) .lock{display:none}
   <div class="list">
     <button class="row" data-goto="group"><span class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.7c2.2.2 3.6 1.6 4.2 4.3"/></svg></span><span class="row-main"><span class="row-title">Group game</span></span><span class="row-meta">2–20 players</span><span class="chev">›</span></button>
     <button class="row" data-session="solo"><span class="icon gray" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="row-main"><span class="row-title">Solo timed round</span></span><span class="row-meta">10 questions</span><span class="chev">›</span></button>
-  </div>
-
-  <h3 class="group-label">Study plan</h3>
-  <div class="list">
-    <div class="row"><span class="row-main"><span class="row-title">Today</span><br><span class="row-desc">One mixed set, 5 Old Final questions, then redo whatever you missed.</span></span></div>
-    <div class="row"><span class="row-main"><span class="row-title">Next session</span><br><span class="row-desc">Questions on your weakest topic, definitions, 5 more Old Final questions.</span></span></div>
-    <div class="row"><span class="row-main"><span class="row-title">Day before</span><br><span class="row-desc">Full exam simulation, review every miss, teach back two topics out loud.</span></span></div>
-    <div class="row"><span class="row-main"><span class="row-title">Morning of the final</span><br><span class="row-desc">Formula sheet and definitions only. Light review, no new material.</span></span></div>
   </div>
 
   <div class="list">
@@ -2782,7 +2786,8 @@ resetReview();
 "use strict";
 /* Share-code gate. The code is not stored in this page, only a hash of it.
    It can arrive in the shared link (#k=CODE, kept out of server requests)
-   or be typed in. Nothing is saved: reload without the code and it locks. */
+   or be typed in. Once it checks out, the code alone is kept on this
+   device so later visits skip the lock screen. Nothing else is stored. */
 (function(){
 function norm(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 function hash(s,seed){
@@ -2794,14 +2799,24 @@ function hash(s,seed){
   return 4294967296*(2097151&h2)+(h1>>>0);
 }
 function ok(s){var n=norm(s);return n.length===12&&hash(n,0)===1391040405224129&&hash(n,97)===3959186888507716}
-function unlock(){document.body.classList.remove("locked");
+var KEY="econ221-share-code";
+function remember(code){try{localStorage.setItem(KEY,norm(code))}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY)}catch(e){}}
+function remembered(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}}
+function unlock(code){document.body.classList.remove("locked");
+  if(code)remember(code);
   try{history.replaceState(null,"",location.pathname+location.search.replace(/[?&]k=[^&]*/,""))}catch(e){}}
+var saved=remembered();
+if(saved&&!ok(saved)){forget();saved="";}
 var fromHash=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];
 var fromQuery=new URLSearchParams(location.search).get("k");
-if(ok(fromHash?decodeURIComponent(fromHash):"")||ok(fromQuery||""))unlock();
+var linkCode=fromHash?decodeURIComponent(fromHash):(fromQuery||"");
+if(ok(linkCode))unlock(linkCode);
+else if(saved)unlock();
 document.getElementById("lockForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if(ok(document.getElementById("lockCode").value))unlock();
+  var typed=document.getElementById("lockCode").value;
+  if(ok(typed))unlock(typed);
   else document.getElementById("lockErr").textContent="That code does not match. Check it and try again.";
 });
 })();
