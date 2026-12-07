@@ -2141,24 +2141,40 @@ $("todayBtn").addEventListener("click",function(){showTab("home")});
 "use strict";
 /* ---------- group game (peer-to-peer) ----------
    Signaling: public PeerJS cloud broker. Data: direct WebRTC when possible,
-   with Open Relay TURN as fallback for networks that block direct
-   peer-to-peer. Same Wi-Fi is not required.
+   with TURN relay fallback for networks that block direct peer-to-peer.
+   Same Wi-Fi is not required.
    This is the original small connection setup that joining was verified
-   with, plus one addition from a real host log: signaling worked and
-   STUN eventually answered (public address found), but the TURN relay
-   over UDP did not answer (error 701) and the direct connection stayed
-   in checking, i.e. that network blocks the UDP traffic. So TURN over
-   TCP and TLS on port 443 (the HTTPS port) are added as extra
-   candidates in this SAME list, tried alongside the existing ones in
-   one attempt. There is deliberately no separate relay-only mode and
-   no short teardown: a later build's relay-only retry tore the first
-   attempt down after 12s and joining broke. */
+   with, plus additions from real host logs, all as extra candidates in
+   this SAME list, tried alongside the existing ones in one attempt.
+   There is deliberately no separate relay-only mode and no short
+   teardown: a later build's relay-only retry tore the first attempt
+   down after 12s and joining broke.
+   Log 1: signaling worked and STUN eventually answered (public address
+   found), but the Open Relay TURN relay over UDP did not answer
+   (error 701), i.e. that network blocks the UDP traffic. So Open Relay
+   TURN over TCP and TLS on port 443 (the HTTPS port) were added.
+   Log 2: Open Relay then failed on EVERY transport from that network
+   (UDP 80, TCP 443 and TLS 443 all error 701) and the direct
+   connection disconnected, even though the relay host is up and
+   reachable from elsewhere. That relay host is unusable on that
+   network, so a DIFFERENT relay host is added as a candidate:
+   PeerJS's own TURN servers (us-0 and eu-0 on port 3478, the port
+   they are offered on; no TLS port is offered for them), each over
+   both UDP and TCP, since UDP is blocked on that network. The Open
+   Relay entries stay: they work on other networks. If BOTH relay
+   hosts fail, the log and failure message say so plainly, so it is
+   clear the network is blocking relay connections rather than one
+   relay host being down. */
 var PEER_CONFIG={config:{iceServers:[
 {urls:"stun:stun.l.google.com:19302"},
 {urls:"stun:openrelay.metered.ca:80"},
 {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
 {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
-{urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+{urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
+{urls:"turn:us-0.turn.peerjs.com:3478",username:"peerjs",credential:"peerjsp"},
+{urls:"turn:us-0.turn.peerjs.com:3478?transport=tcp",username:"peerjs",credential:"peerjsp"},
+{urls:"turn:eu-0.turn.peerjs.com:3478",username:"peerjs",credential:"peerjsp"},
+{urls:"turn:eu-0.turn.peerjs.com:3478?transport=tcp",username:"peerjs",credential:"peerjsp"}
 ]}};
 var G=null;
 var lastGroupIdentity=null;
@@ -2182,20 +2198,70 @@ var el=$("connDiag");if(el){el.textContent="";el.classList.add("hidden")}
 }
 function diag(line){
 diagLines.push(line);
-if(diagLines.length>16)diagLines=diagLines.slice(diagLines.length-16);
+if(diagLines.length>24)diagLines=diagLines.slice(diagLines.length-24);
 var el=$("connDiag");if(!el)return;
 el.textContent=diagLines.join("\n");
 el.classList.remove("hidden");
 }
-function candSummary(){
-if(!G||!G.diagCand)return "none";
-var types=Object.keys(G.diagCand);
+function candSummary(state){
+var cand=(state&&state.cand)||(G&&G.diagCand);
+if(!cand)return "none";
+var types=Object.keys(cand);
 return types.length?types.join(", "):"none";
+}
+/* Which relay host an ICE server URL belongs to, in plain words, so the
+   log names the host that failed instead of a bare URL. */
+function iceUrlParts(url){
+var m=/^(stuns?|turns?):([^:?]+)(?::(\d+))?(?:\?transport=(\w+))?/.exec(String(url||""));
+if(!m)return null;
+return {scheme:m[1],host:m[2],port:m[3]||"",transport:(m[4]||"udp").toLowerCase()};
+}
+function iceUrlKey(url){
+var p=iceUrlParts(url);
+return p?p.scheme+":"+p.host+":"+p.port+"/"+p.transport:String(url||"");
+}
+function relayHostLabel(host){
+if(host==="openrelay.metered.ca")return "Open Relay (openrelay.metered.ca)";
+if(/\.turn\.peerjs\.com$/.test(host||""))return "PeerJS ("+host+")";
+return host||"unknown relay host";
+}
+function describeIceError(e){
+var p=iceUrlParts(e&&e.url);
+var code="error "+((e&&e.errorCode)||"?");
+if(!p)return "a connection server did not answer ("+code+")";
+if(p.scheme==="turn"||p.scheme==="turns"){
+var via=p.scheme==="turns"?"TLS "+p.port:p.transport.toUpperCase()+" "+p.port;
+return "relay host "+relayHostLabel(p.host)+" did not answer on "+via+" ("+code+")";
+}
+return "STUN server "+p.host+(p.port?":"+p.port:"")+" did not answer ("+code+")";
+}
+/* Every TURN option in the config, keyed the same way error events are,
+   so "all relay options failed" is checked against the real list. */
+function turnOptionKeys(){
+return PEER_CONFIG.config.iceServers.map(function(s){return s.urls})
+.filter(function(u){return /^turns?:/.test(u)}).map(iceUrlKey);
+}
+function relayFailDetail(errs){
+var keys=turnOptionKeys();
+var failed=keys.filter(function(k){return errs&&errs[k]!==undefined});
+if(failed.length===keys.length){
+return "Both relay hosts failed to answer on every transport (Open Relay openrelay.metered.ca and PeerJS us-0/eu-0.turn.peerjs.com), so this network is blocking relay connections; it is not one relay host being down.";
+}
+if(failed.length){
+var hosts=[];
+failed.forEach(function(k){
+var label=relayHostLabel(iceUrlParts(k.replace("/", "?transport=")).host);
+if(hosts.indexOf(label)<0)hosts.push(label);
+});
+return "No relay address answered. Relay host that did not answer: "+hosts.join("; ")+" ("+failed.length+" of "+keys.length+" relay options failed).";
+}
+return "No relay address answered, and no relay host reported an error before the attempt ended.";
 }
 /* Name the exact step a join failed at, from what the log actually saw,
    instead of a generic "could not connect". */
-function joinFailStep(reason){
-var cand=(G&&G.diagCand)||{};
+function joinFailStep(reason,state){
+var cand=(state&&state.cand)||(G&&G.diagCand)||{};
+var errs=(state&&state.err)||(G&&G.diagIceErr)||{};
 var ice=(G&&G.diagIceState)?" Last connection state: "+G.diagIceState+".":"";
 if(/room service/.test(reason||"")){
 return {step:"room service",detail:"The room service itself did not complete the join."+ice};
@@ -2204,17 +2270,17 @@ if(G&&G.diagStep==="join message"){
 return {step:"join message",detail:"The host connection opened, but the host never welcomed you into the room."+ice};
 }
 if(cand.relay){
-return {step:"host connection",detail:"The relay answered"+
+return {step:"host connection",detail:"A relay answered"+
 (G.diagRelayProto?" over "+String(G.diagRelayProto).toUpperCase():"")+
 ", but the connection to the host did not complete."+ice};
 }
 if(cand.srflx){
-return {step:"relay",detail:"STUN found a public address, but no relay address answered, including TURN over TCP/TLS on port 443, and the direct connection did not complete."+ice};
+return {step:"relay",detail:"STUN found a public address, but the direct connection did not complete. "+relayFailDetail(errs)+ice};
 }
 if(cand.host){
-return {step:"address gathering",detail:"Only a local network address was gathered; neither STUN nor the relay answered."+ice};
+return {step:"address gathering",detail:"Only a local network address was gathered; STUN did not answer. "+relayFailDetail(errs)+ice};
 }
-return {step:"address gathering",detail:"No usable network address was gathered."+ice};
+return {step:"address gathering",detail:"No usable network address was gathered. "+relayFailDetail(errs)+ice};
 }
 function watchConn(conn,label){
 try{
@@ -2222,12 +2288,15 @@ var pc=conn&&conn.peerConnection;
 if(!pc||pc._diagWatched)return;
 pc._diagWatched=true;
 var seen={},errSeen={};
+var state={cand:{},err:{},relaySummary:false};
+conn._diagState=state;
 pc.addEventListener("icecandidate",function(e){
-if(!e.candidate){diag(label+": address gathering finished ("+candSummary()+")");return}
+if(!e.candidate){diag(label+": address gathering finished ("+candSummary(state)+")");return}
 var candStr=e.candidate.candidate||"";
 var m=/ typ (\w+)/.exec(candStr);
 var t=m?m[1]:"other";
 var proto=(candStr.split(" ")[2]||"").toLowerCase();
+state.cand[t]=true;
 if(G){G.diagCand[t]=true;if(t==="relay"&&proto)G.diagRelayProto=proto}
 var seenKey=t==="relay"?t+"-"+proto:t;
 if(seen[seenKey])return;
@@ -2240,7 +2309,19 @@ pc.addEventListener("icecandidateerror",function(e){
 var key=(e.url||"")+"|"+(e.errorCode||"");
 if(errSeen[key])return;
 errSeen[key]=true;
-diag(label+": a connection server did not answer"+(e.url?" ("+e.url+", error "+(e.errorCode||"?")+")":""));
+state.err[iceUrlKey(e.url)]=(e.errorCode||"?");
+if(G){if(!G.diagIceErr)G.diagIceErr={};G.diagIceErr[iceUrlKey(e.url)]=(e.errorCode||"?")}
+diag(label+": "+describeIceError(e));
+/* Once every relay option from BOTH hosts has failed and no relay
+   address arrived, say plainly what that means instead of leaving a
+   pile of per-server errors to interpret. */
+if(!state.relaySummary&&!state.cand.relay){
+var keys=turnOptionKeys();
+if(keys.every(function(k){return state.err[k]!==undefined})){
+state.relaySummary=true;
+diag(label+": both relay hosts failed to answer on every transport (Open Relay and PeerJS), so no relay path is available here. This network is blocking relay connections; it is not one relay host being down. Try mobile data or another Wi-Fi.");
+}
+}
 });
 pc.addEventListener("iceconnectionstatechange",function(){
 var st=pc.iceConnectionState;
@@ -2272,7 +2353,7 @@ return {role:role,hostOnly:!!hostOnly,peer:null,conns:{},hostConn:null,players:[
 code:null,qs:[],i:0,scores:{},answered:{},picks:{},myPick:null,myPickText:"",currentOptions:[],
 startedAt:0,questionStartedAt:0,timerInt:null,timeout:null,joinTimer:null,correctPos:-1,revealed:-1,phase:"home",
 qtime:30000,prevScores:{},prevRanks:{},lastBoard:null,lastRound:false,retries:0,connOk:false,
-playerTokens:{},nextPlayer:1,token:null,currentQuestionMsg:null,lastRevealMsg:null,lastBoardMsg:null,finalBoard:null,diagCand:{},diagIceState:"",diagRelayProto:"",diagStep:""};
+playerTokens:{},nextPlayer:1,token:null,currentQuestionMsg:null,lastRevealMsg:null,lastBoardMsg:null,finalBoard:null,diagCand:{},diagIceErr:{},diagIceState:"",diagRelayProto:"",diagStep:""};
 }
 function makeToken(){
 var buf=new Uint32Array(4);crypto.getRandomValues(buf);
@@ -2491,8 +2572,8 @@ conn.on("close",function(){hostDrop(conn)});
 conn.on("error",function(){hostDrop(conn)});
 conn.on("iceStateChanged",function(state){
 if(state==="failed"&&G){
-var hostFail=joinFailStep("connection state failed");
-diag("Host: a player connection failed at the "+hostFail.step+" step (addresses gathered: "+candSummary()+"). "+hostFail.detail);
+var hostFail=joinFailStep("connection state failed",conn._diagState);
+diag("Host: a player connection failed at the "+hostFail.step+" step (addresses gathered: "+candSummary(conn._diagState)+"). "+hostFail.detail);
 setConn("fail","A player connection failed at the "+hostFail.step+" step. "+hostFail.detail+" Ask them to try mobile data or another Wi-Fi and rejoin.");
 }
 });
@@ -2674,13 +2755,14 @@ try{G.peer.reconnect()}catch(e){}
 function guestFail(code,name,token,attemptNo,reason){
 if(!G||G.role!=="guest"||G.connOk)return;
 clearTimeout(G.joinTimer);
-var fail=joinFailStep(reason);
-diag("Join: attempt "+attemptNo+" failed at the "+fail.step+" step ("+reason+"). Addresses gathered: "+candSummary()+". "+fail.detail);
+var failState=(G.hostConn&&G.hostConn._diagState)||null;
+var fail=joinFailStep(reason,failState);
+diag("Join: attempt "+attemptNo+" failed at the "+fail.step+" step ("+reason+"). Addresses gathered: "+candSummary(failState)+". "+fail.detail);
 if(attemptNo<2){
 setConn("wait","That attempt failed at the "+fail.step+" step. Retrying…");
 diag("Join: retrying once with the same setup…");
 try{if(G.peer)G.peer.destroy()}catch(e){}
-G.diagCand={};G.diagIceState="";G.diagRelayProto="";G.diagStep="";
+G.diagCand={};G.diagIceErr={};G.diagIceState="";G.diagRelayProto="";G.diagStep="";
 setTimeout(function(){
 if(G&&G.role==="guest"&&!G.connOk)guestConnect(code,name,token,attemptNo+1);
 },800);
