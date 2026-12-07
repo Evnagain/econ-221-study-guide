@@ -301,6 +301,18 @@ input.name-input{min-height:56px;width:100%}
   .board-row{gap:10px;padding:14px}.board-score{min-width:52px;font-size:18px}
   #groupPlay .ans{min-height:68px}
 }
+/* review: recall queue */
+.recall{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:12px}
+.recall .block{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.recall h3{font-size:24px;margin:4px 0 8px}
+.recall .prompt{color:var(--muted);max-width:64ch}
+.recall label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 6px}
+.recall textarea{width:100%;min-height:104px;resize:vertical;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink)}
+.recall .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.recall .keys{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+.recall .keys .formula{margin:12px 0 4px}
+@media(max-width:640px){.recall{padding:16px}.recall .actions .btn{flex:1 1 auto}}
 @media print{
   nav.tabs,.hero-actions,.controls,.quizfoot{display:none!important}
   section.panel{display:block!important}
@@ -319,6 +331,7 @@ input.name-input{min-height:56px;width:100%}
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="home">Today</button>
   <button role="tab" aria-selected="false" data-tab="study">Learn</button>
+  <button role="tab" aria-selected="false" data-tab="review">Review</button>
   <button role="tab" aria-selected="false" data-tab="cards">Flashcards</button>
   <button role="tab" aria-selected="false" data-tab="quiz">Practice</button>
   <button role="tab" aria-selected="false" data-tab="tophat">Old exams</button>
@@ -800,6 +813,76 @@ input.name-input{min-height:56px;width:100%}
     <div class="formula"><div>Versioning recipe: 1) price low version off low types' WTP. 2) surplus high types would get from low version = their low WTP − low price. 3) high price = high types' high WTP − that surplus. Check participation for both types.</div></div>
     <div class="teach"><b>Teach it back:</b> explain why degrading the low version can raise profit, using 1000/800 → 200 → 2300, then redo Tony at $45/$15.</div>
   </article>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section class="panel" id="panel-review">
+  <h2>Review</h2>
+
+  <h3 class="group-label">Active recall</h3>
+  <div class="controls" style="margin:0 0 4px">
+    <label>Topics
+      <select id="reviewBlock">
+        <option value="all" selected>All topics, interleaved</option>
+        <option value="exam1">Exam 1 block (Weeks 1–4)</option>
+        <option value="exam2">Exam 2 block (Weeks 5–8)</option>
+        <option value="exam3">Exam 3 block (Weeks 10–12)</option>
+        <option value="final">Week 14 price discrimination</option>
+      </select>
+    </label>
+    <button class="btn small" id="reviewShuffle">Shuffle</button>
+    <span class="status" id="reviewStatus"></span>
+  </div>
+  <div class="recall" id="recallCard">
+    <div class="block" id="recallBlock"></div>
+    <h3 id="recallTitle"></h3>
+    <p class="prompt" id="recallPrompt"></p>
+    <div id="recallWork">
+      <label for="recallText">Write from memory, then check</label>
+      <textarea id="recallText" placeholder="Key ideas, formulas, graph shapes, traps…"></textarea>
+      <div class="keys hidden" id="recallKeys"></div>
+      <div class="actions">
+        <button class="btn primary" id="recallReveal">Reveal key points</button>
+        <button class="btn hidden" id="recallAgain">Again later</button>
+        <button class="btn teal hidden" id="recallGot">Got it</button>
+        <button class="btn" id="recallRead">Read in Learn</button>
+        <button class="btn" id="recallQuiz">Quiz this topic</button>
+      </div>
+    </div>
+    <div class="hidden" id="recallDone">
+      <div class="actions">
+        <button class="btn primary" id="recallRestart">Run the queue again</button>
+        <button class="btn" data-session="mixed">Interleaved bite</button>
+      </div>
+    </div>
+  </div>
+  <p class="group-note">Topics you send back return later in the queue, after other topics.</p>
+
+  <h3 class="group-label">Methods that work</h3>
+  <div class="list">
+    <button class="row" data-session="mixed"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"/><path d="M17 14l3 3-3 3"/><path d="M4 17h4l2.5-3"/><path d="M13.5 10L16 7h4"/><path d="M17 4l3 3-3 3"/></svg></span><span class="row-main"><span class="row-title">Interleaved bite</span><br><span class="row-desc">Topics mixed, so each question makes you choose the method instead of repeating it.</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
+    <button class="row" data-session="repair"><span class="icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="row-main"><span class="row-title">Error repair</span><br><span class="row-desc">Redo your misses after a gap, with the explanation after each one.</span></span><span class="row-meta">Your misses</span><span class="chev">›</span></button>
+    <button class="row" data-session="confidence"><span class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5"/><path d="M3 19h18"/></svg></span><span class="row-main"><span class="row-title">Confidence check</span><br><span class="row-desc">Rate sure or unsure before feedback. Sure and wrong is the gap to fix first.</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
+    <button class="row" data-session="definitions"><span class="icon teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg></span><span class="row-main"><span class="row-title">Definitions sprint</span><br><span class="row-desc">Say the definition out loud before you flip the card.</span></span><span class="row-meta">Flashcards</span><span class="chev">›</span></button>
+    <button class="row" id="reviewTeach"><span class="icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="row-main"><span class="row-title">Teach it back</span><br><span class="row-desc">Explain one topic out loud for 90 seconds, then check the key points.</span></span><span class="row-meta">90 seconds</span><span class="chev">›</span></button>
+    <button class="row" data-session="final5"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old Final bite</span><br><span class="row-desc">Retrieval in the exam's own wording, mixed across topics.</span></span><span class="row-meta">5 questions</span><span class="chev">›</span></button>
+  </div>
+
+  <h3 class="group-label">Exam 1 · Weeks 1–4</h3>
+  <div class="list" id="reviewTopics-exam1"></div>
+  <h3 class="group-label">Exam 2 · Weeks 5–8</h3>
+  <div class="list" id="reviewTopics-exam2"></div>
+  <h3 class="group-label">Exam 3 · Weeks 10–12</h3>
+  <div class="list" id="reviewTopics-exam3"></div>
+  <h3 class="group-label">Week 14 · Price discrimination</h3>
+  <div class="list" id="reviewTopics-final"></div>
+
+  <h3 class="group-label">Low value</h3>
+  <div class="list">
+    <div class="row"><span class="row-main"><span class="row-title">Rereading notes</span><br><span class="row-desc">Feels fluent, tests nothing. Recall first, then check.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Highlighting</span><br><span class="row-desc">Marks the text without making you retrieve it.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">One long cram</span><br><span class="row-desc">Short bites spread across days beat the same time in one sitting.</span></span></div>
+  </div>
 </section>
 
 <!-- ================= FLASHCARDS ================= -->
@@ -2462,6 +2545,162 @@ $("teachTimer").textContent=Math.floor(left/60)+":"+(left%60<10?"0":"")+(left%60
 if(left<=0){clearInterval(teachInt);$("teachTimer").textContent="Done. Check yourself."}
 },1000);
 });
+
+/* ---------- review: active-recall queue ---------- */
+var REVIEW_TOPICS=[
+{key:"ppf",block:"exam1",anchor:"t-ppf",title:"Production possibilities & trade",
+cue:"Give ÷ get. Who gives up less?",
+prompt:"Opportunity cost, why the frontier bows out, absolute vs comparative advantage, and what shifts or pivots the frontier.",
+points:["Opportunity cost is the best alternative given up: give divided by get.","Bowed out means increasing opportunity cost; resources are not equally good at everything.","On the frontier is efficient, inside is inefficient, outside is unattainable.","Comparative advantage is the lower opportunity cost, and it drives trade even if one side has absolute advantage in everything.","More resources or better technology shifts the frontier out; technology for one good pivots it on that axis."],
+formula:"Opportunity cost of 1 X = (Y given up) / (X gained)"},
+{key:"sd",block:"exam1",anchor:"t-sd",title:"Supply, demand & equilibrium",
+cue:"Shift, or move along? Which variable is ambiguous?",
+prompt:"What shifts each curve, what only moves you along it, substitutes vs complements, normal vs inferior, and double shifts.",
+points:["Own price moves you along a curve; anything else shifts it.","Demand shifters: tastes, expectations, income, prices of other goods, number of buyers.","Supply shifters: technology, input prices, expectations, number of sellers, taxes and subsidies.","Substitute price up raises demand; complement price up lowers it. Normal good: income up, demand up. Inferior: the reverse.","With a double shift, one variable is ambiguous and the bigger effect wins it."],
+formula:"Qd = a − bP · Qs = c + dP · P* = (a − c)/(b + d)"},
+{key:"surplus",block:"exam1",anchor:"t-surplus",title:"Surplus, deadweight loss & price controls",
+cue:"Where are CS, PS, and DWL on the graph?",
+prompt:"Consumer surplus, producer surplus, deadweight loss, and binding ceilings and floors.",
+points:["CS is below demand and above price; PS is above supply and below price.","Total surplus is maximized at the competitive equilibrium.","DWL is the surplus from trades that no longer happen, between the old and new quantity.","A ceiling binds below equilibrium and causes a shortage; a floor binds above and causes a surplus.","Quantity traded under a binding control is the short side, the smaller of Qs and Qd."],
+formula:"CS = ½ (max WTP − P) Q · PS = ½ (P − min cost) Q"},
+{key:"elasticity",block:"exam2",anchor:"t-elasticity",title:"Elasticity",
+cue:"Elastic or inelastic, and what happens to revenue?",
+prompt:"The formulas, revenue, income and cross-price signs, what makes demand elastic, and slope vs elasticity.",
+points:["Above 1 elastic, below 1 inelastic, equal to 1 unit elastic and revenue is maximized.","Elastic: price up, revenue down. Inelastic: price up, revenue up.","Income elasticity positive is normal, negative inferior. Cross-price positive is substitutes, negative complements.","More substitutes, longer horizon, bigger budget share, and luxuries make demand more elastic.","Slope is not elasticity; it also depends on where you are on the curve."],
+formula:"Ed = %ΔQd / %ΔP = (dQ/dP)(P/Q) · Ei = %ΔQ / %ΔI · Ex,y = %ΔQx / %ΔPy"},
+{key:"tax",block:"exam2",anchor:"t-tax",title:"Taxes, subsidies & who really pays",
+cue:"Who bears the tax, whoever is taxed on paper?",
+prompt:"The wedge, incidence, tax revenue, deadweight loss, and subsidies.",
+points:["A per-unit tax drives a wedge: price buyers pay minus price sellers receive equals the tax.","Who is taxed on paper does not matter; the more inelastic side bears more of the burden.","Revenue is tax times quantity traded after the tax; the lost trades are DWL.","A subsidy is a negative tax: quantity rises past efficient and DWL comes from overproduction."],
+formula:"Consumer share ≈ Es / (Es + |Ed|) · Revenue = tax × Q1"},
+{key:"external",block:"exam2",anchor:"t-external",title:"Externalities: social vs private",
+cue:"Which curve moves, cost or benefit?",
+prompt:"The four types, over- vs underproduction, the efficient quantity, and the tax or subsidy fix.",
+points:["Negative production: MSC above MPC, market overproduces, Pigouvian tax.","Positive production: MSC below MPC, market underproduces, subsidy.","Negative consumption: MSB below MPB, market overconsumes, tax. Positive consumption: MSB above MPB, underconsumes, subsidy.","Efficient quantity is where MSB = MSC; DWL sits between it and the market quantity.","Production externalities move cost curves; consumption externalities move benefit curves."],
+formula:"Efficient quantity: MSB = MSC"},
+{key:"costs",block:"exam2",anchor:"t-costs",title:"Production & costs",
+cue:"Shutdown, produce at a loss, or exit?",
+prompt:"MC crossing the averages, diminishing marginal product, shutdown vs exit, and profit.",
+points:["MC crosses AVC and ATC at their minimums, like a new grade and a GPA.","Diminishing marginal product makes MC eventually rise; MPL down means MC up.","Below minimum AVC shut down short run; above it but below minimum ATC produce at a loss; exit is the long-run call.","Fixed costs never affect MC or the shutdown decision."],
+formula:"MC = ΔTC/ΔQ = wage/MPL · Profit = (P − ATC) × Q · N = Qd/qs"},
+{key:"markets",block:"exam3",anchor:"t-markets",title:"Perfect competition & monopoly",
+cue:"Quantity from where, price from where?",
+prompt:"Price taker vs monopolist, where quantity and price come from, long-run profit, and DWL.",
+points:["Competition: P = MR, produce where P = MC, supply is MC above minimum AVC.","Entry and exit drive long-run economic profit to zero at P = minimum ATC.","Monopoly: MR is below price, quantity from MR = MC, price read up to demand.","P above MC leaves units valued above cost unproduced: DWL. Barriers let monopoly profit survive."],
+formula:"Profit = (P − ATC) × Q · Markup: (P − MC)/P = 1/|Ed|"},
+{key:"markets",block:"exam3",anchor:"t-game",title:"Game theory: matrices, Nash & cartels",
+cue:"Circle whose numbers, in rows or columns?",
+prompt:"Finding dominant strategies and Nash equilibria, backwards induction, and why cartels cheat.",
+points:["Player 1 circles the biggest left number in each column; Player 2 the biggest right number in each row.","All circles in one row or column is a dominant strategy.","Both numbers circled is the Nash equilibrium: nobody gains by switching alone.","Backwards induction solves from the last decision; each player compares only their own payoffs.","A cartel member cheats by expanding until MC = P, acting like a price taker at the cartel price."],
+formula:"Nash: best response to the other player's actual choice"},
+{key:"pd",block:"final",anchor:"t-pd",title:"Price discrimination & bundling",
+cue:"Which degree, and who pays more?",
+prompt:"The three conditions, the degrees and what each does to surplus, and when bundling works.",
+points:["Requires market power, a way to separate buyers by willingness to pay, and no resale.","1st degree: each buyer pays their WTP, CS = 0 and DWL = 0. 2nd: self-selection from a menu. 3rd: observable groups.","3rd degree: MR1 = MR2 = MC, and the less elastic group pays the higher price.","Bundling works when valuations are negatively correlated, so bundle values are similar across types."],
+formula:"3rd degree: MR1 = MR2 = MC · 1st degree: CS = 0, DWL = 0"},
+{key:"pd",block:"final",anchor:"t-versioning",title:"Versioning: self-selection by quality",
+cue:"How much surplus must high types keep?",
+prompt:"Incentive compatibility, participation, the pricing recipe, and the 1000/800 example.",
+points:["Buyers pick one version, not a bundle; the firm cannot see type, so prices must make each type prefer its intended version.","Price the low version off low types' WTP.","Surplus high types would get from the low version is what they must keep: 1000 − 800 = 200.","High price is high types' WTP minus that surplus: 2500 − 200 = 2300.","Degrading the low version widens the gap and protects the premium price."],
+formula:"High price = high WTP − (high type's low WTP − low price)"}
+];
+var REVIEW_BLOCK_LABELS={exam1:"Exam 1 · Weeks 1–4",exam2:"Exam 2 · Weeks 5–8",
+exam3:"Exam 3 · Weeks 10–12",final:"Week 14 · Price discrimination"};
+/* interleaved start order: no two neighbours from the same block */
+var REVIEW_ORDER=[0,3,7,9,1,4,8,10,2,5,6];
+var reviewQueue=[],reviewTotal=0,reviewCleared=0,reviewSentBack=0,reviewRevealed=false;
+function reviewPool(){
+var v=$("reviewBlock").value;
+if(v==="all")return REVIEW_ORDER.slice();
+return REVIEW_TOPICS.map(function(t,i){return i}).filter(function(i){return REVIEW_TOPICS[i].block===v});
+}
+function resetReview(order){
+reviewQueue=order||reviewPool();
+reviewTotal=reviewQueue.length;reviewCleared=0;reviewSentBack=0;
+renderReview();
+}
+function renderReview(){
+reviewRevealed=false;
+$("recallText").value="";
+$("recallKeys").classList.add("hidden");
+$("recallReveal").classList.remove("hidden");
+$("recallAgain").classList.add("hidden");
+$("recallGot").classList.add("hidden");
+if(!reviewQueue.length){
+$("recallBlock").textContent="Queue cleared";
+$("recallTitle").textContent=reviewSentBack?("All "+reviewTotal+" topics recalled, "+reviewSentBack+" sent back and cleared."):"All "+reviewTotal+" topics recalled first try.";
+$("recallPrompt").textContent="";
+$("recallWork").classList.add("hidden");
+$("recallDone").classList.remove("hidden");
+$("reviewStatus").textContent=reviewCleared+" of "+reviewTotal+" cleared";
+return;
+}
+$("recallWork").classList.remove("hidden");
+$("recallDone").classList.add("hidden");
+var t=REVIEW_TOPICS[reviewQueue[0]];
+$("recallBlock").textContent=REVIEW_BLOCK_LABELS[t.block];
+$("recallTitle").textContent=t.title;
+$("recallPrompt").textContent=t.prompt;
+$("reviewStatus").textContent=reviewCleared+" of "+reviewTotal+" cleared · "+reviewQueue.length+" in queue";
+}
+$("recallReveal").addEventListener("click",function(){
+if(!reviewQueue.length||reviewRevealed)return;
+reviewRevealed=true;
+var t=REVIEW_TOPICS[reviewQueue[0]];
+$("recallKeys").innerHTML="<ul class=\"tight\">"+t.points.map(function(p){
+return "<li>"+esc(p)+"</li>"}).join("")+"</ul>"+
+"<div class=\"formula\"><div>"+esc(t.formula)+"</div></div>";
+$("recallKeys").classList.remove("hidden");
+$("recallReveal").classList.add("hidden");
+$("recallAgain").classList.remove("hidden");
+$("recallGot").classList.remove("hidden");
+});
+$("recallGot").addEventListener("click",function(){
+if(!reviewQueue.length)return;
+reviewQueue.shift();reviewCleared++;renderReview();
+});
+$("recallAgain").addEventListener("click",function(){
+if(!reviewQueue.length)return;
+var cur=reviewQueue.shift();reviewSentBack++;
+reviewQueue.splice(Math.min(3,reviewQueue.length),0,cur);
+renderReview();
+});
+$("recallRead").addEventListener("click",function(){
+if(!reviewQueue.length)return;
+var anchor=REVIEW_TOPICS[reviewQueue[0]].anchor;
+showTab("study");
+setTimeout(function(){var el=$(anchor);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60);
+});
+$("recallQuiz").addEventListener("click",function(){
+if(!reviewQueue.length)return;
+var t=REVIEW_TOPICS[reviewQueue[0]];
+launch(shuffle(poolFor(t.key)).slice(0,6),"practice",
+{when:"Review · "+REVIEW_BLOCK_LABELS[t.block],title:t.title,desc:""});
+});
+$("reviewBlock").addEventListener("change",function(){resetReview()});
+$("reviewShuffle").addEventListener("click",function(){resetReview(shuffle(reviewPool()))});
+$("recallRestart").addEventListener("click",function(){resetReview()});
+$("reviewTeach").addEventListener("click",function(){
+showTab("home");
+if($("teachBox").classList.contains("hidden"))$("teachToggle").click();
+else $("teachBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+/* topic rows: tap one to recall it first */
+REVIEW_TOPICS.forEach(function(t,i){
+var b=document.createElement("button");
+b.className="row";
+b.innerHTML="<span class=\"row-main\"><span class=\"row-title\">"+esc(t.title)+"</span><br>"+
+"<span class=\"row-desc\">"+esc(t.cue)+"</span></span>"+
+"<span class=\"row-meta\">Recall</span><span class=\"chev\">›</span>";
+b.addEventListener("click",function(){
+$("reviewBlock").value="all";
+var rest=REVIEW_ORDER.filter(function(x){return x!==i});
+resetReview([i].concat(rest));
+$("recallCard").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("reviewTopics-"+t.block).appendChild(b);
+});
+resetReview();
 </script>
 </body>
 </html>
