@@ -6,129 +6,142 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Econ 221 Study Guide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{
-  --bg:#fbfaf7; --surface:#ffffff; --surface2:#f3f1ea; --ink:#1c1a17; --muted:#5c574e;
-  --line:#ddd8cc; --grid:#e9e5da; --accent:#73000a; --accent-ink:#ffffff; --accent-soft:#f7e8e9;
-  --teal:#0e6b5c; --teal-soft:#e2f0ec; --amber:#9a5b00; --amber-soft:#f7ecd4;
-  --good:#177245; --good-soft:#e2f2e7; --bad:#b3261e; --bad-soft:#fbe7e5;
-  --a:#c0392b; --b:#1d5fa8; --c:#b07d00; --d:#177245;
-  --shadow:0 1px 2px rgba(28,26,23,.06),0 8px 24px rgba(28,26,23,.06);
+  color-scheme:light dark;
+  --bg:#f5f5f7; --surface:#ffffff; --surface2:#ececf0; --ink:#1d1d1f; --muted:#5f5f66;
+  --line:#d8d8de; --accent:#73000a; --accent-ink:#ffffff; --accent-soft:#f6e7e8;
+  --teal:#0b6e5d; --teal-soft:#e0efec; --amber:#8a5600; --amber-soft:#f5ead2;
+  --good:#177245; --good-soft:#e1f0e6; --bad:#b3261e; --bad-soft:#f9e6e4;
+  --a:#c0392b; --b:#1d5fa8; --c:#a87400; --d:#177245;
+  --glass:rgba(255,255,255,.68); --glass-border:rgba(255,255,255,.65);
+  --glass-shadow:0 8px 32px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.7);
+  --seg:#ffffff;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#161512; --surface:#201e1a; --surface2:#29261f; --ink:#f2eee5; --muted:#b8b1a2;
-    --line:#3a362d; --grid:#26231d; --accent:#e08a94; --accent-ink:#2a0a0d; --accent-soft:#3a2126;
+    --bg:#000000; --surface:#1c1c1e; --surface2:#2c2c2e; --ink:#f5f5f7; --muted:#aeaeb8;
+    --line:#38383e; --accent:#e08a94; --accent-ink:#2a0a0d; --accent-soft:#3a2126;
     --teal:#5fc7b2; --teal-soft:#1d3330; --amber:#e0aa4e; --amber-soft:#38301d;
     --good:#6fce97; --good-soft:#1e3327; --bad:#f0938c; --bad-soft:#3b2321;
     --a:#e0655a; --b:#6aa6dd; --c:#d9a83c; --d:#5cb87f;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --glass:rgba(28,28,30,.66); --glass-border:rgba(255,255,255,.16);
+    --glass-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+    --seg:#48484e;
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:
-  linear-gradient(var(--grid) 1px,transparent 1px),
-  linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--bg);
-  background-size:28px 28px;color:var(--ink);
-  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
-main{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
-h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.01em}
-h2{font-size:clamp(22px,3.4vw,30px)}
-h3{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:1024px;margin:0 auto;padding:32px 24px 96px}
+@media(max-width:640px){main{padding:24px 16px 80px}}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:700}
+h1{font-size:40px}
+h2{font-size:28px}
+h3{font-size:20px;letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:32px}h2{font-size:24px}}
 p{margin:0}
 button,input,select{font:inherit;color:inherit}
-button{min-height:40px;cursor:pointer}
+button{min-height:40px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.lede{color:var(--muted);max-width:68ch;margin-top:10px;font-size:17px}
-.hero{padding:14px 0 6px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow)}
+.lede{color:var(--muted);max-width:68ch;margin-top:8px;font-size:17px}
+.hero{padding:8px 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:600}
+.btn:hover{border-color:var(--muted)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
 @media (prefers-color-scheme:dark){.btn.teal{color:#0c2420}}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
-.stat b{font-size:20px;display:block;line-height:1.1}
-.stat span{color:var(--muted);font-size:13px}
-nav.tabs{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;
-  background:linear-gradient(var(--bg) 82%,transparent)}
-nav.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:700;min-height:40px}
-nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:16px 24px 16px 0;margin-right:24px}
+.stat b{font-size:28px;display:block;line-height:1.1;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:14px}
+/* Liquid Glass: functional layer only (tab bar, lobby). Content stays opaque. */
+nav.tabs{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;gap:4px;padding:6px;margin:24px 0 8px;
+  background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--glass-shadow)}
+nav.tabs button{border:0;background:transparent;border-radius:14px;padding:8px 16px;font-weight:600;min-height:40px;color:var(--ink)}
+nav.tabs button:hover{background:var(--surface2)}
+nav.tabs button[aria-selected="true"]{background:var(--seg);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 section.panel{display:none}
 section.panel.active{display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .chips a,.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;
-  border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+  border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
 .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}
-.card .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.card h2{margin:4px 0 10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}.card{padding:18px}}
+.chips button.src-final{border-color:var(--accent);color:var(--accent);font-weight:700}
+.chips button.src-final[aria-pressed="true"]{color:var(--accent-ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0}
+.card .kicker{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.card h2{margin:4px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.card{padding:16px}}
 ul.tight{margin:8px 0;padding-left:20px}
-ul.tight li{margin:5px 0}
-.formula{font-family:"IBM Plex Mono",monospace;background:var(--surface2);border:1px solid var(--line);
-  border-radius:10px;padding:12px 16px;margin:12px 0;font-size:15px;overflow-wrap:anywhere}
-.formula div{margin:3px 0}
-.trap{background:var(--amber-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+ul.tight li{margin:6px 0}
+.formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--surface2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 16px;margin:16px 0;font-size:15px;overflow-wrap:anywhere}
+.formula div{margin:4px 0}
+.trap{background:var(--amber-soft);border-radius:12px;padding:12px 16px;margin:16px 0}
 .trap b{color:var(--amber)}
-.teach{background:var(--teal-soft);border-radius:10px;padding:12px 16px;margin:12px 0}
+.teach{background:var(--teal-soft);border-radius:12px;padding:12px 16px;margin:16px 0}
 .teach b{color:var(--teal)}
-figure{margin:12px 0}
+figure{margin:16px 0}
 figure svg{width:100%;max-width:430px;height:auto;display:block;margin:0 auto}
-figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
-svg text{font-family:"Public Sans",sans-serif;font-size:12px;fill:var(--ink)}
+figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;font-size:12px;fill:var(--ink)}
 svg .axis{stroke:var(--muted);stroke-width:1.4}
 svg .curve{fill:none;stroke-width:2.4}
 svg .dash{stroke-dasharray:5 4;stroke-width:1.2}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 th{background:var(--surface2)}
 .tablewrap{overflow-x:auto}
-@media(max-width:640px){th,td{padding:6px;font-size:13.5px;overflow-wrap:anywhere}}
-.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
-.method div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
-.method b{display:block;margin-bottom:4px}
-.method p{color:var(--muted);font-size:14.5px}
-/* exam blocks + course info */
-.blockhead{margin:38px 0 2px;padding-top:18px;border-top:3px solid var(--accent);
-  display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.blockhead .when{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--accent);font-weight:600}
-.blockhead p{color:var(--muted);max-width:62ch;margin-top:6px}
-.blockhead.final{border-top-color:var(--teal)}
+@media(max-width:640px){th,td{padding:6px;font-size:14px;overflow-wrap:anywhere}}
+.method{margin:24px 0;border-top:1px solid var(--line)}
+.method div{padding:16px 0;border-bottom:1px solid var(--line)}
+.method b{display:block;margin-bottom:4px;font-size:17px}
+.method p{color:var(--muted);font-size:16px;max-width:72ch}
+.blockhead{margin:48px 0 8px;padding-top:24px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.blockhead .when{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.blockhead p{color:var(--muted);max-width:62ch;margin-top:8px}
 .blockhead.final .when{color:var(--teal)}
-.course-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 4px}
+.course-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin:8px 0}
 .course-meta span{color:var(--muted)} .course-meta b{color:var(--ink)}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.chiprow .chiplabel{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:118px}
+.chiprow .chiplabel{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);min-width:128px}
 .chiprow a{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;
-  border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+  border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+/* Old Final showcase: biggest practice set, opaque content surface */
+.final-showcase{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;margin:16px 0}
+.final-showcase h2{font-size:34px}
+.final-showcase .big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.final-showcase .row{display:flex;flex-wrap:wrap;gap:24px;align-items:end;margin:16px 0}
+.final-showcase .row div span{color:var(--muted);font-size:14px;display:block;margin-top:4px}
+@media(max-width:640px){.final-showcase{padding:24px 16px}.final-showcase h2{font-size:28px}}
 /* quiz */
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
-.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
-select,input[type=text]{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
-.progress{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 0}
-.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
-.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
-.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--accent-soft);color:var(--accent);
-  border-radius:999px;padding:3px 10px;font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:16px 0}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+select,input[type=text],input[type=search]{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px}
+.progress{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s ease}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:15px;margin-bottom:8px}
+.tag{font-size:13px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-weight:700}
 .tag.teal{background:var(--teal-soft);color:var(--teal)}
-.qtext{font-size:20px;font-weight:700;line-height:1.4;margin:6px 0 16px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.qtext{font-size:20px;font-weight:600;line-height:1.4;margin:8px 0 16px;letter-spacing:-.01em}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:640px){.answers{grid-template-columns:1fr}}
-.ans{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--surface);
-  border-radius:12px;padding:14px 16px;font-size:16px;min-height:60px;width:100%}
-.ans .shape{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:17px}
+.ans{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);
+  border-radius:12px;padding:14px 16px;font-size:17px;min-height:56px;width:100%}
+.ans .shape{flex:0 0 auto;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:16px}
 .ans:nth-child(1) .shape{background:var(--a)} .ans:nth-child(2) .shape{background:var(--b)}
 .ans:nth-child(3) .shape{background:var(--c)} .ans:nth-child(4) .shape{background:var(--d)}
 .ans:hover{border-color:var(--muted)}
@@ -140,35 +153,45 @@ select,input[type=text]{background:var(--surface);border:1px solid var(--line);b
 .explain.show{display:block}
 .explain.good{background:var(--good-soft)} .explain.bad{background:var(--bad-soft)}
 .explain b.head{font-size:17px}
-.quizfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px}
-.scorebig{font-size:44px;font-weight:800;line-height:1}
-.review-item{border-top:1px solid var(--line);padding:14px 0}
-.review-item .yours{color:var(--bad);font-weight:700}
-.review-item .right{color:var(--good);font-weight:700}
+.quizfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:16px}
+.scorebig{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.review-item{border-top:1px solid var(--line);padding:16px 0}
+.review-item .yours{color:var(--bad);font-weight:600}
+.review-item .right{color:var(--good);font-weight:600}
 .hidden{display:none!important}
+.th-grid{align-items:start}.th-grid .card{margin:0}.th-card{font-size:16px}.th-card h3{margin:4px 0 8px}
+.src-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:8px 0}
+.src-q{font-weight:600;font-size:17px;line-height:1.45}
+.src-opts{margin:8px 0 4px;padding-left:24px}.src-opts li{margin:4px 0}
+details.src-ans{margin-top:8px}
+details.src-ans summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:36px;padding-top:6px}
+details.src-ans p{margin-top:4px;color:var(--muted)}
 /* flashcards */
-.flash{min-height:260px;display:grid;place-items:center;text-align:center;padding:32px 24px;cursor:pointer;
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:100%}
-.flash .term{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,5vw,38px);font-weight:700}
+.flash{min-height:256px;display:grid;place-items:center;text-align:center;padding:32px 24px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;width:100%}
+.flash .term{font-size:34px;font-weight:700;letter-spacing:-.02em}
 .flash .def{font-size:19px;max-width:56ch}
-.flash .hint{color:var(--muted);font-size:13px;margin-top:14px}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:16px;display:block}
 /* group */
-.roomcode{font-family:"IBM Plex Mono",monospace;font-size:clamp(34px,8vw,54px);font-weight:600;letter-spacing:.18em;text-align:center}
-.players{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.player{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700}
+#groupLobby .card{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:24px;box-shadow:var(--glass-shadow)}
+.roomcode{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:48px;font-weight:600;letter-spacing:.16em;text-align:center}
+@media(max-width:640px){.roomcode{font-size:36px}}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.player{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}
 .player.me{border-color:var(--teal);color:var(--teal)}
-.timerbar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 16px}
+.timerbar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:8px 0 16px}
 .timerbar i{display:block;height:100%;background:var(--accent);width:100%}
 .board{width:100%}
-.board td.pts{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600}
-.status{color:var(--muted);margin:10px 0}
-.status.err{color:var(--bad);font-weight:700}
-footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.board td.pts{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:600}
+.status{color:var(--muted);margin:8px 0}
+.status.err{color:var(--bad);font-weight:600}
+footer{color:var(--muted);font-size:15px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
 @media print{
   nav.tabs,.hero-actions,.controls,.quizfoot,footer{display:none!important}
   section.panel{display:block!important}
   body{background:#fff}
-  .card{box-shadow:none;break-inside:avoid}
+  .card,.src-item{break-inside:avoid}
 }
 </style>
 </head>
@@ -176,15 +199,17 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 <main>
 <header class="hero">
   <h1>Econ 221 study guide</h1>
-  <p class="lede">Organized by your course's exam blocks: Exam 1, Exam 2, Exam 3, and the comprehensive final on <b>December 10, 2026 (25% of the grade)</b>. Study sections from your Econ 221 notes and handwritten exam pages, definition flashcards, practice questions with explanations for every answer, and a group mode where friends join with a room code and answer Kahoot-style, no download needed. Top Hat practice cards, the exam section, and the old final exam will be added to this guide when that extraction finishes.</p>
+  <p class="lede">Organized by your course's exam blocks: Exam 1, Exam 2, Exam 3, and the comprehensive final on <b>December 10, 2026 (25% of the grade)</b>. Study sections from your Econ 221 notes and handwritten exam pages, definition flashcards, practice questions with explanations for every answer, and a group mode where friends join with a room code and answer Kahoot-style, no download needed. Now with the full Top Hat extraction: study content by topic, all 35 Top Hat practice questions, and all four old exams (Old Exam 1, Old Exam 2, Old Exam 3, Old Final), every question labeled with its source.</p>
   <div class="hero-actions">
-    <button class="btn primary" data-goto="quiz">Start a practice quiz</button>
+    <button class="btn primary" data-final-practice>Practice the Old Final (75 questions)</button>
+    <button class="btn" data-goto="quiz">Start a practice quiz</button>
     <button class="btn teal" data-goto="group">Play as a group</button>
     <button class="btn" data-goto="study">Read the study sections</button>
   </div>
   <div class="stats">
-    <div class="stat"><b id="statTopics">10</b><span>study sections</span></div>
+    <div class="stat"><b id="statTopics">23</b><span>study sections</span></div>
     <div class="stat"><b id="statQ">–</b><span>practice questions</span></div>
+    <div class="stat"><b>75</b><span>Old Final questions · printed key</span></div>
     <div class="stat"><b id="statCards">–</b><span>definition cards</span></div>
     <div class="stat"><b>Dec 10</b><span>comprehensive final · 25%</span></div>
     <div class="stat"><b>2–20</b><span>players per room</span></div>
@@ -195,6 +220,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
   <button role="tab" aria-selected="true" data-tab="study">Study</button>
   <button role="tab" aria-selected="false" data-tab="cards">Flashcards</button>
   <button role="tab" aria-selected="false" data-tab="quiz">Practice quiz</button>
+  <button role="tab" aria-selected="false" data-tab="tophat">Top Hat &amp; old exams</button>
   <button role="tab" aria-selected="false" data-tab="group">Group game</button>
   <button role="tab" aria-selected="false" data-tab="formulas">Formula sheet</button>
 </nav>
@@ -644,7 +670,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 <!-- ================= QUIZ ================= -->
 <section class="panel" id="panel-quiz">
   <h2>Practice quiz</h2>
-  <p class="lede">Pick an exam block, then optionally narrow to one topic inside it. The <b>comprehensive final</b> pool covers everything, including Week 14 price discrimination, for the <b>December 10 final (25% of the grade)</b>. Use <b>Practice mode</b> for instant feedback, or <b>Exam mode</b> to hide answers until the end like the real final.</p>
+  <p class="lede">Pick an exam block, then optionally narrow to one topic inside it. The <b>comprehensive final</b> pool covers everything, including Week 14 price discrimination, for the <b>December 10 final (25% of the grade)</b>. Use <b>Practice mode</b> for instant feedback, or <b>Exam mode</b> to hide answers until the end like the real final. Questions labeled <b>Top Hat Practice</b>, <b>Old Exam 1/2/3</b>, or <b>Old Final</b> are real extracted questions; the rest are made questions.</p>
   <div class="controls" id="quizControls">
     <label>Exam block
       <select id="quizBlock">
@@ -669,6 +695,17 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
         <option value="def">Definitions only</option>
       </select>
     </label>
+    <label>Source
+      <select id="quizSource">
+        <option value="all" selected>All sources</option>
+        <option value="made">Made questions only</option>
+        <option value="Top Hat Practice">Top Hat Practice</option>
+        <option value="Old Exam 1">Old Exam 1</option>
+        <option value="Old Exam 2">Old Exam 2</option>
+        <option value="Old Exam 3">Old Exam 3</option>
+        <option value="Old Final">Old Final (75)</option>
+      </select>
+    </label>
     <label>Questions
       <select id="quizCount">
         <option value="10">10 quick</option>
@@ -687,7 +724,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
   </div>
   <div id="quizArea" class="hidden">
     <div class="progress"><i id="quizProg"></i></div>
-    <div class="qmeta"><span class="tag" id="qTag"></span><span class="tag teal" id="qKind"></span><span id="qPos"></span><span id="qScoreLive"></span></div>
+    <div class="qmeta"><span class="tag" id="qSource"></span><span class="tag" id="qTag"></span><span class="tag teal" id="qKind"></span><span id="qPos"></span><span id="qScoreLive"></span></div>
     <p class="qtext" id="qText"></p>
     <div class="answers" id="qAnswers"></div>
     <div class="explain" id="qExplain"></div>
@@ -697,6 +734,189 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
     </div>
   </div>
   <div id="quizResult" class="hidden"></div>
+</section>
+
+
+<!-- ================= TOP HAT & OLD EXAMS ================= -->
+<section class="panel" id="panel-tophat">
+  <h2>Top Hat &amp; old exams</h2>
+  <p class="lede">Everything pulled from Top Hat (all 16 folders opened: Introduction through Old Final Exam), extracted December 7, 2026. Study content by topic from the readings and professor notes, all <b>35 Top Hat Practice questions</b>, and all four exams — <b>Old Exam 1 (21 Qs)</b>, <b>Old Exam 2 (40 Qs, printed key)</b>, <b>Old Exam 3 (13 Qs)</b>, <b>Old Final (75 Qs, printed key)</b>. Every question is labeled with its source (<b>Top Hat Practice / Old Exam 1 / Old Exam 2 / Old Exam 3 / Old Final</b>) so real exam and practice questions are distinguishable from made questions. Answerable questions also appear in the practice quiz with that source label; diagram-dependent questions are marked <b>Needs PDF diagram</b> and stay in the bank below. Answers marked [inferred] or [scan] keep those labels exactly — they are calculated or read from handwritten scan annotations, not a printed key.</p>
+  <div class="chips">
+    <a href="#th-study">Study content by topic</a>
+    <a href="#th-bank">Question bank (184)</a>
+    <a href="#th-missing">What is still not in the app</a>
+  </div>
+
+  <div class="blockhead" id="th-study">
+    <div><div class="when">Top Hat extraction · Section B</div><h2>Study content by topic</h2><p>Condensed from the Top Hat readings and Professor Gordanier's notes, with formulas, worked examples, and printed chapter answer keys kept.</p></div>
+  </div>
+<div class="grid2 th-grid">
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 1</div><h3>Intro / opportunity cost</h3>
+<ul class="tight">
+<li>Scarcity = unlimited wants, limited resources. Economics = study of choice under scarcity. Opportunity cost = value of the best forgone alternative (time or money).</li>
+<li>Marginal benefit (MB) = additional benefit from one more unit; marginal cost (MC) = additional cost of one more unit; rational decision rule: do more if MB &gt; MC.</li>
+<li>Economic profit = TR − explicit − implicit costs; normal profit = cost of what owner's resources could earn elsewhere; a firm earns zero economic profit at breakeven.</li>
+<li>Specialization/trade: absolute advantage = more output per resource; comparative advantage = lower opportunity cost; gains from trade come from comparative advantage even if one party is better at everything.</li>
+<li>Government roles: markets, property rights, externalities, public goods, tax/transfer (income redistribution), monetary stability, correcting market failure; price ceilings/floors are often ineffective/harmful.</li>
+</ul><div class="formula"><div>Ch.1 answer key (as printed): 1.01 d, 1.04 c, 1.05 a, 1.06 b, 1.07 c, 1.22 d, 1.26 a, 1.27 d, 1.28 d, 1.29 b</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 2 + notes</div><h3>Production possibilities frontier</h3>
+<ul class="tight">
+<li>PPF = boundary between attainable and unattainable combinations; inside = attainable/inefficient, on = attainable/efficient, outside = unattainable. Economic growth shifts PPF out.</li>
+<li>Diminishing returns → increasing opportunity cost → bowed-out PPF; constant OC → straight-line PPF; increasing OC of X = PPF gets steeper as X rises. Slope of PPF = opportunity cost.</li>
+<li>Examples: scores vs study hours 0, 25, 50, 70, 85, 90, 95 for 0–6 hrs; cookies vs hours 0, 15, 40, 60, 75, 85, 90.</li>
+<li>Robinson Crusoe: 20 coconuts or 5 fish → OC fish = 20/5 = 4 coconuts/fish, OC coconut = 1/4 fish.</li>
+<li>Regions W (100 labour; 500 butter or 200 guns; OC butter = 2G/5B), A (50 labour; 100 butter or 100 guns; OC butter = 1G/B), N (100 labour; OC butter = 1/3 G/B): joint PPF totals 300 guns/600 butter (W+A) and 400 guns/900 butter (W+A+N); cheapest butter producer first (N, then W, then A).</li>
+<li>Sansa/Arya (per month): Sansa 15 rabbits or 10 shirts; Arya 30 rabbits or 3 shirts — OC rabbit: Sansa 2/3 shirt, Arya 1/10 shirt; OC shirt: Sansa 3/2 rabbits, Arya 10 rabbits; trade price of a rabbit between 1/10 and 2/3 shirt.</li>
+<li>Jack/Jill (per day): Jack 10 water/5 milk; Jill 5 water/4 milk — OC water: Jack 1/2 milk, Jill 4/5 milk; OC milk: Jack 2 water, Jill 5/4 water; Jack comparative in water, Jill in milk; trade price of water between 1/2 and 4/5 milk.</li>
+</ul></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 4 + notes</div><h3>Supply &amp; demand</h3>
+<ul class="tight">
+<li>Demand = WTP/quantity at each price; demand curve slopes down (substitution + income effects). Demand ↑ (right) if: income ↑ (normal good), price of substitute ↑, price of complement ↓, tastes/preferences ↑, population ↑, expected future price ↑. Reverse → demand ↓; income ↑ → demand ↓ for an inferior good.</li>
+<li>Supply = willingness to sell; supply ↑ (right) if: input price ↓, technology ↑, expected future price ↓, number of sellers ↑, tax ↓/subsidy ↑; reverse → supply ↓.</li>
+<li>Equilibrium: Qd = Qs, no shortage/surplus; shortage → price rises, surplus → price falls. Movement along curve = price change; shift = non-price change.</li>
+<li>Oranges: eq $0.50, Q=5,000; at $0.10 shortage 6,000 (8,000−2,000); at $3.00 surplus 14,000 (15,000−1,000).</li>
+<li>Notes example: Qs = −40+8P, Qd = 120−8P → demand P-intercept 15, supply P-intercept 5, eq P=10, Q=40. Comparative statics: Supply ↓ + Demand ↑ → P ↑, Q indeterminate; Supply ↓ + Demand ↓ → P indeterminate, Q ↓.</li>
+</ul><div class="formula"><div>Ch.4 answer key: 4.02 c, 4.03 c, 4.05 a, 4.07 a, 4.11 b, 4.13 a, 4.15 a, 4.19 b, 4.25 b, 4.26 a, 4.28 c, 4.29 a, 4.31 c, 4.34 c, 4.35 b, 4.36 b, 4.37 c, 4.38 c, 4.40 a, 4.42 a, 4.44 a, 4.47 equilibrium $11,000 and 2.00m units</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 6 + notes</div><h3>Consumer/producer surplus &amp; utility</h3>
+<ul class="tight">
+<li>Utility = satisfaction; total utility (TU) rises with quantity; marginal utility (MU) = change in TU from one more unit, diminishing. Movies TU: 0,12,22,31,39,46,52,57,61,64,66; MU: 12,10,9,8,7,6,5,4,3,2.</li>
+<li>Utility maximisation: spend so MU/P is equal across goods (last dollar equal). Consumer surplus (CS) = WTP − price; producer surplus (PS) = price − cost of production.</li>
+<li>CS example: WTP $3, $2, … price $0.50 → CS first apple $2.50. Q6.26: hot dog WTP $3, price $2 → CS $1 (a). Paradox of value: water low price/high CS, diamonds high price/low CS.</li>
+<li>Diet Coke WTP $5, $3.50, $2.50, $1.50, $0.50 at price $1.25 → CS $3.75, $2.25, $1.25, $0.25, 0. Lawn mowing at $50: Tom (cost 20) PS $30, Betsy (30) $20, Jakob (35) $15, Madison (40) $10, Robert (60) $0 (won't produce).</li>
+<li>Tim beer Q = 60−4P: P=10, Q=20, CS = (15−10)×20/2 = $50; P=5, Q=40, CS = $200; P=0, Q=60, CS = $450. Qd = 80−5P, Qs = −40+5P → P=12, Q=20, CS = (16−12)×20/2 = $40, PS = (12−8)×20/2 = $40.</li>
+<li>Two-part tariff: $5 fee, CS $200−$100 = $100 vs $10 no-fee CS $50 → choose membership. Non-linear: $5 for first 30 then $10, fee $100 → CS = (15−7.5)×30/2 + (7.5−5)×30 − 100 = $87.50; first 10 free then $10, fee $50 → CS = (15−10)×20/2 + 10×10 − 50 = $100.</li>
+<li>Graphs page: CS_PS_1.png, CS_PS_2.png, blank_template.png (demand intercept 42, supply flat at 10 then rising, eq ≈21).</li>
+</ul></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 5 §5.3 + notes</div><h3>Price controls</h3>
+<ul class="tight">
+<li>Price ceiling = legal maximum; price floor = legal minimum. Binding only if eq price is above ceiling / below floor. Shortage under a ceiling, surplus under a floor; deadweight loss (DWL) = lost total surplus.</li>
+<li>Orchids ceiling $20: Qs 20k, Qd 40k, shortage; CS (best case) = (50−35)/2×20,000 + (35−20)×20,000 = $450,000; PS = (20−10)/2×20,000 = $100,000; DWL = (35−20)/2×(30,000−20,000) = $75,000.</li>
+<li>Floor $60 (eq $40, Q=50): Qd 40, Qs 80, surplus 40; CS = (100−60)×40/2 = $800; PS = (30−20)/2×40 + (60−40)×20 = $600; DWL = (60−30)/2×(50−40) = $150.</li>
+<li>Ceiling $50, vertical supply Q=60: CS = (100−70)/2×60 + (70−50)×60 = $2,100. Floor $80: Qd 40, Qs 120, surplus 80.</li>
+<li>Algebra Qd = 150−10P, Qs = −30+8P, ceiling $5 → shortage 90 (Qd 100, Qs 10); CS = (15−14)/2×10 + (14−5)×10 = $95; eq P=10, Q=50; DWL = (14−5)/2×(50−10) = $180.</li>
+<li>Pizza ceiling $7 (Fig 5.9), floor $12 (Fig 5.10, eq $10, 50 pizzas); rent controls, 1970s gasoline ceilings, dairy price supports, Santa Fe living wage 2003.</li>
+</ul></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 5 §§5.1–5.2 + notes</div><h3>Elasticity</h3>
+<ul class="tight">
+<li>εD = %ΔQd/%ΔP. Elastic |ε|&gt;1, inelastic |ε|&lt;1, unitary =1. Factors: substitutes, necessity vs luxury, share of income, market definition, time horizon.</li>
+<li>Examples: −5%/+10% = −1/2; ε=−0.20, P +15% → Q −3%; ε=−0.3, Q −10% → P +30%. εS = %ΔQs/%ΔP. Algebra: εD = (ΔQd/ΔP)×(P/Q).</li>
+<li>Qd = 75−6P: P=5, Q=45, ε = −6×5/45 = −2/3; P=10, Q=15, ε = −4. With Qs = −15+3P → eq P=10, Q=15, εD = −4, εS = 3×10/15 = 2.</li>
+<li>Total revenue: elastic → P↑ TR↓, P↓ TR↑; inelastic → P↑ TR↑, P↓ TR↓. Corn ε=−0.40, Q −20% → P +50%, TR change (0.8Q)(1.5P) = 1.2PQ (+20%).</li>
+<li>Flatter curve = more elastic; perfectly elastic ε=−∞, perfectly inelastic ε=0. Income elasticity εI = %ΔQd/%ΔIncome: +5% income, Q −2% → εI = −0.40 (inferior); εI&gt;0 normal, &gt;1 luxury. Cross elasticity: −0.20, other price +10% → Q −2% (complements; &gt;0 substitutes).</li>
+<li>Beer/wine/spirits: beer own-price ε −0.23 (inelastic), beer–wine cross 0.31 (substitutes), beer–spirits 0.15 (substitutes), beer income −0.10 (inferior), wine income 5.03, spirits income 1.21 (normal). iPod example: 100/week, unitary elasticity.</li>
+</ul></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 15 + notes</div><h3>Taxes &amp; subsidies</h3>
+<ul class="tight">
+<li>Per-unit tax only. Pc − Ps = Tax. Tax incidence (consumer share) = ΔPconsumer/Tax. Corn $0.20 tax, consumer pays +$0.15 → incidence 3/4. Tax $0.15: Pc $0.45, Ps $0.30, Q 1,500 → incidence (0.45−0.35)/0.15 = 2/3.</li>
+<li>Kinked supply, tax $15: Pc $30, Ps $15, Q 60 → incidence (30−25)/15 = 1/3. Tax $20: Pc $35, Ps $15, Q 40 → incidence 1/2. Steeper (less elastic) side bears more (examples 4/5 vs 1/5; note: one diagram's wedge is mislabelled 20 instead of 25).</li>
+<li>Perfectly elastic supply, $2,000 tax → incidence 1 (consumers pay all). Perfectly inelastic supply → producers bear it. Qd = 90−4P, Qs = −30+2P → eq P=20, Q=10, εD = −8, εS = 4 → demand more elastic, producers bear majority.</li>
+<li>Welfare: CS between Pc and demand; PS between Ps and supply; tax revenue = tax×Q; DWL = lost total-surplus triangle. Perfectly elastic supply → no PS; perfectly inelastic supply → no DWL (Q unchanged).</li>
+<li>Subsidy: Ps − Pc = subsidy, wedge right of eq; elastic demand → 3/4 to producers, 1/4 to consumers (subsidy $40); inelastic demand → 3/4 to consumers. Inelastic party gets the majority. Subsidy CS example: (100−30)×100/2 = $3,500.</li>
+<li>Ch.15: sales tax = ad valorem (40% example), excise tax $4; DWL larger when D/S more elastic; progressive/regressive/proportional taxes; flat tax; Social Security regressive above the cap ($127,200 in text); TCJA 2017.</li>
+</ul><div class="formula"><div>Ch.15 answer key (as printed): 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 13 + notes</div><h3>Externalities &amp; public goods</h3>
+<ul class="tight">
+<li>Externality = cost/benefit to a third party not in the market. MSC = private MC + external cost; MSB = private MB + external benefit. Negative production externality → overproduction; positive consumption externality → underproduction; DWL between market and efficient quantity.</li>
+<li>Pigouvian tax = external cost, subsidy = external benefit. Coase Theorem: with well-defined property rights and low transaction costs, private bargaining reaches efficiency regardless of who holds the rights.</li>
+<li>Pollution: optimal pollution is not zero; MC of abatement rises. Regulation vs tax vs tradable permits (1990 Clean Air Act). Public good = non-excludable + non-rival; free riders; tragedy of the commons.</li>
+<li>Matrix: excludable+rival = market good; excludable+non-rival = (market/club good); non-excludable+rival = common resource; non-excludable+non-rival = public good.</li>
+<li>Ch.13 Table 13.1 (pollution abatement, $ per third of 75k tons): Firm A $1m/$2m/$3m; B $500k/$550k/$600k; C $100k/$400k/$600k.</li>
+</ul><div class="formula"><div>Ch.13 answer key (as printed): 13.01 c, 13.03 a, 13.04 a, 13.05 b, 13.06 b, 13.08 a, 13.09 b, 13.10 a, 13.12 c, 13.13 a, 13.16 b, 13.18 a, 13.20 c, 13.21 a, 13.23 c, 13.24 c, 13.25 b, 13.30 d, 13.35 b, 13.36 b, 13.37 b, 13.38 c, 13.39 b, 13.40 b, 13.41 d, 13.42 c, 13.43 b, 13.45 a, 13.46 b, 13.47 c</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 7 + notes</div><h3>Costs / behind supply</h3>
+<ul class="tight">
+<li>TC = FC + VC; AFC = FC/q; AVC = VC/q; ATC = TC/q; MC = ΔTC/Δq; APL = Q/L; MPL = ΔQ/ΔL; AVC = w/APL; MC = w/MPL. MC crosses AVC and ATC at their minima; MP&gt;AP → AP rising; MC&lt;AC → AC falling.</li>
+<li>Economic profit = TR − explicit − implicit; = accounting profit − implicit costs. Example: revenue $100k, explicit $70k, pre-tax accounting $30k, taxes $10k, accounting profit $20k, normal profit $15k, economic profit $5k.</li>
+<li>Patty's Pages (wage $3,000/worker, TFC $5,000): workers 0–7, TP 0,100,220,350,450,525,550,570; MP 100,120,130,100,75,25,20; AP 100,110,116.7,112.5,105,91.7,81.4; TC $5k,8k,11k,14k,17k,20k,23k,26k; MC $30,25,23,30,40,120,150; AC $80,50,40,37.78,38.10,41.82,45.61; MC = W/MP = ΔTC/ΔTP.</li>
+<li>Example 6: FC 100; Q 0–4, TC 100,250,400,640,900; MC 150,150,240,260; ATC 250,200,213.3,225; AFC 100,50,33.3,25; AVC 150,150,180,200. TC = ATC×Q; TVC = AVC×Q; FC = TC−TVC.</li>
+</ul><div class="formula"><div>Ch.7 answer key (as printed): 7.03 b, 7.06 c, 7.09 a, 7.10 d, 7.14 c, 7.20 a, 7.21 c, 7.25 c, 7.28 c, 7.31 b, 7.34 c, 7.35 d, 7.38 b, 7.41 b, 7.42 b, 7.43 c, 7.49 b, 7.50 a, 7.51 d, 7.54 d, 7.59 b, 7.60 c, 7.68 b, 7.69 c</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 9 + notes</div><h3>Perfect competition</h3>
+<ul class="tight">
+<li>Price taker; MR = P = AR; demand for the firm is perfectly elastic (horizontal); profit-max MR = MC (P = MC); profit = TR−TC = Q(P−ATC). Shutdown: produce if P &gt; AVC, shut down if P &lt; AVC.</li>
+<li>Firm supply = MC above min AVC; market supply = horizontal sum. Entry/exit → zero economic profit in long run. Long-run: P = min ATC; constant-cost industry → horizontal LR supply; increasing-cost → upward; decreasing-cost → downward.</li>
+<li>Technical efficiency (min ATC) + allocative efficiency (P = MC = MB). Sweet-corn farmer (Table 9.2): Q 0–10, TC 35,41,45,48,50,55,66,81,104,137,182; MC 6,4,3,2,5,11,15,23,33,45.</li>
+<li>Notes: market table P6 Qd 7,300 Qs 5,700 (190×30); P7 6,800/6,450; P8 6,600/6,600 (220×30) → eq P=8, q=220/firm, profit (8−6.75)×220; LR q=210, N = 6,930/210 = 33 firms.</li>
+</ul><div class="formula"><div>Ch.9 answer key (as printed): 9.01 a, 9.06 b, 9.07 d (perfectly elastic), 9.08 b, 9.09 c, 9.13 c, 9.16 b, 9.17 d, 9.18 b, 9.19 c, 9.26 b, 9.27 b, 9.36 d; Q9.11–15: Firm 1 output 10, AFC $1, AVC $2, P $1.50; Firm 2 output 20, AFC $6, AVC $8, P $9</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 10 + notes</div><h3>Monopoly</h3>
+<ul class="tight">
+<li>One firm; barriers: legal (patents/copyrights, 20 years), economic (economies of scale, key resource). Natural monopoly = declining ATC over relevant range. MR &lt; P; profit-max MR = MC; no supply curve; P &gt; MC → allocative inefficiency + DWL; long-run economic profits possible.</li>
+<li>MR = P′(Q)×Q + P(Q). Example: WTP 6, 4.5, 3.5, 2.75, 2 → TR 6, 9, 10.5, 11, 10; MR 6, 3, 1.5, 0.5, −1. Profit example: (11−9.5)×30. DWL between demand and MC from QM to QE.</li>
+<li>Efficient price regulation P = MC → DWL 0 but loss; natural monopoly: one firm 20 units cost 20×4 = $80 vs two firms 10×5×2 = $100; unregulated QM=10, PM=7, QE≈26; efficient-regulation loss = fixed costs = (5−3)×10 = $20; zero-profit pricing.</li>
+<li>Ch.10 table (Q0–4, P 120,100,80,60,40; TR 0,100,160,180,160; TC 50,80,125,175,235; profit −50,20,35,5,−75); MR positive only where demand is elastic. Q10.06 TR: A 0, B 9, C 16, D 21, E 24, F 25, G 24.</li>
+</ul><div class="formula"><div>Ch.10 answer key (as printed): 10.09 c, 10.10 a, 10.13 b, 10.19 c, 10.32 b, 10.34 a, 10.35 b, 10.38 b, 10.39 d</div></div></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 11 + notes</div><h3>Monopolistic competition / oligopoly / game theory</h3>
+<ul class="tight">
+<li>Monopolistic competition: many firms, differentiated products, free entry/exit; SR MR = MC; LR zero economic profit; AC not at minimum; P &gt; MC. Oligopoly: few firms, strategic interdependence, cartel, cheating incentive.</li>
+<li>GM/Ford payoff (Fig 11.9, $m): (No,No) 20/10; (GM No, Ford Lower) 24/3; (GM Lower, Ford No) 6/12; (Lower,Lower) 16/8 — prisoner's dilemma, dominant strategy = lower price.</li>
+<li>Q11.27: profit-max monopolistic competitor sets MC = MR (c). Q11.19–21 comparison: PC: P=MC Yes, AC min Yes, LR profits No; monopolistic competition: No/No/No; Oligopoly: No/No/No; Monopoly: No/No/Yes (LR profits).</li>
+<li>Game Theory videos (Short Video Game Theory, 7 videos): Introduction; Best Responses and Dominant Strategies; No Dominant Strategy; Nash Equilibrium; Sequential Games.</li>
+</ul></article>
+
+<article class="card th-card"><div class="kicker">Top Hat · Ch. 10 §10.9 + lecture/videos</div><h3>Price discrimination</h3>
+<ul class="tight">
+<li>Charging different prices for the same product to different consumers/groups. 1st degree (perfect): each consumer pays own WTP; MR = demand = price; CS = 0; PS = entire CS + DWL area; output where MC = P (efficient, no DWL); hard in practice (unique price per consumer, must know WTP).</li>
+<li>2nd degree: price varies with quantity purchased (e.g. quantity discounts, versioning, bundling). 3rd degree: different prices for different groups (e.g. student/senior discounts); MR = MC in each segment; MR equal across segments; more inelastic group gets higher price.</li>
+<li>Babe's Bats: Q = 7.5−0.5P, MC = Q, MR = 15−2Q → perfect PD: QP = 5, CS = 0, PS = $37.5k. Q10.12: perfect PD eliminates DWL by increasing output until MC = P (d).</li>
+<li>Q10.11 (true statements, inferred): b, c, d — CS is zero; output expands until MC = P; consumers clearly suffer / extreme inequity; (a) 'producer better off without consumers worse off' is false.</li>
+<li>Videos for Price Discrimination (6): 'What is Price Discrimination and why do firms want to do it?'; '2nd Degree Price Discrimination'; 'More on Bundling'; (one untitled); 'Versioning'; (one untitled).</li>
+</ul></article>
+</div>
+
+
+  <div class="final-showcase" id="th-final">
+    <div class="kicker" style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700">Most important source · Old Final Exam</div>
+    <h2>Old Final: the biggest practice set</h2>
+    <p class="lede">The complete old final exam, all 75 questions with the printed answer key verified from the key pages. This is the closest thing to the December 10 comprehensive final, so it gets the biggest section in the app: every question in the bank below, labeled Old Final, with diagram-dependent questions marked Needs PDF diagram.</p>
+    <div class="row">
+      <div><span class="big">75</span><span>questions, printed key</span></div>
+      <div><span class="big">38</span><span>answerable in the practice quiz now</span></div>
+      <div><span class="big">37</span><span>diagram / browse-only in the bank</span></div>
+    </div>
+    <div class="hero-actions" style="margin-top:8px">
+      <button class="btn primary" data-final-practice>Practice Old Final questions</button>
+      <button class="btn" data-final-browse>Browse all 75 Old Final questions</button>
+    </div>
+  </div>
+  <div class="blockhead" id="th-bank">
+    <div><div class="when">Top Hat extraction · Sections C &amp; D</div><h2>Question bank: practice + all four exams</h2><p>184 questions total: 35 Top Hat Practice, 21 Old Exam 1, 40 Old Exam 2, 13 Old Exam 3, 75 Old Final. Try each from memory, then open the answer. Questions marked Needs PDF diagram need the figure in the original PDF in Top Hat.</p></div>
+  </div>
+  <div class="chips" id="srcFilters" role="group" aria-label="Filter questions by source">
+    <button type="button" data-srcfilter="All" aria-pressed="true">All sources (184)</button>
+    <button type="button" data-srcfilter="Top Hat Practice" aria-pressed="false">Top Hat Practice (35)</button>
+    <button type="button" data-srcfilter="Old Exam 1" aria-pressed="false">Old Exam 1 (21)</button>
+    <button type="button" data-srcfilter="Old Exam 2" aria-pressed="false">Old Exam 2 (40)</button>
+    <button type="button" data-srcfilter="Old Exam 3" aria-pressed="false">Old Exam 3 (13)</button>
+    <button type="button" class="src-final" data-srcfilter="Old Final" aria-pressed="false">Old Final (75) ★</button>
+  </div>
+  <div class="controls">
+    <label>Search questions <input type="search" id="srcSearch" placeholder="e.g. elasticity, cartel, Q37"></label>
+    <span class="status" id="srcCount"></span>
+  </div>
+  <div id="srcList"></div>
+
+  <article class="card" id="th-missing">
+    <div class="kicker">Top Hat extraction · Section E</div>
+    <h2>What is still not in the app</h2>
+    <ul class="tight">
+      <li><b>Full question-by-question text of the ~30 closed graded assignments</b> (about two per folder, plus Intro #1/#2): each was opened and its first screen read, but full transcription was not completed. They remain in Top Hat in Review mode to re-open. Nothing was answered or submitted in any of them; the two live Price Discrimination assignments (due Dec 8, 11:59 PM) were opened only to confirm they load.</li>
+      <li><b>Exam 1 graph questions:</b> Old Exam 1 (21 Qs) has no answer key in the file, and Q1–Q7, Q16, Q19–Q21 depend on diagrams/tables the PDF text layer does not extract, so those answers are not given here — the PDF in Top Hat contains the diagrams. Inferred answers are labeled [inferred].</li>
+      <li><b>Lecture videos:</b> all lecture/review pages (~20 videos, including 7 Short Game Theory videos and 6 Price Discrimination videos) were not watched or transcribed; their titles are noted in the study cards above.</li>
+      <li><b>Old Exam 3 scan limits:</b> scanned handwritten exam, no printed key; Q1 options a/b and Q5/Q6 stems are partly illegible, and one handwritten annotation conflicts with the printed market table (see Q5). The file is in Top Hat at Old Exam 3 / oldexam3.pdf.</li>
+      <li><b>Old Final diagram detail:</b> stems for diagram-based questions (Q7, Q16–Q18, Q29–Q32, Q36–Q38, Q39–Q41, Q50–Q62, Q63–Q75) are summarised rather than reproduced with full figure detail; the printed answer key, verified from the key pages, is given in full. Payoff-matrix ordering is ambiguous for Q63–Q68; keys are as printed.</li>
+      <li><b>Image-only PDFs:</b> pics_externalities.pdf and tax_graphs.pdf were opened but have no extractable text, so their graph content is not transcribed. Some reading-assignment in-text question stems were truncated in Top Hat's text layer; printed chapter answer keys are included in the study cards where shown.</li>
+    </ul>
+    <p style="color:var(--muted);margin-top:10px">Coverage: all 16 Top Hat folders were opened — Introduction, Supply and Demand, Consumer and Producer Surplus, Price Controls, Old Exam 1, Elasticity, Taxes and Subsidies, Externalities and Public Goods, Production and Costs, Old Exam #2, Perfect Competition, Monopoly and Monopolistic Competition, Oligopoly and Game Theory, Old Exam 3, Price Discrimination, and Old Final Exam — every item in each folder opened at least once.</p>
+  </article>
 </section>
 
 <!-- ================= GROUP ================= -->
@@ -831,7 +1051,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:1px solid va
 </section>
 
 <footer>
-  ECON 221-002 with Professor John Gordanier, organized by the syllabus exam blocks (Exam 1 Weeks 1–4, Exam 2 Weeks 5–8, Exam 3 Weeks 10–12, Week 14 price discrimination, comprehensive final December 10). Built from Evan's Econ 221 notes (Google Doc) and handwritten exam pages: PPF, supply and demand with the coffee and movies examples, surplus and price controls, elasticity, taxes and subsidies, externalities, production and costs, monopoly, price discrimination types 1-3 plus versioning and bundling, and game theory. Practice questions turn those definitions, worked examples, and exam prompts into questions with worked explanations.
+  ECON 221-002 with Professor John Gordanier, organized by the syllabus exam blocks (Exam 1 Weeks 1–4, Exam 2 Weeks 5–8, Exam 3 Weeks 10–12, Week 14 price discrimination, comprehensive final December 10). Built from Evan's Econ 221 notes (Google Doc) and handwritten exam pages: PPF, supply and demand with the coffee and movies examples, surplus and price controls, elasticity, taxes and subsidies, externalities, production and costs, monopoly, price discrimination types 1-3 plus versioning and bundling, and game theory. Practice questions turn those definitions, worked examples, and exam prompts into questions with worked explanations. Top Hat extraction (Dec 7, 2026) adds study content by topic, all 35 Top Hat Practice questions, and Old Exam 1 (21 Qs), Old Exam 2 (40 Qs, printed key), Old Exam 3 (13 Qs), and Old Final (75 Qs, printed key), each labeled by source, with [inferred]/[scan] labels and diagram-dependent questions marked as needing the PDF diagram.
 </footer>
 </main>
 <script>
@@ -931,9 +1151,68 @@ renderCard();
 </script>
 <script>
 "use strict";
+/* Top Hat extraction: 35 practice + Old Exam 1 (21) + Old Exam 2 (40) + Old Exam 3 (13) + Old Final (75) = 184.
+   f flags: "diagram" = needs PDF diagram, "noquiz" = browse-only (incomplete/ambiguous options). */
+var SOURCE_QUESTIONS=[{"s": "Top Hat Practice", "n": "Card 1 Q1", "t": "tophat", "q": "In the fill-in-the-blank content that reads 'Q-FF Q-FF anything anything,' which phrase completes the blank?", "o": ["blank", "content", "Q-FF", "anything"], "a": 3, "e": "Correct: D, 'anything' — the content explicitly includes 'anything' twice.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 1 Q2", "t": "tophat", "q": "For the item labeled with placeholder ID 4608a760-bdca-4b4d-bcbf-d647fe90ac55, which response is marked correct?", "o": ["D", "B", "C", "A"], "a": 3, "e": "Correct: D (content 'A'; the key for that ID is 'A').", "f": ""}, {"s": "Top Hat Practice", "n": "Card 1 Q3", "t": "tophat", "q": "For the item labeled with placeholder ID e86524d0-cb95-4e1b-b32b-b71cf7af25d9, which response is marked correct?", "o": ["B", "A", "D", "C"], "a": 1, "e": "Correct: B (content 'A').", "f": ""}, {"s": "Top Hat Practice", "n": "Card 1 Q4", "t": "tophat", "q": "For the question with no placeholder ID shown, which response is marked correct?", "o": ["D", "A", "C", "B"], "a": 1, "e": "Correct: B (content 'A'; items written 'MC Q-MC A | B | C | D A' indicate A).", "f": ""}, {"s": "Top Hat Practice", "n": "Card 1 Q5", "t": "tophat", "q": "Which word completes the fill-in-the-blank item?", "o": ["interactive", "placeholder", "question", "anything"], "a": 3, "e": "Correct: D, 'anything' — the blank is completed by 'anything,' repeated in the prompt.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 1 Q6", "t": "tophat", "q": "What is the expected correct response pattern?", "o": ["Choose A as keyed answer", "longest option", "any option (placeholders)", "match placeholder ID"], "a": 0, "e": "Correct: A — the content repeatedly shows MC items keyed A.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 1 Q7", "t": "tophat", "q": "How should embedded MC items be completed?", "o": ["Use answer key shown (indicates A)", "ignore key and choose randomly", "select last option", "treat as true/false"], "a": 0, "e": "Correct: A — items consistently identify A as correct.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q1", "t": "tophat", "q": "What is the purpose of the question sets?", "o": ["test only memorisation", "assess whether you can recognise and answer the question format", "reward any response", "require long essays"], "a": 1, "e": "Correct: B. Top Hat's explanations note the content repeatedly labels items as MC or free-response and shows the expected format.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q2", "t": "tophat", "q": "'MC Q-MC A|B|C|D A' means:", "o": ["single correct answer with no choices", "one of four must be selected", "MC with four options and one correct answer", "essay"], "a": 2, "e": "Correct: C — a multiple-choice item with four options and one correct answer.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q3", "t": "tophat", "q": "'Q-FF' items mean:", "o": ["free-form/open-ended response", "choose one option", "enter an essay", "identify missing info"], "a": 0, "e": "Correct: A — a free-form/open-ended response.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q4", "t": "tophat", "q": "Why both MC and Q-FF?", "o": ["unrelated to assessment", "randomly chosen", "replace instruction", "assess handling different formats"], "a": 3, "e": "Correct: D — to assess handling different formats.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q5", "t": "tophat", "q": "What do these items measure?", "o": ["ability to interpret/complete required response structure", "willingness to take quizzes", "ability to memorise", "speed"], "a": 0, "e": "Correct: A — the ability to interpret and complete the required response structure.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q6", "t": "tophat", "q": "What counts as a correct response?", "o": ["response with no answer", "response in wrong format", "response with more than one answer", "response that follows requested format and matches item type"], "a": 3, "e": "Correct: D — a response that follows the requested format and matches the item type.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 2 Q7", "t": "tophat", "q": "What does the variety indicate?", "o": ["course has no format", "format does not matter", "questions are broken", "course demonstrates a patterned set of question formats to recognise and respond to"], "a": 3, "e": "Correct: D — a patterned set of question formats to recognise and respond to.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q1", "t": "tophat", "q": "Best method for fill-in-the-blank?", "o": ["type missing word/phrase exactly where blank appears", "copy entire question", "pick random option", "leave blank"], "a": 0, "e": "Correct: A — type the missing word/phrase exactly where the blank appears.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q2", "t": "tophat", "q": "Best method for MC?", "o": ["pick first option", "select single option that best answers", "select all that seem plausible", "answer from memory without reading"], "a": 1, "e": "Correct: B — select the single option that best answers.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q3", "t": "tophat", "q": "Q-FF items require you to:", "o": ["identify correct choice", "guess", "provide missing word/phrase", "explain answer in paragraph"], "a": 2, "e": "Correct: C — provide the missing word/phrase.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q4", "t": "tophat", "q": "Best strategy for MC?", "o": ["always choose longest", "read all choices and choose best fit", "choose first correct-looking", "answer quickly without reading"], "a": 1, "e": "Correct: B — read all choices and choose the best fit.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q5", "t": "tophat", "q": "Fill-in-the-blank requires you to:", "o": ["enter missing content directly into blank", "pick from list", "write essay", "copy sentence"], "a": 0, "e": "Correct: A — enter the missing content directly into the blank.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q6", "t": "tophat", "q": "MC approach?", "o": ["compare choices and select most accurate", "always choose A", "choose option with most numbers", "select random"], "a": 0, "e": "Correct: A — compare choices and select the most accurate.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 3 Q7", "t": "tophat", "q": "Fill-in-the-blank approach?", "o": ["use context of sentence to supply missing word/phrase directly", "guess randomly", "copy another option", "leave blank"], "a": 0, "e": "Correct: A — use the context of the sentence to supply the missing word/phrase directly.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q1", "t": "markets", "q": "Three firms each supply 20 at P=10; market supply?", "o": ["60 units", "10 units", "20 units", "200 units"], "a": 0, "e": "Correct: A, 60 — market supply is the horizontal sum, 20+20+20.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q2", "t": "markets", "q": "Why is a competitive firm's supply curve the MC curve above the shutdown point?", "o": ["MC determines fixed costs", "supply depends only on ATC", "AVC determines supply", "above shutdown firm produces where P=MC, below it shuts down"], "a": 3, "e": "Correct: D — above the shutdown point the firm produces where P=MC; below it, it shuts down.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q3", "t": "markets", "q": "Which statement about TR/MR/AR is correct?", "o": ["TR is price minus quantity, MR is TR at zero output, AR is price times quantity", "TR is revenue from selling one unit, MR is TR×output, AR is total profit", "TR is price×quantity, MR is extra revenue from one more unit, AR equals price", "TR is AR minus MR"], "a": 2, "e": "Correct: C — MR = price for a perfectly competitive firm; AR = TR/Q = price.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q4", "t": "markets", "q": "Firm at P=MC, P=$8, ATC=$6.60:", "o": ["shut down (loss)", "produce, positive economic profit", "produce, break even", "produce, zero profit"], "a": 1, "e": "Correct: B — $8 > $6.60, so it produces with positive economic profit.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q5", "t": "markets", "q": "Price below ATC but above AVC:", "o": ["produce at P=MC, producing minimises losses vs shutting down", "shut down", "produce at any output", "exit immediately"], "a": 0, "e": "Correct: A — producing covers variable cost plus part of fixed cost, minimising losses versus shutting down.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q6", "t": "markets", "q": "Why does perfect competition fail in industries with large economies of scale or strong IP rights?", "o": ["no demand", "firms avoid profits", "government bans competition", "economies of scale and IP rights make large firms cheaper and limit entry"], "a": 3, "e": "Correct: D — economies of scale and IP rights make large firms cheaper and limit entry.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 4 Q7", "t": "markets", "q": "Long-run supply in a constant-cost industry:", "o": ["vertical", "upward-sloping", "downward-sloping", "horizontal because LR price returns to original min ATC"], "a": 3, "e": "Correct: D — horizontal, because long-run price returns to the original minimum ATC.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q1", "t": "tophat", "q": "Which media licence best describes a set of U.S. government images?", "o": ["CC BY-NC-ND", "Public Domain", "CC BY", "All Rights Reserved"], "a": 1, "e": "Correct: B — U.S. government works are Public Domain, no copyright restrictions.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q2", "t": "tophat", "q": "Licence for Alan Cleaver image?", "o": ["CC BY-SA 3.0", "CC BY-NC", "Public Domain", "All Rights Reserved"], "a": 0, "e": "Correct: A — explicit credit: Alan Cleaver under CC BY-SA 3.0, attribution + share-alike.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q3", "t": "surplus", "q": "TU of 4 movies/week (table 0, 12, 22, 31, 39…)?", "o": ["22", "31", "10", "39"], "a": 3, "e": "Correct: D, 39 — total utility at 4 movies in the table.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q4", "t": "surplus", "q": "MU of 3rd movie?", "o": ["22", "9", "12", "31"], "a": 1, "e": "Correct: B, 9 — TU rises from 22 to 31, so MU = 31−22 = 9.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q5", "t": "surplus", "q": "How does TU change as movies increase?", "o": ["increases but by smaller amounts", "increases by larger amounts", "decreases", "stays constant"], "a": 0, "e": "Correct: A — TU increases by smaller amounts (diminishing marginal utility).", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q6", "t": "surplus", "q": "When is a consumer maximising utility?", "o": ["when TU is highest regardless of price", "when buying only cheapest good", "when MU is equal for all goods", "when MU per dollar is equal across all goods"], "a": 3, "e": "Correct: D — utility is maximised when MU per dollar is equal across all goods.", "f": ""}, {"s": "Top Hat Practice", "n": "Card 5 Q7", "t": "surplus", "q": "If MU/$ of A > MU/$ of B, what should consumer do?", "o": ["buy more B/less A", "stop buying A", "spend all income on B", "buy more A/less B until MU/$ equalised"], "a": 3, "e": "Correct: D — buy more A and less B until MU/$ is equalised.", "f": ""}, {"s": "Old Exam 1", "n": "Q1", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q2", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q3", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q4", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q5", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q6", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q7", "t": "sd", "q": "Graph/table question (PPF / supply-demand diagram). The stem and options are not recoverable from the PDF text layer — needs the PDF diagram (Spring_2019_exam_1.pdf). No answer key in the file.", "o": null, "a": null, "e": "No answer given: diagram-dependent, and Old Exam 1 has no printed answer key. Open the PDF diagram in Top Hat (Old Exam 1 folder).", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q8", "t": "sd", "q": "Consumer's demand for a normal good — increase in price of that good → options as extracted: a demand decreases, b demand increases, c Qd increases, d Qd decreases.", "o": ["demand decreases", "demand increases", "Qd increases", "Qd decreases"], "a": null, "e": "Unanswerable without the exact option wording: price ↑ → Qd ↓, demand unchanged; the options as extracted are ambiguous. No printed key.", "f": "noquiz"}, {"s": "Old Exam 1", "n": "Q9", "t": "sd", "q": "Price of an inferior good increases, quantity demanded?", "o": ["increases", "decreases", "no change", "cannot be determined"], "a": 3, "e": "[inferred d] — answer calculated/inferred; Old Exam 1 has no printed key.", "f": ""}, {"s": "Old Exam 1", "n": "Q10", "t": "sd", "q": "Normal good, income rises, price of related good rises, demand for the good?", "o": ["increases", "decreases", "no change", "cannot be determined"], "a": 1, "e": "[inferred b] — answer calculated/inferred; Old Exam 1 has no printed key.", "f": ""}, {"s": "Old Exam 1", "n": "Q11", "t": "sd", "q": "Demand increase with price increase (Giffen?) — options not extracted from the PDF text layer. Needs the original PDF.", "o": null, "a": null, "e": "Answer in extraction: a. No printed key in the file; options not captured.", "f": "noquiz"}, {"s": "Old Exam 1", "n": "Q12", "t": "sd", "q": "Price of tomatoes rises, supply of spaghetti sauce?", "o": ["shifts right", "shifts left", "no change", "quantity supplied increases"], "a": 1, "e": "[inferred b] — tomatoes are an input, so supply shifts left. No printed key.", "f": ""}, {"s": "Old Exam 1", "n": "Q13", "t": "sd", "q": "Machine lowers cost of tomatoes + health report raises demand for tomato products:", "o": ["Q fall, P rise", "Q rise, P rise", "Q ambiguous, P rise", "Q rise, P ambiguous"], "a": 3, "e": "[inferred d] — supply ↑ and demand ↑: quantity rises, price ambiguous. No printed key.", "f": ""}, {"s": "Old Exam 1", "n": "Q14", "t": "sd", "q": "Demand for a normal good falls — which could cause it?", "o": ["price of complement falls", "population falls", "price of substitute falls", "consumer incomes fall"], "a": 3, "e": "[inferred d] — as extracted. No printed key.", "f": ""}, {"s": "Old Exam 1", "n": "Q15", "t": "sd", "q": "'The market demand for widgets falls at the same time as the market supply falls' — options not fully extracted. Needs the original PDF.", "o": null, "a": null, "e": "[inferred c] — options not fully extracted; no printed key.", "f": "noquiz"}, {"s": "Old Exam 1", "n": "Q16", "t": "sd", "q": "Poland queue question — options as extracted below.", "o": ["'Why are you standing in line?' 'I'm not sure, I just got here'", "'Why are you standing in line?' 'I don't know'", "'You need to have a reservation'", "'Why are you standing in line?' 'To get a free movie ticket'"], "a": null, "e": "Unanswerable from text alone; likely a price-control/queue example. Needs the PDF diagram/context. No printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q17", "t": "surplus", "q": "Consumer surplus loss from price increase is? Options as extracted: a area of trapezoid? / b area under demand above price / c lost consumer surplus (triangle) / d $25,000.", "o": ["area of trapezoid?", "area under demand above price", "lost consumer surplus (triangle)", "$25,000"], "a": null, "e": "[inferred a] — diagram-dependent; needs the PDF diagram. No printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q18", "t": "surplus", "q": "Stem not extracted; options: a $500, b $1,000, c $2,500, d $4,000. Needs the PDF diagram.", "o": ["$500", "$1,000", "$2,500", "$4,000"], "a": null, "e": "[inferred c] — stem/diagram not captured; needs the PDF diagram. No printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q19", "t": "surplus", "q": "'…the total value of the additional units of a good that are consumed when the price is lowered, is referred to as…?' — stem truncated; graph-dependent. Needs the PDF diagram.", "o": null, "a": null, "e": "No answer given: stem truncated and graph-dependent. No printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q20", "t": "surplus", "q": "Price of widgets falls $0.70→$0.55, change in CS? a +$18,000, b +$9,900, c +$9,000, d +$10,800.", "o": ["+$18,000", "+$9,900", "+$9,000", "+$10,800"], "a": null, "e": "Graph-dependent, unanswerable from text alone — needs the PDF diagram. No printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 1", "n": "Q21", "t": "surplus", "q": "Price ceiling $20 in widget market (diagram) — needs the PDF diagram.", "o": null, "a": null, "e": "Graph-dependent; no answer given. No printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q1", "t": "elasticity", "q": "Which country has elastic demand for tobacco? (US −0.10, Switzerland −0.40, Iran −0.21, Turkmenistan −1.14)", "o": ["US (−0.10)", "Switzerland (−0.40)", "Iran (−0.21)", "Turkmenistan (−1.14)"], "a": null, "e": "Printed key: b. Note: the extraction identifies Turkmenistan (−1.14, the only |ε|>1) as the elastic one, which does not match option order as extracted — check the original PDF before trusting the letter.", "f": "noquiz"}, {"s": "Old Exam 2", "n": "Q2", "t": "elasticity", "q": "US dairy ε=−0.10, price +10% → Qd change?", "o": ["−1%", "−10%", "−11%", "+1%"], "a": 0, "e": "Printed key: a. %ΔQ = ε × %ΔP = −0.10 × 10% = −1%.", "f": ""}, {"s": "Old Exam 2", "n": "Q3", "t": "elasticity", "q": "Breakthrough lowers production cost of beef and bacon (beef ε −0.197, bacon −1.183):", "o": ["beef price ↑, bacon price ↓", "beef price ↑, bacon revenue ↑", "beef revenue ↓, bacon revenue ↑", "beef revenue ↓, bacon price ↓"], "a": 3, "e": "Printed key: d.", "f": ""}, {"s": "Old Exam 2", "n": "Q4", "t": "elasticity", "q": "Which statement is false about bacon?", "o": ["bacon is a normal good", "bacon is a substitute for beef", "bacon demand is elastic", "bacon is an inferior good"], "a": 3, "e": "Printed key: d — 'bacon is an inferior good' is the false statement.", "f": ""}, {"s": "Old Exam 2", "n": "Q5", "t": "elasticity", "q": "Bacon production falls 20%, price change? (ε −0.658)", "o": ["20%", "25%", "30%", "35%"], "a": 2, "e": "Printed key: c. 20/0.658 ≈ 30%.", "f": ""}, {"s": "Old Exam 2", "n": "Q6", "t": "elasticity", "q": "Price of good falls 6%, Qd rises 5%:", "o": ["ε = −0.83", "ε = +0.83", "ε = −0.83", "ε = +1.20"], "a": null, "e": "Printed key: a. Options a and c are identical as extracted (−0.83) — check the original PDF.", "f": "noquiz"}, {"s": "Old Exam 2", "n": "Q7", "t": "elasticity", "q": "Equation/graph-based question — the PDF text layer did not extract the equations. Needs the PDF diagram/original PDF (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: b.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q8", "t": "elasticity", "q": "Equation/graph-based question — the PDF text layer did not extract the equations. Needs the PDF diagram/original PDF (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: d.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q9", "t": "elasticity", "q": "Equation/graph-based question — the PDF text layer did not extract the equations. Needs the PDF diagram/original PDF (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: d.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q10", "t": "tax", "q": "A change in the tax on a good with inelastic demand:", "o": ["Q falls, TR falls", "Q falls, TR rises", "Q rises, TR falls", "Q falls, TR falls"], "a": null, "e": "Printed key: d. Options a and d are identical as extracted — check the original PDF.", "f": "noquiz"}, {"s": "Old Exam 2", "n": "Q11", "t": "tax", "q": "Tax $6 on consumers, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: c.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q12", "t": "tax", "q": "Tax $6 on consumers, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: d.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q13", "t": "tax", "q": "Tax $6 on consumers, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: b.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q14", "t": "tax", "q": "Tax $6 on consumers, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: a.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q15", "t": "tax", "q": "Subsidy $20, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: b.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q16", "t": "tax", "q": "Subsidy $20, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: a.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q17", "t": "tax", "q": "Subsidy $20, diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: d.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q18", "t": "tax", "q": "Aluminum market diagram (demand intercept 80, supply from 0, eq P40 Q80), tax $20: price suppliers receive? (needs the PDF diagram)", "o": ["20", "30", "40", "60"], "a": 1, "e": "Printed key: b. Ps=30, Pd=50, Q=60.", "f": "diagram"}, {"s": "Old Exam 2", "n": "Q19", "t": "tax", "q": "Aluminum market with $20 tax (same diagram): DWL? (needs the PDF diagram)", "o": ["zero", "200", "400", "500"], "a": 1, "e": "Printed key: b. DWL = ½×20×20 = 200.", "f": "diagram"}, {"s": "Old Exam 2", "n": "Q20", "t": "external", "q": "Which statement is true about a negative externality in production?", "o": ["no DWL", "no benefit to society", "no cost to society", "externality is not reflected in market price / MSC above supply"], "a": 3, "e": "Printed key: d (option d summarised in the extraction).", "f": ""}, {"s": "Old Exam 2", "n": "Q21", "t": "external", "q": "Why is a private good a free-rider problem? (as extracted)", "o": ["it is non-rival", "people can use it without paying", "it is non-excludable", "it is rival"], "a": 1, "e": "Printed key: b.", "f": ""}, {"s": "Old Exam 2", "n": "Q22", "t": "external", "q": "Negative externality in production:", "o": ["demand ↑", "demand ↓", "cost ↑", "MSC above MPC"], "a": 3, "e": "Printed key: d (option d summarised in the extraction).", "f": ""}, {"s": "Old Exam 2", "n": "Q23", "t": "external", "q": "Stem not captured in the extraction — needs the original PDF (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: c.", "f": "noquiz"}, {"s": "Old Exam 2", "n": "Q24", "t": "external", "q": "Externality diagram question (tax to correct the externality) — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: a.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q25", "t": "external", "q": "Externality diagram: tax to correct the externality? (needs the PDF diagram)", "o": null, "a": null, "e": "Printed key: a — tax $1.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q26", "t": "external", "q": "Externality diagram: market price after the corrective tax? (needs the PDF diagram)", "o": null, "a": null, "e": "Printed key: d — market price after tax $5.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q27", "t": "external", "q": "Diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: b.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q28", "t": "external", "q": "Diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: b.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q29", "t": "external", "q": "Diagram-based question — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: c.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q30", "t": "surplus", "q": "Henry's budget (Hummus/Broccoli, $10 for 5 Hummus, $10 for 20 Broccoli, $20 total):", "o": ["2 Hummus / 1 Broccoli", "4 Hummus / 2 Broccoli", "5 Hummus / 0 Broccoli", "0 Hummus / 20 Broccoli"], "a": null, "e": "Printed key: b, reported as printed. Note: the arithmetic in the stem as extracted ($2 per Hummus, $0.50 per Broccoli, $20 budget) does not match option b — stem/options may be mis-extracted from the PDF text layer.", "f": "noquiz"}, {"s": "Old Exam 2", "n": "Q31", "t": "surplus", "q": "Rich's Chips/Beer graph question (MU/$: Chips 60, Beer 30) — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: d.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q32", "t": "surplus", "q": "Rich's Chips/Beer graph question (MU/$: Chips 60, Beer 30) — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: a.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q33", "t": "surplus", "q": "Rich's Chips/Beer graph question (MU/$: Chips 60, Beer 30) — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: d.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q34", "t": "surplus", "q": "Rich's Chips/Beer graph question (MU/$: Chips 60, Beer 30) — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: a.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q35", "t": "surplus", "q": "Rich's Chips/Beer graph question (MU/$: Chips 60, Beer 30) — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: b.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q36", "t": "surplus", "q": "Rich's Chips/Beer graph question (MU/$: Chips 60, Beer 30) — needs the PDF diagram (Exam2.pdf).", "o": null, "a": null, "e": "Printed key: a.", "f": "diagram noquiz"}, {"s": "Old Exam 2", "n": "Q37", "t": "def", "q": "Bernie: money doubles in 5 years → interest rate ≈", "o": ["10%", "14%", "20%", "25%"], "a": 1, "e": "Printed key: b. Rule of 70: 70/5 = 14%.", "f": ""}, {"s": "Old Exam 2", "n": "Q38", "t": "def", "q": "Money tree pays $60/year forever, r = 5% → value?", "o": ["$60", "$1,200", "$1,500", "$2,000"], "a": 1, "e": "Printed key: b. $60/0.05 = $1,200.", "f": ""}, {"s": "Old Exam 2", "n": "Q39", "t": "def", "q": "If interest rate falls, present value of future payments?", "o": ["decreases", "increases", "unchanged", "cannot tell"], "a": 0, "e": "Printed key: a, as printed (note Q39/Q40 keys as printed are a and c).", "f": ""}, {"s": "Old Exam 2", "n": "Q40", "t": "def", "q": "If interest rate rises, present value?", "o": ["decreases", "increases", "unchanged", "cannot tell"], "a": 2, "e": "Printed key: c, as printed (note Q39/Q40 keys as printed are a and c).", "f": ""}, {"s": "Old Exam 3", "n": "Q1", "t": "costs", "q": "Which statement about AVC and MC is true? (options c 'AVC is always greater than MC', d 'AVC is average of MC' visible; a/b cut off in scan — needs the PDF diagram/scan)", "o": null, "a": null, "e": "[scan/inferred d] — options a/b cut off in the scan; no printed key.", "f": "diagram noquiz"}, {"s": "Old Exam 3", "n": "Q2", "t": "costs", "q": "Widget market, 1,000 firms, perfect competition (cost graph): what is the firm's fixed cost? (needs the PDF diagram)", "o": ["0", "240", "300", "400"], "a": 1, "e": "[scan b 240] — handwritten FC = AFC×Q = 12×20 = 240.", "f": "diagram"}, {"s": "Old Exam 3", "n": "Q3", "t": "costs", "q": "What is total cost of producing 14 units? (needs the PDF diagram)", "o": ["100", "200", "240", "331"], "a": 3, "e": "[scan d 331] — 240 + 6.5×14.", "f": "diagram"}, {"s": "Old Exam 3", "n": "Q4", "t": "markets", "q": "The short-run supply curve for a perfectly competitive firm is:", "o": ["MC above ATC", "AVC above MC", "ATC above MC", "MC above AVC"], "a": 3, "e": "[scan d] — MC above AVC.", "f": ""}, {"s": "Old Exam 3", "n": "Q5", "t": "markets", "q": "What is the short-run equilibrium price? (market table: P50 Qd 120k/Qs 80k; P75 110k/90k; P100 100k/100k — needs the PDF diagram/scan)", "o": null, "a": null, "e": "Table gives c, 100 (Qd=Qs at P=100); the scan also carries a handwritten annotation 'SR Eq P=50' — flagging this conflict; the table's balance point is P=100.", "f": "diagram noquiz"}, {"s": "Old Exam 3", "n": "Q6", "t": "markets", "q": "Long-run equilibrium quantity/firm count (stem partly illegible in scan — needs the PDF diagram/scan).", "o": null, "a": null, "e": "[scan] Handwritten '120,000 = 80N' → N = 1,500 firms.", "f": "diagram noquiz"}, {"s": "Old Exam 3", "n": "Q7", "t": "markets", "q": "Long-run equilibrium price?", "o": ["25", "50", "75", "100"], "a": 1, "e": "[scan b 50, circled].", "f": ""}, {"s": "Old Exam 3", "n": "Q8", "t": "markets", "q": "Long-run equilibrium profit per firm?", "o": ["zero", "1,500", "3,000", "5,000"], "a": 0, "e": "[scan a zero, circled].", "f": ""}, {"s": "Old Exam 3", "n": "Q9", "t": "costs", "q": "Lowest price the firm will operate at in the short run (shutdown point)?", "o": ["10", "25", "50", "75"], "a": 1, "e": "[inferred b 25, min AVC].", "f": ""}, {"s": "Old Exam 3", "n": "Q10", "t": "markets", "q": "Refer to Figure 15-5: DWL due to monopoly pricing? (needs the PDF diagram)", "o": ["Triangle bde", "Triangle bge", "Rectangle acdb", "Rectangle cfgd"], "a": null, "e": "[inferred a triangle bde] — figure-dependent; needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Exam 3", "n": "Q11", "t": "markets", "q": "Social planner regulating a monopoly achieves efficiency by setting price at:", "o": ["min ATC", "ATC∩demand", "MC∩demand", "MC∩MR"], "a": 2, "e": "[inferred c] — price where MC meets demand (P = MC).", "f": ""}, {"s": "Old Exam 3", "n": "Q12", "t": "markets", "q": "MR for a monopolist:", "o": ["MR > price", "MR = price", "MR < price because monopolist produces where demand is inelastic", "MR < price because monopolist must reduce price to increase output"], "a": 3, "e": "[inferred d].", "f": ""}, {"s": "Old Exam 3", "n": "Q13", "t": "markets", "q": "Refer to Figure 15-1 (declining ATC): which type of monopoly? (needs the PDF diagram)", "o": ["ownership of key resource", "natural monopoly", "government-created", "patent/copyright"], "a": 1, "e": "[inferred b] — declining ATC means natural monopoly.", "f": "diagram"}, {"s": "Old Final", "n": "Q1", "t": "ppf", "q": "Uzbekistan/Kyrgyzstan PPF (livestock/cotton: Uzbek 10/20, Kyrgyz 25/30): opportunity cost of cotton in Uzbekistan?", "o": ["2", "1", "1/2", "1/4"], "a": 2, "e": "Printed key: C. OC of cotton = 10/20 = 1/2.", "f": ""}, {"s": "Old Final", "n": "Q2", "t": "ppf", "q": "Uzbekistan/Kyrgyzstan (livestock/cotton: Uzbek 10/20, Kyrgyz 25/30): which statement is correct?", "o": ["Kyrgyz comparative advantage in both", "Uzbek absolute + comparative advantage in cotton", "Uzbek comparative advantage in livestock + Kyrgyz absolute", "Kyrgyz absolute advantage in both"], "a": 3, "e": "Printed key: D — Kyrgyzstan has absolute advantage in both (25>10 livestock, 30>20 cotton).", "f": ""}, {"s": "Old Final", "n": "Q3", "t": "ppf", "q": "Initially Kyrgyz 15 livestock/12 cotton, Uzbek 6/8; after specialisation:", "o": ["livestock +4, cotton +4", "livestock +4, cotton unchanged", "livestock unchanged, cotton +4", "livestock −4, cotton unchanged"], "a": 1, "e": "Printed key: B. Uzbek all cotton (20), Kyrgyz all livestock (25); totals 25 livestock, 20 cotton.", "f": ""}, {"s": "Old Final", "n": "Q4", "t": "ppf", "q": "Joint PPF kink (Uzbekistan/Kyrgyzstan):", "o": ["(20 cotton, 25 livestock)", "(30, 20)", "(30, 25)", "(25, 20)"], "a": 0, "e": "Printed key: A — kink at (20 cotton, 25 livestock).", "f": ""}, {"s": "Old Final", "n": "Q5", "t": "ppf", "q": "Georgia/South Carolina/Virginia peanuts/pistachios (OC peanut: SC 1/2, GA 1, VA 5; joint PPF points A–F): point where SC produces both? (needs the PDF diagram)", "o": null, "a": null, "e": "Printed key: A. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q6", "t": "ppf", "q": "Georgia/South Carolina/Virginia joint PPF: point C is SC only peanuts, Georgia both, Virginia pistachios. (needs the PDF diagram)", "o": null, "a": null, "e": "Printed key: C. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q7", "t": "ppf", "q": "Guns/butter: South 5/3, West 0/2, East 4/4, joint PPF points A–D. (needs the PDF diagram)", "o": null, "a": null, "e": "Printed key: D. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q8", "t": "sd", "q": "Breakthrough innovation, faster smartphones:", "o": ["both supply and demand increase", "supply increase only", "demand increase only", "no change"], "a": 1, "e": "Printed key: B — supply increases only.", "f": ""}, {"s": "Old Final", "n": "Q9", "t": "sd", "q": "Corn feed price ↑ → bacon:", "o": ["price ↓, Q ↑", "price ↑, Q ↓", "price ↓, Q ↓", "price ↑, Q ↑"], "a": 1, "e": "Printed key: B — input cost up, supply left: price up, quantity down.", "f": ""}, {"s": "Old Final", "n": "Q10", "t": "sd", "q": "Influx of programmers → apps:", "o": ["P ↑, Q ↑", "P ↑, Q ↓", "P ↓, Q ↑", "P ↓, Q ↓"], "a": 2, "e": "Printed key: C — supply right: price down, quantity up.", "f": ""}, {"s": "Old Final", "n": "Q11", "t": "sd", "q": "Pomegranate health news (D ↑) + fertiliser yields (S ↑):", "o": ["P ↑, Q ↑", "P ↓, Q ↓", "P ↑, Q ↓", "P indeterminate, Q ↑"], "a": 3, "e": "Printed key: D — quantity rises, price indeterminate.", "f": ""}, {"s": "Old Final", "n": "Q12", "t": "sd", "q": "Earthquake destroys corn canneries — which is NOT a direct result?", "o": ["price of corn ↑", "supply of corn ↓", "buyers' willingness to pay changes", "quantity of corn demanded ↓"], "a": 2, "e": "Printed key: C — willingness to pay (demand) does not change; supply falls.", "f": ""}, {"s": "Old Final", "n": "Q13", "t": "sd", "q": "Normal good, income ↓ (D ↓) + input prices ↓ (S ↑):", "o": ["P ↑, Q ambiguous", "P ↓, Q ambiguous", "P ambiguous, Q ↑", "P ambiguous, Q ↓"], "a": 1, "e": "Printed key: B — price falls, quantity ambiguous.", "f": ""}, {"s": "Old Final", "n": "Q14", "t": "surplus", "q": "Lucy Qd = 15−(5/2)P, P=$2: consumer surplus? (options not fully extracted)", "o": null, "a": null, "e": "Printed key: D. Q=10, max price $6, CS = (6−2)×10/2 = $20.", "f": "noquiz"}, {"s": "Old Final", "n": "Q15", "t": "surplus", "q": "Free concerts with a $20 fee (Lucy's demand Qd = 15−(5/2)P): net consumer surplus? (options not fully extracted)", "o": null, "a": null, "e": "Printed key: B. CS at P=0 is (6−0)×15/2 = $45, minus the $20 fee = $25.", "f": "noquiz"}, {"s": "Old Final", "n": "Q16", "t": "surplus", "q": "Price floor $14 diagram (prices 20,17,14,11,8,5,2; quantities 1200,1250,1280,1320,1400,1500): effect? (needs the PDF diagram)", "o": ["shortage 70", "excess supply 70", "shortage 30", "no effect"], "a": 1, "e": "Printed key: B — excess supply of 70.", "f": "diagram"}, {"s": "Old Final", "n": "Q17", "t": "surplus", "q": "Price floor $14 diagram: producer surplus (lowest-cost producers)? (needs the PDF diagram)", "o": ["3,250", "7,500", "3,750", "11,250"], "a": 3, "e": "Printed key: D — PS = 11,250.", "f": "diagram"}, {"s": "Old Final", "n": "Q18", "t": "surplus", "q": "Price floor $14 diagram: DWL? (needs the PDF diagram)", "o": ["60", "90", "120", "150"], "a": 1, "e": "Printed key: B — DWL = 90.", "f": "diagram"}, {"s": "Old Final", "n": "Q19", "t": "sd", "q": "Widgets Qd = 70−3P, Qs = −10+2P: equilibrium price?", "o": ["8", "16", "20", "24"], "a": 1, "e": "Printed key: B. 70−3P = −10+2P → P=16, Q=22.", "f": ""}, {"s": "Old Final", "n": "Q20", "t": "surplus", "q": "Widgets Qd = 70−3P, Qs = −10+2P (eq P=16, Q=22): producer surplus?", "o": ["55", "88", "121", "176"], "a": 2, "e": "Printed key: C. PS = (16−5)×22/2 = 121.", "f": ""}, {"s": "Old Final", "n": "Q21", "t": "elasticity", "q": "Widgets Qd = 70−3P, Qs = −10+2P at equilibrium (P=16, Q=22): εS?", "o": ["1", "11/16", "2/3", "16/11"], "a": 3, "e": "Printed key: D. εS = 2×16/22 = 16/11.", "f": ""}, {"s": "Old Final", "n": "Q22", "t": "elasticity", "q": "Which demand curve is more elastic? Options as extracted: a steeper, b flatter, c vertical, d horizontal.", "o": ["steeper", "flatter", "vertical", "horizontal"], "a": 1, "e": "Printed key: B — flatter.", "f": ""}, {"s": "Old Final", "n": "Q23", "t": "elasticity", "q": "εD: quantity changes 6% when price changes 6% →", "o": ["0.5", "1", "2", "6"], "a": 1, "e": "Printed key: B. ε = 6%/6% = 1.", "f": ""}, {"s": "Old Final", "n": "Q24", "t": "elasticity", "q": "ε = 0.94, Q −4% → price change?", "o": ["−4.25%", "+4.0%", "−4.0%", "+4.25%"], "a": 3, "e": "Printed key: D — price change +4.25%.", "f": ""}, {"s": "Old Final", "n": "Q25", "t": "elasticity", "q": "Inelastic good, price ↑ → total revenue?", "o": ["↑", "↓", "unchanged", "cannot tell"], "a": 0, "e": "Printed key: A — revenue rises.", "f": ""}, {"s": "Old Final", "n": "Q26", "t": "elasticity", "q": "Income elasticity: income +4%, Q +2% →", "o": ["−0.5, inferior", "−2, normal", "+0.5, normal", "+2, luxury"], "a": 2, "e": "Printed key: C. εI = 2/4 = +0.5, normal good.", "f": ""}, {"s": "Old Final", "n": "Q27", "t": "elasticity", "q": "Cross elasticity = 1.25 → goods are:", "o": ["complements", "substitutes", "inferior", "normal"], "a": 1, "e": "Printed key: B — positive cross elasticity means substitutes.", "f": ""}, {"s": "Old Final", "n": "Q28", "t": "tax", "q": "Tax with elastic supply and inelastic demand → who bears most?", "o": ["buyers", "sellers", "equal shares", "cannot tell"], "a": 0, "e": "Printed key: A — buyers (the inelastic side) bear most.", "f": ""}, {"s": "Old Final", "n": "Q29", "t": "tax", "q": "Fig 8-4 (tax wedge): price buyers pay? (needs the PDF diagram)", "o": ["P1", "P2", "P3", "P4"], "a": null, "e": "Printed key: C. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q30", "t": "tax", "q": "Fig 8-4 (tax wedge): PS after tax? (needs the PDF diagram)", "o": ["A+B+C", "B+C", "D+E+F", "F"], "a": null, "e": "Printed key: D. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q31", "t": "tax", "q": "Fig 8-4 (tax wedge): CS loss? (needs the PDF diagram)", "o": ["A", "B+C", "B+D", "C+E"], "a": null, "e": "Printed key: B. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q32", "t": "tax", "q": "Fig 8-4 (tax wedge): DWL? (needs the PDF diagram)", "o": ["B+C", "B+D", "C+D", "C+E"], "a": null, "e": "Printed key: D. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q33", "t": "surplus", "q": "Perfectly elastic supply at P=10: producer surplus?", "o": ["50", "25", "0", "100"], "a": 2, "e": "Printed key: C — PS = 0 with perfectly elastic (horizontal) supply.", "f": ""}, {"s": "Old Final", "n": "Q34", "t": "tax", "q": "Tax $4 on sellers, perfectly elastic supply: DWL? (quantity data in figure — needs the PDF diagram)", "o": ["90", "40", "160", "0"], "a": null, "e": "Printed key: B — DWL = 40. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q35", "t": "tax", "q": "FICA incidence is determined by?", "o": ["statutory assignment", "income level", "relative elasticities", "tax rate"], "a": 2, "e": "Printed key: C — relative elasticities.", "f": ""}, {"s": "Old Final", "n": "Q36", "t": "tax", "q": "Orchids subsidy $8 (demand intercept 22, supply intercept 6, eq P14 Q80): price sellers receive? (needs the PDF diagram)", "o": ["10", "14", "18", "22"], "a": 2, "e": "Printed key: C — sellers receive 18.", "f": "diagram"}, {"s": "Old Final", "n": "Q37", "t": "tax", "q": "Orchids subsidy $8: CS with subsidy? (needs the PDF diagram)", "o": ["275", "390", "460", "600"], "a": 3, "e": "Printed key: D — CS = 600.", "f": "diagram"}, {"s": "Old Final", "n": "Q38", "t": "tax", "q": "Orchids subsidy $8: DWL of subsidy? (needs the PDF diagram)", "o": ["0", "40", "60", "80"], "a": 3, "e": "Printed key: D — DWL = 80.", "f": "diagram"}, {"s": "Old Final", "n": "Q39", "t": "external", "q": "MSC graph (MSC above supply): type of externality? (needs the PDF diagram)", "o": ["positive consumption", "positive production", "negative consumption", "negative production"], "a": 3, "e": "Printed key: D — negative production externality.", "f": "diagram"}, {"s": "Old Final", "n": "Q40", "t": "external", "q": "MSC graph: DWL? (needs the PDF diagram)", "o": ["10", "12", "15.5", "20"], "a": null, "e": "Printed key: A — DWL = 10. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q41", "t": "external", "q": "MSC graph: tax to correct the externality? Options a $0.20, b $0.10, c $0.30, d $0.40 (subsidy options also listed). (needs the PDF diagram)", "o": ["$0.20", "$0.10", "$0.30", "$0.40"], "a": null, "e": "Printed key: C — tax of $0.30. Figure-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q42", "t": "surplus", "q": "MRS as you move down an indifference curve?", "o": ["increases", "decreases", "constant", "zero"], "a": 1, "e": "Printed key: B — MRS decreases.", "f": ""}, {"s": "Old Final", "n": "Q43", "t": "surplus", "q": "Consumer optimum: slope of indifference curve vs slope of budget constraint?", "o": ["IC steeper", "budget steeper", "IC slope = 0", "slopes equal"], "a": 3, "e": "Printed key: D — slopes are equal at the optimum.", "f": ""}, {"s": "Old Final", "n": "Q44", "t": "def", "q": "LOLcats 1M growing 35%/month, in 1 year ≈?", "o": ["8M", "12M", "24M", "64M"], "a": 3, "e": "Printed key: D. Doubling every 2 months, 6 doublings, 2^6 = 64M.", "f": ""}, {"s": "Old Final", "n": "Q45", "t": "def", "q": "PDV: −$1,000 + $5,000/1.05 + $10,000/1.05² ≈", "o": ["$11,832", "$12,000", "$12,500", "$12,832.91"], "a": 3, "e": "Printed key: D — approximately $12,832.91.", "f": ""}, {"s": "Old Final", "n": "Q46", "t": "def", "q": "Dividend $1 forever starting in 3 years, r = 4%:", "o": ["$25", "$23.11", "$20", "$1"], "a": 1, "e": "Printed key: B. 25/1.04² ≈ $23.11.", "f": ""}, {"s": "Old Final", "n": "Q47", "t": "costs", "q": "Cost table (Q1 ATC 300, Q2 AVC 90, Q3 MC 90, Q4 AFC 50; FC = 200): MC of 1st unit?", "o": ["90", "100", "120", "150"], "a": 1, "e": "Printed key: B — MC of the 1st unit is 100.", "f": ""}, {"s": "Old Final", "n": "Q48", "t": "costs", "q": "Cost table (FC = 200): AVC of 3 units?", "o": ["50", "60", "90", "140"], "a": 1, "e": "Printed key: B — AVC at 3 units is 60.", "f": ""}, {"s": "Old Final", "n": "Q49", "t": "costs", "q": "Source of upward-sloping cost curves?", "o": ["increasing marginal product", "diminishing marginal product", "economies of scale", "fixed costs"], "a": 1, "e": "Printed key: B — diminishing marginal product.", "f": ""}, {"s": "Old Final", "n": "Q50", "t": "markets", "q": "Perfect-competition firm graph (MC/ATC, price/output/profit) — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: D. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q51", "t": "markets", "q": "Perfect-competition firm graph (MC/ATC, price/output/profit) — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: D. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q52", "t": "markets", "q": "Perfect-competition firm graph (MC/ATC, price/output/profit) — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: B. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q53", "t": "markets", "q": "Long-run firm graph: firms will… — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: A. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q54", "t": "markets", "q": "Long-run firm graph: long-run price — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: B. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q55", "t": "markets", "q": "Long-run firm graph: number of firms in long run — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: D. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q56", "t": "markets", "q": "Monopoly graph (demand/MR/MC/ATC): profit-max price — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: C. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q57", "t": "markets", "q": "Monopoly graph: profit — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: B. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q58", "t": "markets", "q": "Monopoly graph: efficient price regulation — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: D. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q59", "t": "markets", "q": "Monopoly graph: DWL at efficient price (zero) — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: A. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q60", "t": "markets", "q": "Cartel graph (AEBF/AICN areas): profit per firm at cartel output — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: C. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q61", "t": "markets", "q": "Cartel graph: DWL — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: C. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q62", "t": "markets", "q": "Cartel graph: profit per firm if cartel breaks down (zero) — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: A. Diagram-dependent — needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q63", "t": "markets", "q": "Nash equilibrium (Betty/John payoff matrix) — needs the PDF diagram; payoff ordering in the PDF text layer is ambiguous.", "o": null, "a": null, "e": "Printed key: B, as printed. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q64", "t": "markets", "q": "Nash equilibrium (A–D/a–d payoff matrix) — needs the PDF diagram; payoff ordering in the PDF text layer is ambiguous.", "o": null, "a": null, "e": "Printed key: D, as printed. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q65", "t": "markets", "q": "Game (Up/Down, Left/Right): Nash equilibrium — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: A. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q66", "t": "markets", "q": "Game (A/B/C rows): dominant strategies — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: C. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q67", "t": "markets", "q": "Game (A/B/C rows): Nash equilibrium — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: C. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q68", "t": "markets", "q": "Sequential game (Homer Super/Normal; Barney Enter/No Entry; payoffs (−1,−1), (2,0), (1,1), (3,0)) — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: B. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q69", "t": "markets", "q": "Hotelling: Firm 1 at 4/5, Firm 2 best response?", "o": ["just right of 4/5", "at 1/2", "[at 0] (as extracted)", "[at 1] (as extracted)"], "a": 1, "e": "Printed key: B — at 1/2 (options c/d partly extracted).", "f": ""}, {"s": "Old Final", "n": "Q70", "t": "markets", "q": "2×2 game: player 2 dominant strategy — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: D. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q71", "t": "markets", "q": "2×2 game: Nash equilibrium — needs the PDF diagram.", "o": null, "a": null, "e": "Printed key: A. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q72", "t": "markets", "q": "Game/cartel question, stem partially extracted — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: D. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q73", "t": "markets", "q": "Game/cartel question, stem partially extracted — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: B. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q74", "t": "markets", "q": "Game/cartel question, stem partially extracted — needs the PDF diagram (oldfinal.pdf).", "o": null, "a": null, "e": "Printed key: C. Needs the PDF diagram.", "f": "diagram noquiz"}, {"s": "Old Final", "n": "Q75", "t": "pd", "q": "ACME jet propeller, two consumer types (price discrimination) — stem/options not fully extracted; needs the original PDF.", "o": null, "a": null, "e": "Printed key: B.", "f": "noquiz"}];
+var srcFilter="All",srcQuery="";
+function renderSourceList(){
+  var letters=["A","B","C","D"];
+  var list=SOURCE_QUESTIONS.filter(function(x){
+    if(srcFilter!=="All"&&x.s!==srcFilter)return false;
+    if(srcQuery){
+      var hay=(x.s+" "+x.n+" "+x.q+" "+(x.o?x.o.join(" "):"")+" "+x.e).toLowerCase();
+      if(hay.indexOf(srcQuery)<0)return false;
+    }
+    return true;
+  });
+  $("srcCount").textContent="Showing "+list.length+" of "+SOURCE_QUESTIONS.length+" questions";
+  var html="";
+  list.forEach(function(x){
+    html+='<article class="src-item"><div class="qmeta"><span class="tag">'+esc(x.s)+'</span><span class="tag teal">'+esc(x.n)+'</span>';
+    if(x.f.indexOf("diagram")>=0)html+='<span class="tag amber">Needs PDF diagram</span>';
+    if(x.f.indexOf("noquiz")>=0)html+='<span class="tag amber">Browse only</span>';
+    html+='</div><p class="src-q">'+esc(x.q)+'</p>';
+    if(x.o){
+      html+='<ol class="src-opts" type="A">';
+      x.o.forEach(function(o){html+="<li>"+esc(o)+"</li>"});
+      html+="</ol>";
+    }
+    html+='<details class="src-ans"><summary>Show answer &amp; explanation</summary><p>';
+    if(x.a!==null&&x.o)html+="<b>Correct: "+letters[x.a]+". "+esc(x.o[x.a])+"</b> — ";
+    html+=esc(x.e)+"</p></details></article>";
+  });
+  $("srcList").innerHTML=html||'<p class="status">No questions match that search.</p>';
+}
+document.querySelectorAll("[data-srcfilter]").forEach(function(b){
+  b.addEventListener("click",function(){
+    srcFilter=b.dataset.srcfilter;
+    document.querySelectorAll("[data-srcfilter]").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});
+    renderSourceList();
+  });
+});
+$("srcSearch").addEventListener("input",function(){srcQuery=this.value.trim().toLowerCase();renderSourceList()});
+renderSourceList();
+document.querySelectorAll("[data-final-practice]").forEach(function(b){
+  b.addEventListener("click",function(){
+    $("quizBlock").value="final";$("quizTopic").value="all";
+    $("quizSource").value="Old Final";$("quizCount").value="999";
+    if(typeof syncTopicOptions==="function")syncTopicOptions();
+    showTab("quiz");$("quizStart").click();
+  });
+});
+document.querySelectorAll("[data-final-browse]").forEach(function(b){
+  b.addEventListener("click",function(){
+    showTab("tophat");
+    document.querySelector('[data-srcfilter="Old Final"]').click();
+    $("th-bank").scrollIntoView({behavior:"smooth"});
+  });
+});
+</script>
+<script>
+"use strict";
 /* Question bank built from Evan's Econ 221 notes: definitions, worked examples, exam prompts.
    Format: [topic, kind, question, [options], correctIndex, explanation] */
-var TOPIC_LABELS={ppf:"PPF & trade",sd:"Supply & demand",surplus:"Surplus & controls",elasticity:"Elasticity",tax:"Taxes & subsidies",external:"Externalities",costs:"Production & costs",markets:"Competition, monopoly & game theory",pd:"Price discrimination",def:"Definitions"};
+var TOPIC_LABELS={tophat:"Top Hat Practice",ppf:"PPF & trade",sd:"Supply & demand",surplus:"Surplus & controls",elasticity:"Elasticity",tax:"Taxes & subsidies",external:"Externalities",costs:"Production & costs",markets:"Competition, monopoly & game theory",pd:"Price discrimination",def:"Definitions"};
 /* Syllabus blocks: Exam 1 Wk 1-4, Exam 2 Wk 5-8 (incl. production & costs), Exam 3 Wk 10-12, Week 14 PD on the final only */
 var EXAM_BLOCKS={exam1:["ppf","sd","surplus"],exam2:["elasticity","tax","external","costs"],exam3:["markets"]};
 var QUESTIONS=[
@@ -1036,6 +1315,11 @@ var QUESTIONS=[
 
 /* ---------- solo quiz ---------- */
 var SHAPES=["▲","◆","●","■"];
+SOURCE_QUESTIONS.forEach(function(x){
+  if(x.o&&x.a!==null&&x.f.indexOf("noquiz")<0){
+    QUESTIONS.push([x.t,x.s+" "+x.n,x.q,x.o,x.a,x.e,x.s]);
+  }
+});
 $("statQ").textContent=QUESTIONS.length;
 $("statCards").textContent=CARDS.length;
 function poolFor(topic){
@@ -1045,10 +1329,12 @@ function poolFor(topic){
   return QUESTIONS.filter(function(q){return q[0]===topic});
 }
 function quizPool(){
-  var pool=poolFor($("quizBlock").value),topic=$("quizTopic").value;
-  if(topic==="def")return pool.filter(function(q){return q[1]==="Definition"});
-  if(topic!=="all")return pool.filter(function(q){return q[0]===topic});
-  return pool;
+  var pool=poolFor($("quizBlock").value),topic=$("quizTopic").value,src=$("quizSource").value;
+  if(topic==="def")pool=pool.filter(function(q){return q[1]==="Definition"});
+  else if(topic!=="all")pool=pool.filter(function(q){return q[0]===topic});
+  if(src==="made")pool=pool.filter(function(q){return !q[6]});
+  else if(src!=="all")pool=pool.filter(function(q){return q[6]===src});
+  return pool.length?pool:poolFor("final");
 }
 function syncTopicOptions(){
   var block=$("quizBlock").value,sel=$("quizTopic");
@@ -1075,6 +1361,7 @@ document.querySelectorAll("[data-block-quiz]").forEach(function(b){
   b.addEventListener("click",function(){
     $("quizBlock").value=b.dataset.blockQuiz;
     $("quizTopic").value="all";
+    $("quizSource").value="all";
     syncTopicOptions();
     if(b.dataset.blockQuiz==="final")$("quizCount").value="30";
     showTab("quiz");
@@ -1084,6 +1371,7 @@ document.querySelectorAll("[data-block-quiz]").forEach(function(b){
 function renderQ(){
   var q=quiz.list[quiz.i];
   $("quizProg").style.width=(quiz.i/quiz.list.length*100)+"%";
+  $("qSource").textContent=q[6]||"Made question";
   $("qTag").textContent=TOPIC_LABELS[q[0]];
   $("qKind").textContent=q[1];
   $("qPos").textContent="Question "+(quiz.i+1)+" of "+quiz.list.length;
@@ -1096,7 +1384,7 @@ function renderQ(){
   var order=shuffle([0,1,2,3]);
   order.forEach(function(oi,pos){
     var b=document.createElement("button");
-    b.className="ans";b.type="button";
+    b.className="ans";b.type="button";b.dataset.oi=oi;
     b.innerHTML='<span class="shape">'+SHAPES[pos]+'</span><span>'+esc(q[3][oi])+'</span>';
     b.addEventListener("click",function(){answerQ(oi,b,box)});
     box.appendChild(b);
@@ -1110,9 +1398,8 @@ function answerQ(oi,btn,box){
   Array.prototype.forEach.call(box.children,function(b){b.disabled=true});
   btn.classList.add("picked");
   if(quiz.mode==="practice"){
-    Array.prototype.forEach.call(box.children,function(b,idx){
-      var label=b.children[1].textContent;
-      if(label===q[3][q[4]])b.classList.add("correct");
+    Array.prototype.forEach.call(box.children,function(b){
+      if(Number(b.dataset.oi)===q[4])b.classList.add("correct");
     });
     if(!right)btn.classList.add("wrong");
     var ex=$("qExplain");
@@ -1155,7 +1442,7 @@ function showResults(){
   if(missed.length){
     html+="<h3 style='margin-top:22px'>Review your misses</h3>";
     missed.forEach(function(a){
-      html+='<div class="review-item"><p><b>'+esc(a.q[2])+'</b></p>'+
+      html+='<div class="review-item"><p><span class="tag">'+esc(a.q[6]||"Made question")+'</span></p><p style="margin-top:6px"><b>'+esc(a.q[2])+'</b></p>'+
         '<p class="yours">You picked: '+esc(a.q[3][a.picked])+'</p>'+
         '<p class="right">Correct: '+esc(a.q[3][a.q[4]])+'</p>'+
         '<p style="color:var(--muted)">'+esc(a.q[5])+"</p></div>";
