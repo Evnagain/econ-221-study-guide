@@ -9,15 +9,16 @@
 <title>Econ 221 Study Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 /* System: flat sage ground, ink for text and the main action, plain white
    surfaces. Amber only for traps, green/red only for right and wrong.
-   Type: Caveat for headings and short annotations, the system sans for
+   Type: Caveat for headings and short annotations, DM Sans for
    everything you actually read. One corner radius (6px) throughout. */
 :root{
   color-scheme:light dark;
+  --grid:rgba(23,35,26,.09);
   --paper:#c2d1ba; --surface:#fbfcf9; --surface2:#e3ebdd; --ink:#17231a; --muted:#3f5042;
   --line:#8fa58c; --line-soft:#ccd8c6; --line-strong:#17231a;
   --accent:#17231a; --accent-ink:#fbfcf9; --accent-soft:#e3ebdd;
@@ -26,11 +27,12 @@
   --good:#1c6136; --good-soft:#dfeee0; --bad:#a51f1f; --bad-soft:#f7e3e1;
   --shadow:none;
   --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
-  --sans:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
+    --grid:rgba(237,243,234,.07);
     --paper:#182219; --surface:#222e24; --surface2:#2c3a2e; --ink:#edf3ea; --muted:#bccbb8;
     --line:#54654f; --line-soft:#39473a; --line-strong:#d7e4d2;
     --accent:#c2d1ba; --accent-ink:#17231a; --accent-soft:#2c3a2e;
@@ -44,8 +46,11 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  background-color:var(--paper)}
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
 main{max-width:1060px;margin:0 auto;padding:26px 28px 96px;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line)}
 @media(max-width:760px){main{border-left:0;border-right:0}}
 @media(max-width:640px){main{padding:18px 14px 80px}body{font-size:16px}}
@@ -61,7 +66,7 @@ a{color:var(--accent);text-underline-offset:3px}
 .hidden{display:none!important}
 /* masthead: ruled, like the top of an exam paper */
 .top{border-bottom:2px solid var(--line-strong);padding:6px 2px 14px;
-  display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 22px}
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
 .top .head-main{flex:1;min-width:min(320px,100%)}
 .sd-mark{flex:0 0 auto;color:var(--ink);margin-left:auto}
 .sd-mark svg{display:block}
@@ -69,12 +74,11 @@ a{color:var(--accent);text-underline-offset:3px}
 .sd-mark .sd-d{stroke:var(--ink);stroke-width:2.4;fill:none}
 .sd-mark .sd-s{stroke:var(--teal);stroke-width:2.4;fill:none}
 .sd-mark text{font-family:var(--hand);font-size:19px;font-weight:700;fill:var(--ink)}
-.course-line{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;
-  font-family:var(--hand);font-size:21px;font-weight:600;
-  color:var(--muted);margin-bottom:2px}
+.course-line{font-family:var(--hand);font-size:31px;font-weight:600;
+  color:var(--muted);margin:0}
 .course-line b{color:var(--ink);font-weight:700}
 .top .sub{color:var(--muted);margin-top:6px;max-width:62ch}
-@media(max-width:640px){.course-line{font-size:19px}.sd-mark{display:none}}
+@media(max-width:640px){.course-line{font-size:25px}.sd-mark{display:none}}
 /* tab bar: one ruled strip, active tab filled garnet */
 nav.tabs{position:sticky;top:10px;z-index:30;display:grid;grid-template-columns:repeat(8,1fr);
   margin:18px 0 6px;background:var(--surface);border:1.5px solid var(--line-strong);
@@ -111,7 +115,7 @@ section.panel>h2{border-bottom:2px solid var(--line-strong);padding-bottom:8px;m
 .group-note{color:var(--muted);font-size:15px;margin:8px 2px 0}
 /* lists: white sheet, ruled rows */
 .list{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;
-  overflow:hidden;box-shadow:var(--shadow)}
+  overflow:hidden;box-shadow:var(--shadow);margin-top:18px}
 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;
   border:0;border-bottom:1px solid var(--line-soft);padding:13px 16px;min-height:62px}
 .row:last-child{border-bottom:0}
@@ -416,8 +420,7 @@ body:not(.locked) .lock{display:none}
 <main>
 <header class="top">
   <div class="head-main">
-    <div class="course-line"><span><b>Econ 221</b> · Principles of Microeconomics</span><span>Final · Dec 10</span></div>
-    <h1>Study in small bites</h1>
+    <h1 class="course-line"><b>Econ 221</b> · Principles of Microeconomics</h1>
   </div>
   <div class="sd-mark" aria-hidden="true"><svg width="92" height="78" viewBox="0 0 92 78">
     <path class="sd-axis" d="M14 6v60h70"/>
@@ -442,23 +445,22 @@ body:not(.locked) .lock{display:none}
 <!-- ================= TODAY ================= -->
 <section class="panel active" id="panel-home">
   <div class="recommended">
-    <h2>Mixed retrieval bite</h2>
+    <h2>Mixed questions</h2>
     <div class="session-facts"><span><b>8</b> questions</span><span>About <b>6 minutes</b></span><span>Instant feedback</span></div>
     <div class="actions">
-      <button class="btn primary" data-session="mixed">Start the bite</button>
+      <button class="btn primary" data-session="mixed">Start</button>
       <button class="btn teal" data-goto="group">Play as a group</button>
     </div>
   </div>
 
-  <h3 class="group-label">Quick bites</h3>
   <div class="list">
-    <button class="row" data-session="final5"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old Final bite</span></span><span class="row-meta">5 questions</span><span class="chev">›</span></button>
-    <button class="row" data-session="definitions"><span class="icon teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg></span><span class="row-main"><span class="row-title">Definitions sprint</span></span><span class="row-meta">Flashcards</span><span class="chev">›</span></button>
+    <button class="row" data-session="final5"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old Final questions</span></span><span class="row-meta">5 questions</span><span class="chev">›</span></button>
+    <button class="row" data-session="definitions"><span class="icon teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg></span><span class="row-main"><span class="row-title">Definitions</span></span><span class="row-meta">Flashcards</span><span class="chev">›</span></button>
     <button class="row" data-session="formula"><span class="icon blue" aria-hidden="true" style="font-weight:700;font-size:18px">Σ</span><span class="row-main"><span class="row-title">Formula recall</span></span><span class="row-meta">6 questions</span><span class="chev">›</span></button>
     <button class="row" data-session="graph"><span class="icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span class="row-main"><span class="row-title">Graph and table reading</span></span><span class="row-meta">6 questions</span><span class="chev">›</span></button>
     <div class="row-controls">
       <span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-      <span class="row-main"><span class="row-title">One topic, in depth</span></span>
+      <span class="row-main"><span class="row-title">Questions by topic</span></span>
       <label>Topic
         <select id="homeTopic">
           <option value="ppf">PPF &amp; trade</option>
@@ -476,7 +478,6 @@ body:not(.locked) .lock{display:none}
     </div>
   </div>
 
-  <h3 class="group-label">Fix weak spots</h3>
   <div class="list">
     <button class="row" data-session="repair"><span class="icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="row-main"><span class="row-title">Error repair</span><br><span class="row-desc" id="repairDesc">Redo the questions you missed, with the explanation after each one.</span></span><span class="row-meta">Your misses</span><span class="chev">›</span></button>
     <button class="row" data-session="confidence"><span class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5"/><path d="M3 19h18"/></svg></span><span class="row-main"><span class="row-title">Confidence check</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
@@ -495,13 +496,12 @@ body:not(.locked) .lock{display:none}
     <div class="hidden" id="teachCheck" style="margin-top:14px"></div>
   </div>
 
-  <h3 class="group-label">Exam conditions</h3>
   <div class="list">
     <button class="row" data-session="comprehensive"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"/><path d="M17 14l3 3-3 3"/><path d="M4 17h4l2.5-3"/><path d="M13.5 10L16 7h4"/><path d="M17 4l3 3-3 3"/></svg></span><span class="row-main"><span class="row-title">Comprehensive check</span></span><span class="row-meta">12 questions</span><span class="chev">›</span></button>
     <button class="row" data-session="examsim"><span class="icon gray" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="row-main"><span class="row-title">Full exam simulation</span></span><span class="row-meta">20 questions</span><span class="chev">›</span></button>
     <div class="row-controls">
       <span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
-      <span class="row-main"><span class="row-title">Old exam bite</span></span>
+      <span class="row-main"><span class="row-title">Old exam questions</span></span>
       <label>Exam
         <select id="homeExam">
           <option value="Old Final" selected>Old Final</option>
@@ -512,24 +512,22 @@ body:not(.locked) .lock{display:none}
       </label>
       <button class="btn primary small" data-session="oldexam">Start</button>
     </div>
-    <button class="row" data-session="focus"><span class="icon gray" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="row-main"><span class="row-title">Focus session</span></span><span class="row-meta">12 questions</span><span class="chev">›</span></button>
+    <button class="row" data-session="focus"><span class="icon gray" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="row-main"><span class="row-title">12 mixed questions</span></span><span class="row-meta">12 questions</span><span class="chev">›</span></button>
   </div>
 
-  <h3 class="group-label">Study with people</h3>
   <div class="list">
     <button class="row" data-goto="group"><span class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 14.7c2.2.2 3.6 1.6 4.2 4.3"/></svg></span><span class="row-main"><span class="row-title">Group game</span></span><span class="row-meta">2–20 players</span><span class="chev">›</span></button>
     <button class="row" data-session="solo"><span class="icon gray" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="row-main"><span class="row-title">Solo timed round</span></span><span class="row-meta">10 questions</span><span class="chev">›</span></button>
   </div>
 
-  <h3 class="group-label">Plan to December 10</h3>
+  <h3 class="group-label">Study plan</h3>
   <div class="list">
-    <div class="row"><span class="row-main"><span class="row-title">Today</span><br><span class="row-desc">One mixed bite, one Old Final bite, then error repair on whatever you missed.</span></span></div>
-    <div class="row"><span class="row-main"><span class="row-title">Next session</span><br><span class="row-desc">Topic deep dive on your weakest topic, definitions sprint, another Old Final bite.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Today</span><br><span class="row-desc">One mixed set, 5 Old Final questions, then redo whatever you missed.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Next session</span><br><span class="row-desc">Questions on your weakest topic, definitions, 5 more Old Final questions.</span></span></div>
     <div class="row"><span class="row-main"><span class="row-title">Day before</span><br><span class="row-desc">Full exam simulation, review every miss, teach back two topics out loud.</span></span></div>
-    <div class="row"><span class="row-main"><span class="row-title">Morning of the final</span><br><span class="row-desc">Formula sheet and definitions only. Light retrieval, no new material.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">Morning of the final</span><br><span class="row-desc">Formula sheet and definitions only. Light review, no new material.</span></span></div>
   </div>
 
-  <h3 class="group-label">Reference</h3>
   <div class="list">
     <button class="row" data-goto="tophat"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old exams and question bank</span><br><span class="row-desc">Every question with its source, topic tag, and answer, shown ten at a time.</span></span><span class="chev">›</span></button>
   </div>
@@ -537,7 +535,6 @@ body:not(.locked) .lock{display:none}
 
 <!-- ================= LEARN ================= -->
 <section class="panel" id="panel-study">
-  <h2>Learn</h2>
 <div aria-label="Jump to topic by exam block" style="margin:14px 0">
     <div class="chiprow"><span class="chiplabel">Exam 1 · Wk 1–4</span><a href="#t-ppf">Gains from trade</a><a href="#t-sd">Supply &amp; demand</a><a href="#t-surplus">Surplus &amp; controls</a></div>
     <div class="chiprow"><span class="chiplabel">Exam 2 · Wk 5–8</span><a href="#t-elasticity">Elasticity</a><a href="#t-tax">Taxes &amp; subsidies</a><a href="#t-external">Externalities</a><a href="#t-costs">Production &amp; costs</a></div>
@@ -546,12 +543,11 @@ body:not(.locked) .lock{display:none}
   </div>
 
   <div class="blockhead">
-    <div><div class="when">Exam 1 · Sept 17 · Weeks 1–4</div><h2>Exam 1 block</h2></div>
-    <button class="btn " data-block-quiz="exam1">Quiz Exam 1 block</button>
+    <div><h2>Exam 1 · Weeks 1–4</h2></div>
+    <button class="btn " data-block-quiz="exam1">Quiz these topics</button>
   </div>
 
   <article class="card" id="t-ppf">
-    <div class="kicker">Exam 1 · Weeks 1–4 · Gains from Trade</div>
     <h2>Production possibilities &amp; trade</h2>
     <div class="grid2">
       <div>
@@ -584,7 +580,6 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <article class="card" id="t-sd">
-    <div class="kicker">Exam 1 · Weeks 1–4 · Supply, Demand &amp; Equilibrium</div>
     <h2>Supply, demand &amp; equilibrium</h2>
     <div class="grid2">
       <div>
@@ -629,7 +624,6 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <article class="card" id="t-surplus">
-    <div class="kicker">Exam 1 · Weeks 1–4 · Efficiency, Surplus &amp; Price Controls</div>
     <h2>Surplus, deadweight loss &amp; price controls</h2>
     <div class="grid2">
       <div>
@@ -664,13 +658,12 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <div class="blockhead">
-    <div><div class="when">Exam 2 · Oct 22 · Weeks 5–8</div><h2>Exam 2 block</h2></div>
-    <button class="btn " data-block-quiz="exam2">Quiz Exam 2 block</button>
+    <div><h2>Exam 2 · Weeks 5–8</h2></div>
+    <button class="btn " data-block-quiz="exam2">Quiz these topics</button>
   </div>
 
   <article class="card" id="t-elasticity">
-    <div class="kicker">Exam 2 · Weeks 5–8 · Elasticity</div>
-    <h2>Elasticity: how strongly quantity responds</h2>
+    <h2>Elasticity</h2>
     <div class="formula">
       <div>E<sub>d</sub> = %ΔQ<sub>d</sub> / %ΔP &nbsp;or point form&nbsp; (dQ/dP) × (P/Q)</div>
       <div>E<sub>s</sub> = %ΔQ<sub>s</sub> / %ΔP &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>I</sub> = %ΔQ / %ΔIncome &nbsp;&nbsp;·&nbsp;&nbsp; E<sub>x,y</sub> = %ΔQ<sub>x</sub> / %ΔP<sub>y</sub></div>
@@ -690,8 +683,7 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <article class="card" id="t-tax">
-    <div class="kicker">Exam 2 · Weeks 5–8 · Taxes &amp; Subsidies</div>
-    <h2>Taxes, subsidies &amp; who really pays</h2>
+    <h2>Taxes and subsidies</h2>
     <div class="grid2">
       <div>
         <ul class="tight">
@@ -724,8 +716,7 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <article class="card" id="t-external">
-    <div class="kicker">Exam 2 · Weeks 5–8 · Externalities</div>
-    <h2>Externalities: social vs. private</h2>
+    <h2>Externalities</h2>
     <div class="grid2">
       <div>
         <p>An externality is a cost or benefit falling on bystanders: the gap between <b>social</b> and <b>private</b> cost or benefit.</p>
@@ -759,7 +750,6 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <article class="card" id="t-costs">
-    <div class="kicker">Exam 2 · Weeks 5–8 · Production &amp; Costs</div>
     <h2>Production &amp; costs</h2>
     <div class="grid2">
       <div>
@@ -796,12 +786,11 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <div class="blockhead">
-    <div><div class="when">Exam 3 · Nov 19 · Weeks 10–12</div><h2>Exam 3 block</h2></div>
-    <button class="btn " data-block-quiz="exam3">Quiz Exam 3 block</button>
+    <div><h2>Exam 3 · Weeks 10–12</h2></div>
+    <button class="btn " data-block-quiz="exam3">Quiz these topics</button>
   </div>
 
   <article class="card" id="t-markets">
-    <div class="kicker">Exam 3 · Weeks 10–12 · Perfect Competition &amp; Monopolies</div>
     <h2>Perfect competition &amp; monopoly</h2>
     <div class="grid2">
       <div>
@@ -845,8 +834,7 @@ body:not(.locked) .lock{display:none}
   </article>
 
   <article class="card" id="t-game">
-    <div class="kicker">Exam 3 · Weeks 10–12 · Oligopoly &amp; Game Theory</div>
-    <h2>Game theory: matrices, Nash &amp; cartels</h2>
+    <h2>Game theory</h2>
     <ul class="tight">
       <li>In a payoff matrix, Player 1's number is on the <b>left</b>, Player 2's on the <b>right</b>.</li>
       <li><b>Player 1:</b> circle the biggest left number in each column. If all circled are in one row, that row is Player 1's <b>dominant strategy</b>.</li>
@@ -859,12 +847,11 @@ body:not(.locked) .lock{display:none}
     <div class="teach"><b>Teach it back:</b> build a 2×2 matrix where both players have a dominant strategy but both end up worse than cooperating, and find the Nash box by circling.</div>
   </article>
   <div class="blockhead final">
-    <div><div class="when">Week 14 · Comprehensive final Dec 10 · 25%</div><h2>Final block: price discrimination + everything</h2></div>
+    <div><h2>Week 14 · Price discrimination</h2></div>
     <button class="btn primary" data-block-quiz="final">Start comprehensive final quiz</button>
   </div>
 
   <article class="card" id="t-pd">
-    <div class="kicker">Week 14 · Final · Price Discrimination</div>
     <h2>Price discrimination &amp; bundling</h2>
     <div class="flag-note"><b>Price Discrimination Assignments 1 and 2:</b> due <b>Dec 8, 11:59 PM</b>, still <b>0/10</b> each, yours to do in Top Hat. The topics below are the study material for them: bundling, intertemporal price discrimination, perfect price discrimination, third-degree, and versioning/damaged goods.</div>
     <p>Charging different prices for the same good, not explained by cost differences. It requires three conditions: <b>market power</b>, a way to <b>separate buyers</b> by willingness to pay, and <b>no resale</b> (arbitrage) between groups.</p>
@@ -901,8 +888,7 @@ body:not(.locked) .lock{display:none}
     <div class="teach"><b>Teach it back:</b> invent two buyer types and show, with numbers, why a bundle can beat separate pricing. Then say what breaks if buyers can resell.</div>
   </article>
 <article class="card" id="t-versioning">
-    <div class="kicker">Price discrimination · versioning</div>
-    <h2>Versioning: self-selection by quality</h2>
+    <h2>Versioning</h2>
     <p>Versioning offers a high-quality and a low-quality version at different prices and lets buyers sort themselves. It is price discrimination without knowing who is who: unlike <b>third-degree</b> (observable groups, e.g. student ID), the firm cannot see type, so prices must satisfy <b>incentive compatibility</b>, each type must prefer its intended version, and <b>participation</b>, each type must prefer buying to nothing. Unlike <b>bundling</b> (buy both goods together), versioning buyers pick <b>one</b> version. It works when buyers want one version, or tastes for features are negatively correlated. Examples: business vs economy, student software, Tesla software-capping battery range, planned obsolescence, deliberately degrading the low version widens the gap and protects the premium price.</p>
     <h3 style="margin-top:16px">Worked example from your notes (1000/800, 2500/1700)</h3>
     <p>Low-quality version: worth <b>1000 to Type 1</b> and <b>800 to Type 2</b>. The gap, 1000 − 800 = <b>200</b>, is the surplus Type 1 must keep, or Type 1 switches down to the low version. High-quality version: worth <b>2500 to Type 1</b> and <b>1700 to Type 2</b>. So charge Type 1's high-version WTP minus the surplus they must keep: 2500 − 200 = <b>2300</b> for the high version. Price the high version any higher and high types defect to the low version; that self-selection constraint, not cost, caps the premium price.</p>
@@ -915,9 +901,7 @@ body:not(.locked) .lock{display:none}
 
 <!-- ================= REVIEW ================= -->
 <section class="panel" id="panel-review">
-  <h2>Review</h2>
 
-  <h3 class="group-label">Active recall</h3>
   <div class="controls" style="margin:0 0 4px">
     <label>Topics
       <select id="reviewBlock">
@@ -950,20 +934,19 @@ body:not(.locked) .lock{display:none}
     <div class="hidden" id="recallDone">
       <div class="actions">
         <button class="btn primary" id="recallRestart">Run the queue again</button>
-        <button class="btn" data-session="mixed">Interleaved bite</button>
+        <button class="btn" data-session="mixed">Mixed questions</button>
       </div>
     </div>
   </div>
   <p class="group-note">Topics you send back return later in the queue, after other topics.</p>
 
-  <h3 class="group-label">Methods that work</h3>
   <div class="list">
-    <button class="row" data-session="mixed"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"/><path d="M17 14l3 3-3 3"/><path d="M4 17h4l2.5-3"/><path d="M13.5 10L16 7h4"/><path d="M17 4l3 3-3 3"/></svg></span><span class="row-main"><span class="row-title">Interleaved bite</span><br><span class="row-desc">Topics mixed, so each question makes you choose the method instead of repeating it.</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
+    <button class="row" data-session="mixed"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h4l8 10h4"/><path d="M17 14l3 3-3 3"/><path d="M4 17h4l2.5-3"/><path d="M13.5 10L16 7h4"/><path d="M17 4l3 3-3 3"/></svg></span><span class="row-main"><span class="row-title">Mixed questions</span><br><span class="row-desc">Topics mixed, so each question makes you choose the method instead of repeating it.</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
     <button class="row" data-session="repair"><span class="icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="row-main"><span class="row-title">Error repair</span><br><span class="row-desc">Redo your misses after a gap, with the explanation after each one.</span></span><span class="row-meta">Your misses</span><span class="chev">›</span></button>
     <button class="row" data-session="confidence"><span class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5"/><path d="M3 19h18"/></svg></span><span class="row-main"><span class="row-title">Confidence check</span><br><span class="row-desc">Rate sure or unsure before feedback. Sure and wrong is the gap to fix first.</span></span><span class="row-meta">8 questions</span><span class="chev">›</span></button>
-    <button class="row" data-session="definitions"><span class="icon teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg></span><span class="row-main"><span class="row-title">Definitions sprint</span><br><span class="row-desc">Say the definition out loud before you flip the card.</span></span><span class="row-meta">Flashcards</span><span class="chev">›</span></button>
+    <button class="row" data-session="definitions"><span class="icon teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg></span><span class="row-main"><span class="row-title">Definitions</span><br><span class="row-desc">Say the definition out loud before you flip the card.</span></span><span class="row-meta">Flashcards</span><span class="chev">›</span></button>
     <button class="row" id="reviewTeach"><span class="icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="row-main"><span class="row-title">Teach it back</span><br><span class="row-desc">Explain one topic out loud for 90 seconds, then check the key points.</span></span><span class="row-meta">90 seconds</span><span class="chev">›</span></button>
-    <button class="row" data-session="final5"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old Final bite</span><br><span class="row-desc">Retrieval in the exam's own wording, mixed across topics.</span></span><span class="row-meta">5 questions</span><span class="chev">›</span></button>
+    <button class="row" data-session="final5"><span class="icon garnet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span class="row-main"><span class="row-title">Old Final questions</span><br><span class="row-desc">Retrieval in the exam's own wording, mixed across topics.</span></span><span class="row-meta">5 questions</span><span class="chev">›</span></button>
   </div>
 
   <h3 class="group-label">Exam 1 · Weeks 1–4</h3>
@@ -975,17 +958,16 @@ body:not(.locked) .lock{display:none}
   <h3 class="group-label">Week 14 · Price discrimination</h3>
   <div class="list" id="reviewTopics-final"></div>
 
-  <h3 class="group-label">Low value</h3>
+  <h3 class="group-label">What not to rely on</h3>
   <div class="list">
     <div class="row"><span class="row-main"><span class="row-title">Rereading notes</span><br><span class="row-desc">Feels fluent, tests nothing. Recall first, then check.</span></span></div>
     <div class="row"><span class="row-main"><span class="row-title">Highlighting</span><br><span class="row-desc">Marks the text without making you retrieve it.</span></span></div>
-    <div class="row"><span class="row-main"><span class="row-title">One long cram</span><br><span class="row-desc">Short bites spread across days beat the same time in one sitting.</span></span></div>
+    <div class="row"><span class="row-main"><span class="row-title">One long cram</span><br><span class="row-desc">Short sessions spread across days beat the same time in one sitting.</span></span></div>
   </div>
 </section>
 
 <!-- ================= FLASHCARDS ================= -->
 <section class="panel" id="panel-cards">
-  <h2>Definition flashcards</h2>
   <div class="controls">
     <label>Deck
       <select id="deckSel">
@@ -1020,7 +1002,6 @@ body:not(.locked) .lock{display:none}
 
 <!-- ================= QUIZ ================= -->
 <section class="panel" id="panel-quiz">
-  <h2>Practice</h2>
   <div class="session-head hidden" id="sessionHead">
     <div class="when" id="sessionWhen"></div>
     <h3 id="sessionTitle"></h3>
@@ -1048,7 +1029,7 @@ body:not(.locked) .lock{display:none}
   <div class="controls" id="quizControls">
     <label>Exam block
       <select id="quizBlock">
-        <option value="final" selected>Comprehensive final · Dec 10</option>
+        <option value="final" selected>All topics</option>
         <option value="exam1">Exam 1 · Weeks 1–4</option>
         <option value="exam2">Exam 2 · Weeks 5–8</option>
         <option value="exam3">Exam 3 · Weeks 10–12</option>
@@ -1085,10 +1066,10 @@ body:not(.locked) .lock{display:none}
     </label>
     <label>Questions
       <select id="quizCount">
-        <option value="5">5 · one bite</option>
-        <option value="8" selected>8 · mixed bite</option>
-        <option value="12">12 · longer set</option>
-        <option value="20">20 · exam simulation</option>
+        <option value="5">5</option>
+        <option value="8" selected>8</option>
+        <option value="12">12</option>
+        <option value="20">20</option>
       </select>
     </label>
     <label>Mode
@@ -1104,7 +1085,6 @@ body:not(.locked) .lock{display:none}
 
 <!-- ================= TOP HAT & OLD EXAMS ================= -->
 <section class="panel" id="panel-tophat">
-  <h2>Old exams</h2>
   <div class="chips">
     <a href="#th-final">Old Final (75)</a>
     <a href="#th-exams">Old Exams 1–3</a>
@@ -1115,7 +1095,7 @@ body:not(.locked) .lock{display:none}
     </div>
 
   <div class="blockhead" id="th-study">
-    <div><div class="when">Readings and notes</div><h2>Study content by topic</h2></div>
+    <div><h2>Notes by topic</h2></div>
   </div>
 <div class="grid2 th-grid">
 <article class="card th-card"><div class="kicker">Top Hat · Ch. 1</div><h3>Intro / opportunity cost</h3>
@@ -1258,8 +1238,7 @@ body:not(.locked) .lock{display:none}
 
 
   <div class="final-showcase" id="th-final">
-    <div class="kicker" style="font-size:13px;letter-spacing:0;text-transform:none;color:var(--accent);font-weight:700">Most important source · Old Final Exam</div>
-    <h2>Old Final: the biggest practice set</h2>
+    <h2>Old Final</h2>
     <div class="row">
       <div><span class="big">75</span><span>questions, printed key</span></div>
       <div><span class="big">39</span><span>answerable in the practice quiz now</span></div>
@@ -1267,44 +1246,44 @@ body:not(.locked) .lock{display:none}
     </div>
     <div class="flag-note"><b>Kept flagged, not silently fixed:</b> Q48 printed key B (100) vs table arithmetic AVC(3) = 90; Q45 printed key D ($12,832.91) vs exact PDV $12,832.20 (D is closest); Q8 printed key B vs option lettering in the Top Hat view (supply-only option shown as c).</div>
     <div class="hero-actions" style="margin-top:8px">
-      <button class="btn primary" data-final-practice>Practice an Old Final bite (5)</button>
+      <button class="btn primary" data-final-practice>Practice 5 Old Final questions</button>
       <button class="btn" data-final-browse>Browse Old Final questions</button>
     </div>
   </div>
 
   <div class="blockhead" id="th-exams">
-    <div><div class="when">Exams</div><h2>Old Exams 1–3</h2></div>
+    <div><h2>Old Exams 1–3</h2></div>
   </div>
   <div class="grid2 th-grid">
-    <article class="card th-card"><div class="kicker">Old Exam 2 · 40 Qs · printed key</div><h3>Old Exam 2</h3>
+    <article class="card th-card"><div class="kicker">40 questions · printed key</div><h3>Old Exam 2</h3>
     <p class="keyline">Key: 1b 2a 3d 4d 5c 6a 7b 8d 9d 10d 11c 12d 13b 14a 15b 16a 17d 18b 19b 20d 21b 22d 23c 24a 25a 26d 27b 28b 29c 30b 31d 32a 33d 34a 35b 36a 37b 38b 39a 40c</p>
     
     <div class="flag-note"><b>Flag Q30:</b> printed key b vs stem arithmetic as extracted in pass 2 (Henry, Hummus/Broccoli, $20 budget). PDF stem is an MRS graph question; flag kept, not silently fixed.</div>
     <button class="btn small" data-jump-src="Old Exam 2">Browse Old Exam 2 (40)</button></article>
-    <article class="card th-card"><div class="kicker">Old Exam 1 · PDF has 40 Qs + printed key</div><h3>Old Exam 1</h3>
+    <article class="card th-card"><div class="kicker">40 questions · printed key</div><h3>Old Exam 1</h3>
     <p class="keyline">Key: 1a 2d 3c 4d 5c 6c 7e 8a 9d 10b 11a 12b 13d 14d 15c 16d 17a 18c 19b 20b 21b 22c 23a 24c 25d 26b 27c 28a 29b 30b 31a 32c 33d 34b 35a 36a 37c 38a 39c 40d</p>
     
     <p><b>Study line:</b> opportunity cost / comparative advantage and joint PPFs, supply–demand shifts and equilibrium, CS/PS and price controls.</p>
     <button class="btn small" data-jump-src="Old Exam 1">Browse Old Exam 1 (40)</button></article>
-    <article class="card th-card"><div class="kicker">Old Exam 3 · 40 Qs · printed key</div><h3>Old Exam 3</h3>
+    <article class="card th-card"><div class="kicker">40 questions · printed key</div><h3>Old Exam 3</h3>
     <p class="keyline">Key: 1d 2b 3d 4d 5d 6c 7b 8a 9b 10b 11c 12d 13b 14a 15c 16a 17c 18d 19b 20c 21a 22b 23b 24b 25c 26b 27a 28c 29a 30b 31d 32c 33a 34b 35a 36a 37c 38b 39a 40c</p>
     
     <p><b>Q5 resolved:</b> short-run equilibrium price is $100 (market table balances at 100,000; handwritten note reads SR Eq P = 100).</p>
     <button class="btn small" data-jump-src="Old Exam 3">Browse Old Exam 3 (40)</button></article>
-    <article class="card th-card"><div class="kicker">Top Hat Practice · 35 Qs</div><h3>Practice cards</h3>
+    <article class="card th-card"><div class="kicker">35 questions</div><h3>Top Hat Practice</h3>
     <p>Cards 1–3 are largely placeholder/test-format questions; Cards 4–5 are real economics: perfect-competition firm decisions and utility maximization (MU per dollar; movies TU 0,12,22,31,39,46,52,57,61,64,66; MU 12,10,9,8,7,6,5,4,3,2). Total 32/35.</p>
     
     <button class="btn small" data-jump-src="Top Hat Practice">Browse Top Hat Practice (35)</button></article>
   </div>
 
   <div class="blockhead" id="th-assignments">
-    <div><div class="when">Assignments</div><h2>Closed assignments</h2></div>
+    <div><h2>Assignments</h2></div>
   </div>
   <details class="assign"><summary>Intro #1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">US 5 steel/2 wheat, Canada 9 steel/3 wheat per unit of labor; Antioch/Alexandretta guns-vs-butter graphs.</p><p class="keyline" style="margin:8px 0">Q1 [PPF, opportunity cost], Marked correct: A (1/3).<br>Q2 [PPF, opportunity cost], Marked correct: B (5/2).<br>Q3 [PPF, comparative vs absolute advantage], Marked correct: D (US comparative in wheat, Canada absolute in both).<br>Q4 [PPF, gains from specialization], Marked correct: B (84 steel/20 wheat).<br>Q5 [PPF, gains from specialization], Marked correct: C (steel +6, wheat unchanged).<br>Q6 [PPF, opportunity cost], Marked correct: D (3/2).<br>Q7 [PPF, opportunity cost], Marked correct: A (2).<br>Q8 [PPF, comparative vs absolute advantage], Marked correct: C (Antioch comparative in guns + absolute in guns).<br>Q9 [PPF, gains from specialization], Marked correct: C (butter +10, guns +5).<br>Q10 [PPF, reading a graph], Marked correct: A (graph A).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Intro #1">Open these 10 in the bank</button></details><details class="assign"><summary>Intro #2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Bob/John apples–peppers PPF graphs; Atlantis/Athens/Sumeria table (per 100 units: Atlantis 5 swords/5 salt, Athens 2/5, Sumeria 10/1); joint PPF points A–F.</p><p class="keyline" style="margin:8px 0">Q1 [PPF, opportunity cost], Marked correct: C (3).<br>Q2 [PPF, opportunity cost], Marked correct: B (3/4).<br>Q3 [PPF, comparative advantage], Marked correct: B (John comparative in apples, Bob in peppers).<br>Q4 [PPF, gains from specialization], Marked correct: D (apples +1, peppers +3).<br>Q5 [PPF, opportunity cost], Marked correct: A (4/3).<br>Q6 [PPF, opportunity cost], Marked correct: C (5/2).<br>Q7 [PPF, gains from specialization], Marked correct: B (swords +150, salt +450).<br>Q8 [PPF, opportunity cost], Marked correct: B (2/5).<br>Q9 [PPF, joint PPF], Marked correct: D (F).<br>Q10 [PPF, joint PPF], Marked correct: C (C).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Intro #2">Open these 10 in the bank</button></details><details class="assign"><summary>S&amp;D Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Equations Qd = 120−2p, Qs = −20+5p.</p><p class="keyline" style="margin:8px 0">Q1 [S&amp;D, equilibrium], Marked correct: C.<br>Q2 [S&amp;D, equilibrium], Marked correct: D.<br>Q3 [S&amp;D, comparative statics], Marked correct: B (price rises, quantity ambiguous).<br>Q4 [S&amp;D, comparative statics], Marked correct: D.<br>Q5 [S&amp;D, comparative statics], Marked correct: D.<br>Q6 [S&amp;D, substitutes vs complements], Marked correct: D (substitutes).<br>Q7 [S&amp;D, equilibrium quantity], Marked correct: B (20).<br>Q8 [S&amp;D, equilibrium quantity], Marked correct: C (80).<br>Q9 [S&amp;D, comparative statics], Marked correct: A.<br>Q10 [S&amp;D, comparative statics], Marked correct: B.</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="S&amp;D Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>S&amp;D Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Equations Qd = 500−50P, Qs = 200.</p><p class="keyline" style="margin:8px 0">Q1 [S&amp;D, equilibrium], Marked correct: D.<br>Q2 [S&amp;D, equilibrium], Marked correct: C.<br>Q3 [S&amp;D, demand vs supply shift], Marked correct: B (only demand increases, same stem as Old Final Q8).<br>Q4 [S&amp;D, comparative statics], Marked correct: B.<br>Q5 [S&amp;D, comparative statics], Marked correct: D.<br>Q6 [S&amp;D, comparative statics], Marked correct: C.<br>Q7 [S&amp;D, equilibrium], Marked correct: D.<br>Q8 [S&amp;D, equilibrium], Marked correct: D (6).<br>Q9 [S&amp;D, equilibrium quantity], Marked correct: A (200).<br>Q10 [S&amp;D, equilibrium price], Marked correct: C (10).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="S&amp;D Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>CS/PS Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Consumer/producer surplus graphs and linear demand.</p><p class="keyline" style="margin:8px 0">Q1 [CS, supply shock], Marked correct: B.<br>Q2 [CS, WTP = price], Marked correct: D.<br>Q3 [CS, area under demand], Marked correct: A ($300,000).<br>Q4 [PS, kinked supply], Marked correct: B (950).<br>Q5 [PS, graph], Marked correct: C ($4 billion).<br>Q6 [CS, linear S&amp;D], Marked correct: C (800).<br>Q7 [WTP, inverse demand], Marked correct: B ($4).<br>Q8 [CS, linear demand], Marked correct: D ($50).<br>Q9 [CS, separate pricing], Marked correct: D (9).<br>Q10 [CS, bundling], Marked correct: A (5).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="CS/PS Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>CS/PS Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Tim&#x27;s Pearl Jam posters WTP table; widgets Qd = 600−30P, Qs = 70p; oil demand graph; Lucy Qd = 15−(5/2)P.</p><p class="keyline" style="margin:8px 0">Q1 [CS, WTP table], Marked correct: D ($350: buys 4, (75−50).<br>Q2 [CS, bundling], Marked correct: C (90; bundle price $500, stem truncated in text layer).<br>Q3 [S&amp;D, equilibrium], Marked correct: A (P=6, Q=420).<br>Q4 [PS, linear S&amp;D], Marked correct: C (1260 = ½·6·420).<br>Q5 [CS, change in CS, trapezoid], Marked correct: C ($962.<br>Q6 [PS, perfectly elastic supply], Marked correct: C (0).<br>Q7 [WTP, inverse demand], Marked correct: B ($6).<br>Q8 [CS, linear demand], Marked correct: D (20 = ½·(6−2).<br>Q9 [Welfare, conditions for total-surplus maximization], Marked correct: C (the market outcome maximizes the AVERAGE consumer surplus).<br>Q10 [PS, vertical supply], Marked correct: C ($900).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="CS/PS Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Price Controls Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Two price-control graphs (0–840 and 0–630).</p><p class="keyline" style="margin:8px 0">Q1 [Price floor, binding], Marked correct: C (60).<br>Q2 [Price ceiling, shortage], Marked correct: A.<br>Q3 [Price ceiling, PS], Marked correct: D (1200).<br>Q4 [Price ceiling, CS], Marked correct: B (7800).<br>Q5 [Price ceiling, DWL], Marked correct: A (3000).<br>Q6 [Price floor, excess supply], Marked correct: A.<br>Q7 [Price floor, CS], Marked correct: B (1350).<br>Q8 [Price floor, PS], Marked correct: A (4050).<br>Q9 [Price floor, DWL], ⚠ NO correct answer marked in Top Hat for this question.<br>Q10 [Price ceiling, shortage], Marked correct: C (shortage of 180).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Price Controls Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Price Controls Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Two price-control graphs (0–420 and 0–700).</p><p class="keyline" style="margin:8px 0">Q1 [Price floor, binding], Marked correct: B (70).<br>Q2 [Price ceiling, shortage], Marked correct: C (shortage of 120).<br>Q3 [Price ceiling, PS], Marked correct: D (1200).<br>Q4 [Price ceiling, CS], Marked correct: B (5400).<br>Q5 [Price ceiling, DWL], Marked correct: A (900).<br>Q6 [Price floor, excess supply], Marked correct: C (excess supply of 200).<br>Q7 [Price floor, CS], Marked correct: C (2000).<br>Q8 [Price floor, PS], Marked correct: D (6000).<br>Q9 [Price floor, DWL], Marked correct: A (1000).<br>Q10 [Price floor, binding], Marked correct: A (non-binding; Evan submitted b).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Price Controls Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Elasticity Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Widgets Qd = 160−12P, Qs = 8P; watermelon elasticity table.</p><p class="keyline" style="margin:8px 0">Q1 [Elasticity, point PED from linear demand], Marked correct: B (−1.<br>Q2 [Elasticity, point PES], Marked correct: A (1).<br>Q3 [Elasticity, income elasticity sign], Marked correct: A (normal good).<br>Q4 [Elasticity, income elasticity], Marked correct: B (−0.<br>Q5 [Elasticity, TR and inelastic demand], Marked correct: C (total revenue increases).<br>Q6 [Elasticity, elastic vs inelastic], Marked correct: C (elastic).<br>Q7 [Elasticity, reading a table], Marked correct: D (normal good).<br>Q8 [Elasticity, using income elasticity], Marked correct: C (+1.<br>Q9 [Elasticity, using cross-price elasticity], Marked correct: D (+12%).<br>Q10 [Elasticity, using cross-price elasticity], Marked correct: B (8.</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Elasticity Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Elasticity Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Elasticity interpretation; whiz-bangs Qd = 20−P/2, Qs = 2P.</p><p class="keyline" style="margin:8px 0">Q1 [Elasticity, steepness], Marked correct: A (greater price elasticity of demand).<br>Q2 [Elasticity, income elasticity sign], Marked correct: D (both tobacco and fruits &amp; vegetables are normal goods).<br>Q3 [Elasticity, cross-price sign], Marked correct: C.<br>Q4 [Elasticity, using PED], Marked correct: C (quantity falls 7.<br>Q5 [Elasticity, income elasticity], Marked correct: C (positive, normal).<br>Q6 [Elasticity, using cross-price elasticity], Marked correct: B (quantity falls by 40%).<br>Q7 [Elasticity, supply shift and price effect], Marked correct: D (demand is inelastic).<br>Q8 [Elasticity, using PED], Marked correct: C (price rises 8.<br>Q9 [S&amp;D, equilibrium], Marked correct: B (8).<br>Q10 [Elasticity, point PED], Marked correct: A (−1/4).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Elasticity Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Taxes Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Tax/subsidy graphs; orchids $10 subsidy.</p><p class="keyline" style="margin:8px 0">Q1 [Tax, wedge], Marked correct: B (8).<br>Q2 [Tax, DWL], Marked correct: A (300).<br>Q3 [Tax, wedge], Marked correct: B (4.<br>Q4 [Tax, incidence], Marked correct: C (1/3).<br>Q5 [Tax, wedge], Marked correct: C (3.<br>Q6 [Tax, DWL], Marked correct: A (7.<br>Q7 [Subsidy, cost], Marked correct: D (500,000).<br>Q8 [Subsidy, CS], Marked correct: B (625,000).<br>Q9 [Subsidy, quantity], ⚠ NO correct answer marked in Top Hat for this question.<br>Q10 [Tax, incidence], ⚠ NO correct answer marked in Top Hat for this question.</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Taxes Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Taxes Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Qd = 36−3P, Qs = −12+5P; $6 tax graph; $20 subsidy.</p><p class="keyline" style="margin:8px 0">Q1 [Elasticity, PES], Marked correct: B (5/3).<br>Q2 [Tax, incidence], Marked correct: D (split, consumers pay the majority).<br>Q3 [Tax, wedge], Marked correct: C (14).<br>Q4 [Tax, incidence], Marked correct: D (2/3).<br>Q5 [Tax, revenue], Marked correct: B ($192).<br>Q6 [Tax, DWL], Marked correct: A ($96).<br>Q7 [Subsidy, price], Marked correct: B (60).<br>Q8 [Subsidy, cost], Marked correct: A ($1800).<br>Q9 [Subsidy, DWL], Marked correct: D ($300).<br>Q10 [Tax, incidence], Marked correct: B (1, consumers bear the whole tax).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Taxes Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Externalities Assignment #1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Externality graphs (MSB/MSC); rival/excludable classification.</p><p class="keyline" style="margin:8px 0">Q1 [Externalities, positive consumption], Marked correct: A (Positive Consumption).<br>Q2 [Externalities, efficient quantity], Marked correct: C (100).<br>Q3 [Externalities, DWL], Marked correct: C (10).<br>Q4 [Externalities, Pigouvian subsidy], Marked correct: D (subsidy of $1.<br>Q5 [Goods, rival/excludable], Marked correct: A (Common Resource).<br>Q6 [Externalities, negative production], Marked correct: D (Negative Production).<br>Q7 [Externalities, efficient quantity], Marked correct: B (270).<br>Q8 [Externalities, DWL], Marked correct: C (900).<br>Q9 [Externalities, Pigouvian tax], Marked correct: A (tax of $15).<br>Q10 [Goods, public good], Marked correct: B (Public Good).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Externalities Assignment #1">Open these 10 in the bank</button></details><details class="assign"><summary>Externalities Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Externality graphs with labelled prices/points; oil market.</p><p class="keyline" style="margin:8px 0">Q1 [Externalities, positive consumption], Marked correct: A (Positive Consumption).<br>Q2 [Externalities, MSB], Marked correct: B (F).<br>Q3 [Externalities, DWL as a triangle], Marked correct: A (triangle DAB).<br>Q4 [Externalities, Pigouvian subsidy as a length], Marked correct: D (subsidy = length BC).<br>Q5 [Public goods, free rider], Marked correct: B (free-rider problem).<br>Q6 [Externalities, negative consumption], Marked correct: B (Negative Consumption).<br>Q7 [Externalities, market equilibrium], Marked correct: C (110).<br>Q8 [Externalities, efficient quantity], Marked correct: B (50).<br>Q9 [Externalities, Pigouvian tax], Marked correct: A (tax = $90).<br>Q10 [Externalities, DWL], Marked correct: B ($2200).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Externalities Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Production and Costs Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Cost table and cost-curves graph.</p><p class="keyline" style="margin:8px 0">Q1 [Costs, FC from AFC], Marked correct: C (130).<br>Q2 [Costs, TC from ATC], Marked correct: A (220).<br>Q3 [Costs, MC], Marked correct: B (30).<br>Q4 [Costs, ATC], Marked correct: D (54).<br>Q5 [Costs, MC], Marked correct: B (20).<br>Q6 [Costs, reading MC off a graph], Marked correct: B (0.<br>Q7 [Costs, FC=(ATC−AVC)×Q], Marked correct: D (15).<br>Q8 [Costs, TC from ATC], Marked correct: A (80).<br>Q9 [Costs, TC from ATC], Marked correct: B (150).<br>Q10 [Costs, profit=(P−ATC)×Q], Marked correct: A (−10).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Production and Costs Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Production and Costs Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Cost table and cost-curves graph.</p><p class="keyline" style="margin:8px 0">Q1 [Costs, FC], Marked correct: B (180).<br>Q2 [Costs, TC], Marked correct: A (200).<br>Q3 [Costs, MC], Marked correct: A (8).<br>Q4 [Costs, TVC], Marked correct: C (36).<br>Q5 [Costs, MC], Marked correct: C (16).<br>Q6 [Costs, reading MC off a graph], Marked correct: A (2.<br>Q7 [Costs, FC from ATC−AVC], Marked correct: C (120).<br>Q8 [Costs, TC], Marked correct: B (450).<br>Q9 [Costs, profit], Marked correct: A (150).<br>Q10 [Costs, profit], Marked correct: A (−60).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Production and Costs Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Perfect Competition Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Firm cost curves + industry demand.</p><p class="keyline" style="margin:8px 0">Q1 [PC, TC from ATC], Marked correct: B (3000).<br>Q2 [PC, SR equilibrium], Marked correct: B (3).<br>Q3 [PC, P=MC], Marked correct: A (600).<br>Q4 [PC, SR profit], ⚠ NO correct answer marked in Top Hat for this question.<br>Q5 [PC, shutdown rule], Marked correct: A (2 = min AVC).<br>Q6 [PC, LR entry/exit], Marked correct: C (firms exit, supply left, price rises).<br>Q7 [PC, LR zero profit], Marked correct: A (0).<br>Q8 [PC, min ATC], Marked correct: D (800).<br>Q9 [PC, firm count], Marked correct: A (50).<br>Q10 [PC, P=MC], Marked correct: D (1000).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Perfect Competition Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Perfect Competition Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Firm/industry graphs (note: curve labeled AVC is actually ATC).</p><p class="keyline" style="margin:8px 0">Q1 [PC, P=MC], Marked correct: D (160).<br>Q2 [PC, market demand], Marked correct: D (52000).<br>Q3 [PC, SR equilibrium], ⚠ NO correct answer marked in Top Hat for this question.<br>Q4 [PC, P=MC], Marked correct: C (150).<br>Q5 [PC, SR profit], Marked correct: A (75).<br>Q6 [PC, LR entry], Marked correct: A (firms enter).<br>Q7 [PC, LR price], Marked correct: B (1.<br>Q8 [PC, LR zero profit], Marked correct: A (zero).<br>Q9 [PC, firm count], Marked correct: D (400).<br>Q10 [PC, shutdown rule], Marked correct: A (minimum AVC).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Perfect Competition Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Monopoly Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Monopoly graphs; ACME natural monopoly.</p><p class="keyline" style="margin:8px 0">Q1 [Monopoly, efficient quantity, P=MC], Marked correct: C (M).<br>Q2 [Monopoly, DWL as a triangle], Marked correct: B (triangle EJF).<br>Q3 [Monopoly, efficient price], Marked correct: B (B).<br>Q4 [Monopoly, profit], Marked correct: D (600).<br>Q5 [Monopoly, DWL], Marked correct: C (1250).<br>Q6 [Monopoly, efficient-price regulation], Marked correct: A (0).<br>Q7 [Monopoly, natural monopoly loss], Marked correct: D (−2400).<br>Q8 [Monopoly, average-cost pricing], Marked correct: B (80).<br>Q9 [Monopoly, DWL], Marked correct: A (450).<br>Q10 [Monopoly, P&gt;MC], Marked correct: C (price &gt; MC).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Monopoly Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Monopoly Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Monopoly demand/MR/cost graphs.</p><p class="keyline" style="margin:8px 0">Q1 [Monopoly, MR vs price], Marked correct: B (competitive MR = price; monopolist&#x27;s MR is below the price).<br>Q2 [Monopoly, price], Marked correct: C (12).<br>Q3 [Monopoly, efficient quantity], Marked correct: D (65).<br>Q4 [Monopoly, DWL], Marked correct: B (157.<br>Q5 [Monopoly, profit], Marked correct: C (60).<br>Q6 [Monopoly, average-cost pricing], Marked correct: B (6).<br>Q7 [Monopoly, DWL], Marked correct: B (2.<br>Q8 [Monopoly, price], ⚠ NO correct answer marked in Top Hat for this question.<br>Q9 [Monopoly, profit], Marked correct: B (12).<br>Q10 [Monopoly, DWL], Marked correct: B (6).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Monopoly Assignment 2">Open these 10 in the bank</button></details><details class="assign"><summary>Oligopoly Assignment 1, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Payoff-matrix games; Bertrand; Hotelling; entry deterrence.</p><p class="keyline" style="margin:8px 0">Q1 [Game theory, best response], Marked correct: A (A).<br>Q2 [Game theory, best response], Marked correct: B (Middle).<br>Q3 [Game theory, dominant strategy], Marked correct: D (neither has a dominant strategy).<br>Q4 [Game theory, Nash equilibrium], Marked correct: B (Middle, B).<br>Q5 [Game theory, dominant strategy], Marked correct: B (only player 1 has a dominant strategy, East).<br>Q6 [Game theory, Nash equilibrium], Marked correct: C (East, Sea).<br>Q7 [Oligopoly, Bertrand], Marked correct: C (10, 10).<br>Q8 [Hotelling, best response], Marked correct: D (slightly to the right of 1/3).<br>Q9 [Hotelling, NE], Marked correct: B (1/2, 1/2).<br>Q10 [Oligopoly, entry deterrence], Marked correct: B (3 locations to prevent entry).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Oligopoly Assignment 1">Open these 10 in the bank</button></details><details class="assign"><summary>Oligopoly Assignment 2, 10 questions</summary><p style="color:var(--muted);margin:6px 0">Payoff-matrix games; advertising prisoner&#x27;s dilemma; Bertrand; Hotelling.</p><p class="keyline" style="margin:8px 0">Q1 [Game theory, best response], Marked correct: B (B; the reveal pane showed only &quot;−&quot;, the letter is inferred from the R-column payoffs 0/1/0).<br>Q2 [Game theory, dominant strategy], Marked correct: B (player 1 has a dominant strategy, player 2 does not).<br>Q3 [Game theory, Nash equilibrium], Marked correct: D (B, S).<br>Q4 [Game theory, prisoner&#x27;s dilemma], Marked correct: D (advertising is a dominant strategy for both).<br>Q5 [Game theory, prisoner&#x27;s dilemma], Marked correct: A (advertise, advertise).<br>Q6 [Game theory, Nash equilibrium], Marked correct: B (Up, B).<br>Q7 [Game theory, Nash equilibrium], Marked correct: A (Italian, Strip Mall).<br>Q8 [Oligopoly, Bertrand], Marked correct: A ($0.<br>Q9 [Hotelling, best response], Marked correct: C (just left of 3/4).<br>Q10 [Hotelling, NE], Marked correct: C (both at 1/2).</p><button class="btn small" data-jump-src="Top Hat Assignments" data-jump-q="Oligopoly Assignment 2">Open these 10 in the bank</button></details>
   <div class="flag-note"><b>No marked correct answer in Top Hat (kept flagged):</b> Price Controls #1 Q9, Taxes #1 Q9 and Q10, PC #1 Q4, PC #2 Q3, Monopoly #2 Q8. <b>Flag:</b> S&amp;D Assignment 1 Q3 marked key vs standard comparative statics. Computed/textbook answers are noted in the bank, never presented as marked.</div>
 
   <div class="blockhead" id="th-reading">
-    <div><div class="when">Reading</div><h2>Chapter answer keys</h2></div>
+    <div><h2>Chapter answer keys</h2></div>
   </div>
   <div class="grid2 th-grid">
 <article class="card th-card"><div class="kicker">Reading · Ch. 1, 4, 5, 6</div><h3>Opportunity cost, S&amp;D, controls, surplus</h3>
@@ -1326,7 +1305,7 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
   <button class="btn small" data-jump-src="In-text Reading">Browse reading entries (164)</button>
 
   <div class="blockhead" id="th-notes">
-    <div><div class="when">Professor's notes</div><h2>Worked examples: CS and PS</h2><p>Definitions: consumer surplus = WTP − price; producer surplus = price − cost.</p></div>
+    <div><h2>Worked examples: CS and PS</h2><p>Definitions: consumer surplus = WTP − price; producer surplus = price − cost.</p></div>
   </div>
   <article class="card th-card">
     <ul class="tight">
@@ -1343,11 +1322,11 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
   </article>
 
   <div class="blockhead" id="th-new">
-    <div><div class="when">New questions</div><h2>One per topic tag</h2></div>
+    <div><h2>New questions</h2></div>
     <button class="btn" data-jump-src="New Made Questions">Browse new made questions</button>
   </div>
   <div class="blockhead" id="th-bank">
-    <div><div class="when">Reference</div><h2>Question bank</h2></div>
+    <div><h2>Question bank</h2></div>
   </div>
   <div class="chips" id="srcFilters" role="group" aria-label="Filter questions by source">
     <button type="button" data-srcfilter="All" aria-pressed="false">All sources</button>
@@ -1369,7 +1348,6 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
 
 <!-- ================= GROUP ================= -->
 <section class="panel" id="panel-group">
-  <h2>Group game</h2>
   <div class="conn hidden" id="connStatusHome" role="status"><span class="dot"></span><span class="conn-text"></span></div>
 
   <div id="groupHome">
@@ -1379,11 +1357,11 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
         <div class="controls">
           <label>Your name <input type="text" class="name-input" id="hostName" maxlength="20" placeholder="e.g. Evan" autocomplete="off"></label>
           <label>Questions
-            <select id="hostCount"><option value="5">5 · one bite</option><option value="10" selected>10</option><option value="15">15</option></select>
+            <select id="hostCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select>
           </label>
           <label>Topic
             <select id="hostTopic">
-              <option value="final" selected>Comprehensive final · Dec 10</option>
+              <option value="final" selected>All topics</option>
               <option value="oldfinal">Old Final only</option>
               <option value="exam1">Exam 1 · Weeks 1–4</option>
               <option value="exam2">Exam 2 · Weeks 5–8</option>
@@ -1409,7 +1387,6 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
     </div>
     <p class="status" id="groupStatus"></p>
     <div class="card">
-      <h3>No group handy?</h3>
       <button class="btn big" id="soloBtn">Solo timed round (10 questions)</button>
     </div>
   </div>
@@ -1480,7 +1457,6 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
 
 <!-- ================= FORMULAS ================= -->
 <section class="panel" id="panel-formulas">
-  <h2>Formula sheet</h2>
   <div class="grid2">
     <div class="card" style="margin:0">
       <h3>Foundations &amp; welfare</h3>
@@ -1523,7 +1499,7 @@ Ch.15: 15.23 b, 15.24 a, 15.25 c, 15.36 c, 15.37 b, 15.38 d, 15.39 d, 15.40 c</p
     </div>
   </div>
   <div class="card">
-    <h3>Sign-checks to run before you answer</h3>
+    <h3>Before you answer</h3>
     <ul class="tight">
       <li>Own-price change → movement along. Anything else → shift.</li>
       <li>Double shift → one variable is ambiguous. Name it.</li>
@@ -1866,7 +1842,8 @@ $("quizResult").classList.add("hidden");
 $("quizArea").classList.remove("hidden");
 var head=$("sessionHead");
 if(opts.title){
-$("sessionWhen").textContent=opts.when||"Study session";
+$("sessionWhen").textContent=opts.when||"";
+$("sessionWhen").classList.toggle("hidden",!opts.when);
 $("sessionTitle").textContent=opts.title;
 $("sessionDesc").textContent=opts.desc||"";
 head.classList.remove("hidden");
@@ -1997,7 +1974,7 @@ var unsureRight=quiz.answers.filter(function(a){return a.confidence==="unsure"&&
 if(sureWrong||unsureRight){
 html+="<p style='margin-top:14px'><b>Calibration:</b> "+sureWrong+" sure but wrong (fix first), "+unsureRight+" unsure but right (not solid yet).</p>";
 }
-html+="<p style='margin-top:14px;color:var(--muted)'>Take a short break, then do one more bite or repair the misses.</p>";
+html+="<p style='margin-top:14px;color:var(--muted)'>Take a short break, then do one more set or redo the misses.</p>";
   if(missed.length){
     html+="<h3 style='margin-top:22px'>Review your misses</h3>";
     missed.forEach(function(a){
@@ -2521,7 +2498,7 @@ box.appendChild(btn);
 </script>
 <script>
 "use strict";
-/* ---------- today: bite-size sessions ---------- */
+/* ---------- today: sessions ---------- */
 /* interleaved sample: round-robin across topics so no two neighbours match */
 function sampleInterleaved(pool,n){
 var byTopic={};
@@ -2547,42 +2524,42 @@ window.scrollTo({top:0,behavior:"smooth"});
 }
 var SESSIONS={
 mixed:function(){launch(sampleInterleaved(QUESTIONS,8),"practice",
-{when:"Retrieval + interleaving",title:"Mixed retrieval bite",desc:"",keepOrder:true})},
+{when:"",title:"Mixed questions",desc:"",keepOrder:true})},
 final5:function(){launch(shuffle(poolFor("oldfinal")).slice(0,5),"practice",
-{when:"Old Final",title:"Old Final bite",desc:""})},
+{when:"",title:"Old Final questions",desc:""})},
 definitions:function(){showTab("cards")},
 formula:function(){launch(shuffle(poolFor("calc")).slice(0,6),"practice",
-{when:"Formula recall",title:"Formula recall",desc:""})},
+{when:"",title:"Formula recall",desc:""})},
 graph:function(){launch(shuffle(poolFor("graph")).slice(0,6),"practice",
-{when:"Graph reading",title:"Graph and table reading",desc:""})},
+{when:"",title:"Graph and table reading",desc:""})},
 topic:function(){
 var topic=$("homeTopic").value;
 launch(shuffle(poolFor(topic)).slice(0,6),"practice",
-{when:"Topic deep dive",title:TOPIC_LABELS[topic],desc:""});
+{when:"",title:TOPIC_LABELS[topic],desc:""});
 },
 repair:function(){
 if(sessionMissed.length){
 launch(sessionMissed.slice(0,8),"practice",
-{when:"Error repair",title:"Error repair",desc:""});
+{when:"",title:"Error repair",desc:""});
 }else{
 launch(sampleInterleaved(QUESTIONS,8),"practice",
-{when:"Error repair",title:"Find your misses first",desc:"",keepOrder:true});
+{when:"",title:"Find your misses first",desc:"",keepOrder:true});
 }
 },
 confidence:function(){launch(sampleInterleaved(QUESTIONS,8),"practice",
-{when:"Confidence calibration",title:"Confidence check",desc:"",confidence:true,keepOrder:true})},
+{when:"",title:"Confidence check",desc:"",confidence:true,keepOrder:true})},
 comprehensive:function(){launch(sampleInterleaved(QUESTIONS,12),"exam",
-{when:"Exam conditions",title:"Comprehensive check",desc:"",keepOrder:true})},
+{when:"Exam mode",title:"Comprehensive check",desc:"",keepOrder:true})},
 examsim:function(){launch(sampleInterleaved(QUESTIONS,20),"exam",
-{when:"Exam conditions",title:"Full exam simulation",desc:"",keepOrder:true})},
+{when:"Exam mode",title:"Full exam simulation",desc:"",keepOrder:true})},
 oldexam:function(){
 var src=$("homeExam").value;
 var pool=QUESTIONS.filter(function(q){return q[6]===src});
 launch(shuffle(pool).slice(0,5),"practice",
-{when:src,title:src+" bite",desc:""+src+", with why the key is right."});
+{when:"",title:src+" questions",desc:""});
 },
 focus:function(){launch(sampleInterleaved(QUESTIONS,12),"practice",
-{when:"Focus session",title:"Focus session",desc:"",keepOrder:true})},
+{when:"",title:"12 mixed questions",desc:"",keepOrder:true})},
 solo:function(){showTab("group");$("soloBtn").click()}
 };
 document.querySelectorAll("[data-session]").forEach(function(b){
@@ -2667,12 +2644,12 @@ cue:"Elastic or inelastic, and what happens to revenue?",
 prompt:"The formulas, revenue, income and cross-price signs, what makes demand elastic, and slope vs elasticity.",
 points:["Above 1 elastic, below 1 inelastic, equal to 1 unit elastic and revenue is maximized.","Elastic: price up, revenue down. Inelastic: price up, revenue up.","Income elasticity positive is normal, negative inferior. Cross-price positive is substitutes, negative complements.","More substitutes, longer horizon, bigger budget share, and luxuries make demand more elastic.","Slope is not elasticity; it also depends on where you are on the curve."],
 formula:"Ed = %ΔQd / %ΔP = (dQ/dP)(P/Q) · Ei = %ΔQ / %ΔI · Ex,y = %ΔQx / %ΔPy"},
-{key:"tax",block:"exam2",anchor:"t-tax",title:"Taxes, subsidies & who really pays",
+{key:"tax",block:"exam2",anchor:"t-tax",title:"Taxes and subsidies",
 cue:"Who bears the tax, whoever is taxed on paper?",
 prompt:"The wedge, incidence, tax revenue, deadweight loss, and subsidies.",
 points:["A per-unit tax drives a wedge: price buyers pay minus price sellers receive equals the tax.","Who is taxed on paper does not matter; the more inelastic side bears more of the burden.","Revenue is tax times quantity traded after the tax; the lost trades are DWL.","A subsidy is a negative tax: quantity rises past efficient and DWL comes from overproduction."],
 formula:"Consumer share ≈ Es / (Es + |Ed|) · Revenue = tax × Q1"},
-{key:"external",block:"exam2",anchor:"t-external",title:"Externalities: social vs private",
+{key:"external",block:"exam2",anchor:"t-external",title:"Externalities",
 cue:"Which curve moves, cost or benefit?",
 prompt:"The four types, over- vs underproduction, the efficient quantity, and the tax or subsidy fix.",
 points:["Negative production: MSC above MPC, market overproduces, Pigouvian tax.","Positive production: MSC below MPC, market underproduces, subsidy.","Negative consumption: MSB below MPB, market overconsumes, tax. Positive consumption: MSB above MPB, underconsumes, subsidy.","Efficient quantity is where MSB = MSC; DWL sits between it and the market quantity.","Production externalities move cost curves; consumption externalities move benefit curves."],
@@ -2687,7 +2664,7 @@ cue:"Quantity from where, price from where?",
 prompt:"Price taker vs monopolist, where quantity and price come from, long-run profit, and DWL.",
 points:["Competition: P = MR, produce where P = MC, supply is MC above minimum AVC.","Entry and exit drive long-run economic profit to zero at P = minimum ATC.","Monopoly: MR is below price, quantity from MR = MC, price read up to demand.","P above MC leaves units valued above cost unproduced: DWL. Barriers let monopoly profit survive."],
 formula:"Profit = (P − ATC) × Q · Markup: (P − MC)/P = 1/|Ed|"},
-{key:"markets",block:"exam3",anchor:"t-game",title:"Game theory: matrices, Nash & cartels",
+{key:"markets",block:"exam3",anchor:"t-game",title:"Game theory",
 cue:"Circle whose numbers, in rows or columns?",
 prompt:"Finding dominant strategies and Nash equilibria, backwards induction, and why cartels cheat.",
 points:["Player 1 circles the biggest left number in each column; Player 2 the biggest right number in each row.","All circles in one row or column is a dominant strategy.","Both numbers circled is the Nash equilibrium: nobody gains by switching alone.","Backwards induction solves from the last decision; each player compares only their own payoffs.","A cartel member cheats by expanding until MC = P, acting like a price taker at the cartel price."],
@@ -2697,7 +2674,7 @@ cue:"Which degree, and who pays more?",
 prompt:"The three conditions, the degrees and what each does to surplus, and when bundling works.",
 points:["Requires market power, a way to separate buyers by willingness to pay, and no resale.","1st degree: each buyer pays their WTP, CS = 0 and DWL = 0. 2nd: self-selection from a menu. 3rd: observable groups.","3rd degree: MR1 = MR2 = MC, and the less elastic group pays the higher price.","Bundling works when valuations are negatively correlated, so bundle values are similar across types."],
 formula:"3rd degree: MR1 = MR2 = MC · 1st degree: CS = 0, DWL = 0"},
-{key:"pd",block:"final",anchor:"t-versioning",title:"Versioning: self-selection by quality",
+{key:"pd",block:"final",anchor:"t-versioning",title:"Versioning",
 cue:"How much surplus must high types keep?",
 prompt:"Incentive compatibility, participation, the pricing recipe, and the 1000/800 example.",
 points:["Buyers pick one version, not a bundle; the firm cannot see type, so prices must make each type prefer its intended version.","Price the low version off low types' WTP.","Surplus high types would get from the low version is what they must keep: 1000 − 800 = 200.","High price is high types' WTP minus that surplus: 2500 − 200 = 2300.","Degrading the low version widens the gap and protects the premium price."],
